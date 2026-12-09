@@ -375,6 +375,98 @@
    ],
    "descuento": null,
    "activo": true
+  },
+  {
+   "id": "desayuno",
+   "n": "Desayuno completo",
+   "sub": "Café, leche, pan y manteca",
+   "items": [
+    {
+     "id": "cafe-arlistan",
+     "q": 1
+    },
+    {
+     "id": "leche-clasica",
+     "q": 1
+    },
+    {
+     "id": "pan-lactal-mesa",
+     "q": 1
+    },
+    {
+     "id": "manteca-100",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "empanadas",
+   "n": "Empanadas caseras",
+   "sub": "Tapas, jamón y queso",
+   "items": [
+    {
+     "id": "tapa-empanada",
+     "q": 1
+    },
+    {
+     "id": "jamon-cabana-100g",
+     "q": 2
+    },
+    {
+     "id": "queso-tybo-pinasco-100g",
+     "q": 2
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "pizza",
+   "n": "Pizza casera",
+   "sub": "Harina, salsa y queso",
+   "items": [
+    {
+     "id": "harina-pureza-pizza",
+     "q": 1
+    },
+    {
+     "id": "pure-tomate",
+     "q": 1
+    },
+    {
+     "id": "queso-tybo-pinasco-100g",
+     "q": 2
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "limpieza",
+   "n": "Limpieza del finde",
+   "sub": "Lo básico para dejar la casa impecable",
+   "items": [
+    {
+     "id": "lavandina-querubin",
+     "q": 1
+    },
+    {
+     "id": "detergente-cif",
+     "q": 1
+    },
+    {
+     "id": "virulana",
+     "q": 1
+    },
+    {
+     "id": "bolsas-residuo",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
   }
  ],
  "promos": [],

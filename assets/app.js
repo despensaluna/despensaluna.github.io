@@ -187,7 +187,7 @@ function combos() {
     if (pr.fin < pr.suma) pw.append(el("s", null, fmt(pr.suma)));
     pw.append(el("small", null, "$"), document.createTextNode(pr.fin.toLocaleString("es-AR")));
     const agot = c.items.some(it => P[it.id].agotado);
-    const b = el("button", "btn btn-red"); b.append(icon("plus"), document.createTextNode(agot ? "Sin stock" : "Agregar combo")); b.disabled = agot;
+    const b = el("button", "btn btn-red"); b.append(icon("plus"), document.createTextNode(agot ? "Sin stock" : "Agregar")); b.disabled = agot;
     b.onclick = () => { c.items.forEach(it => { cart[it.id] = (cart[it.id] || 0) + it.q; }); store.set("cart", cart);
       c.items.forEach(it => refrescarControles(it.id)); actualizarBarra(true); toast("Combo " + c.n + " agregado");
       Analytics.track("clic_promocion", { promo_id: c.id, tipo: "combo" }); Analytics.track("agregar_carrito", { item_id: "combo_" + c.id, cantidad: 1, origen: "combo" }); };
@@ -388,6 +388,23 @@ function pintarEnviado(url) {
   d.append(a, nuevo, seguir); B.append(d);
 }
 
+/* ---------- flechas para deslizar los rieles ---------- */
+function flechas(id) {
+  const R = $(id); if (!R) return; const head = R.parentElement.querySelector(".sec-h"); if (!head || head.querySelector(".rnav")) return;
+  const nav = el("div", "rnav");
+  const mk = (dir, txt) => { const b = el("button", "rnav-b"); b.type = "button"; b.setAttribute("aria-label", txt); const s = icon("arrow"); if (dir < 0) s.style.transform = "rotate(180deg)"; b.append(s);
+    b.onclick = () => R.scrollBy({ left: dir * R.clientWidth * 0.85, behavior: "smooth" }); return b; };
+  const prev = mk(-1, "Anterior"), next = mk(1, "Siguiente"); nav.append(prev, next); head.append(nav);
+  const upd = () => { const max = R.scrollWidth - R.clientWidth - 4; nav.hidden = max <= 0; prev.disabled = R.scrollLeft <= 4; next.disabled = R.scrollLeft >= max; };
+  R.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); setTimeout(upd, 300); upd();
+  // arrastrar con el mouse en compu
+  let x0 = null, s0 = 0, movio = false;
+  R.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.target.closest("button,a,input")) return; x0 = e.clientX; s0 = R.scrollLeft; movio = false; R.classList.add("arrastre"); });
+  window.addEventListener("pointermove", e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) movio = true; R.scrollLeft = s0 - dx; });
+  window.addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; R.classList.remove("arrastre"); });
+  R.addEventListener("click", e => { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
+}
+
 /* ---------- arranque ---------- */
 function enlacesFijos() {
   const saludo = waLink("¡Hola Despensa Luna! Quería hacer una consulta.");
@@ -422,5 +439,6 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   heroFotos(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
+  ["combos", "dest", "nuevos", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
