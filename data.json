@@ -630,12 +630,12 @@
    "p": "x20 saquitos",
    "precio": 1500,
    "c": "almacen",
-   "img": null,
+   "img": "img/te-la-virginia-negro-20.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": true
   },
   {
    "id": "azucar-1kg",
@@ -2340,12 +2340,12 @@
    "p": "300 g",
    "precio": 5500,
    "c": "congelados",
-   "img": null,
+   "img": "img/medallon-pollo-artico-300.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": true
   },
   {
    "id": "pizza-sibarita-muzza",
