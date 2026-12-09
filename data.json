@@ -2350,10 +2350,10 @@
   {
    "id": "pizza-sibarita-muzza",
    "n": "Pizza Sibarita muzzarella",
-   "p": "",
+   "p": "470 g",
    "precio": 16000,
    "c": "congelados",
-   "img": null,
+   "img": "img/pizza-sibarita-muzza.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,

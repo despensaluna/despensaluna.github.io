@@ -39,6 +39,7 @@ let D, P = {}, cfg;
 let cart = store.get("cart", {});          // { idProducto: cantidad }
 let view = { tipo: "home", id: null };     // home | cat | need | filtro | busqueda
 let q = "";
+let comboFab = null, combosActivos = [];
 let borrador = { nota: "" };
 
 /* ---------- horario ---------- */
@@ -238,6 +239,7 @@ function combos() {
     body.append(ul, ft); a.append(top, g, body);
     return a;
   };
+  comboFab = crear; combosActivos = cs;
   if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R, cs.map((c, n) => crear(c, n)), { etiqueta: "Combos Luna", clase: "crs-cmb", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
   else cs.forEach((c, n) => R.append(crear(c, n)()));
 }
@@ -279,11 +281,12 @@ function repetir() {
 /* ---------- categorías y catálogo ---------- */
 function chips() {
   const C = $("cats"); C.textContent = "";
-  const opts = [{ k: "home", n: "Todo" }];
+  const opts = [{ k: "home", n: "Todo" }, { k: "f:combos", n: "Combos", ic: "bag", cls: "esp combos" }, { k: "f:ofertas", n: "Ofertas", ic: "tag", cls: "esp ofertas" }];
   D.categorias.forEach(c => { const first = D.productos.find(p => p.c === c.id && p.img); opts.push({ k: "c:" + c.id, n: c.n.split(",")[0].split(" y ")[0], img: first && first.img }); });
   opts.forEach(o => {
-    const b = el("button", "cat" + (o.img ? "" : " txt"));
+    const b = el("button", "cat" + (o.img ? "" : o.ic ? " " + o.cls : " txt"));
     if (o.img) { const i = imgNodo(o.img, ""); i.width = 28; i.height = 28; b.append(i); }
+    if (o.ic) { const s = el("span", "cat-ic"); s.append(icon(o.ic)); b.append(s); }
     b.append(document.createTextNode(o.n)); b.dataset.k = o.k;
     b.setAttribute("aria-pressed", String(claveVista() === o.k));
     b.onclick = () => ir(o.k);
@@ -327,6 +330,16 @@ function pintar() {
   if (view.tipo === "need") { const n = D.necesidades.find(x => x.id === view.id); T.textContent = n ? n.n : "Productos"; const ps = n ? productosNecesidad(n) : [];
     if (n && n.cats) n.cats.forEach(cid => { const c = D.categorias.find(x => x.id === cid); const g = ps.filter(p => p.c === cid); if (g.length) L.append(seccionGrid(c ? c.n : "", g, "necesidad")); });
     else L.append(seccionGrid(null, ps, "necesidad")); return; }
+  if (view.tipo === "filtro" && view.id === "combos") {
+    T.textContent = "Combos Luna";
+    const g = el("div", "cmb-grid"); combosActivos.forEach((c, n) => g.append(comboFab(c, n)())); L.append(g); return;
+  }
+  if (view.tipo === "filtro" && view.id === "ofertas") {
+    T.textContent = "Ofertas"; const ps = D.productos.filter(p => promoActiva(p) && !p.agotado);
+    if (ps.length) { L.append(el("p", "res-count", ps.length + (ps.length === 1 ? " producto en oferta" : " productos en oferta")), seccionGrid(null, ps, "ofertas")); return; }
+    const e = el("div", "empty"); e.append(el("p", null, "Esta semana todavía no hay ofertas cargadas. Mientras tanto, mirá los combos: todo junto, con un solo toque."));
+    const b = el("button", "btn btn-red", "Ver combos"); b.type = "button"; b.onclick = () => ir("f:combos"); e.append(b); L.append(e); return;
+  }
   if (view.tipo === "filtro") { const nuevo = view.id === "nuevo"; T.textContent = nuevo ? "Nuevos ingresos" : "Destacados"; L.append(seccionGrid(null, D.productos.filter(p => nuevo ? p.nuevo : p.destacado), view.id)); return; }
   T.textContent = "Todos los productos";
   D.categorias.forEach(c => { const ps = D.productos.filter(p => p.c === c.id); if (ps.length) L.append(seccionGrid(c.n, ps, "catalogo")); });

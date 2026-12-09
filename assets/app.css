@@ -431,3 +431,16 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 /* venta por peso */
 .x-peso{font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
 .qty.peso span{font-size:14.5px;white-space:nowrap}
+
+/* chips especiales: combos y ofertas */
+.cat.esp{padding-left:4px;font-weight:800}
+.cat-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.cat.combos{border-color:#F3C9C4;background:#FFF5F3;color:var(--red)}
+.cat.combos .cat-ic{background:var(--red);color:#fff}
+.cat.ofertas{border-color:#F6DC8A;background:#FFF8DF;color:var(--wine)}
+.cat.ofertas .cat-ic{background:var(--yel);color:var(--wine)}
+.cat.esp[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* grilla de combos */
+.cmb-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.cmb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.cmb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
