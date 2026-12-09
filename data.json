@@ -55,6 +55,11 @@
    "ga4": ""
   },
   "stockSincronizado": "2026-12-09 14:52",
+  "urgente": {
+   "activa": true,
+   "minutos": null,
+   "ids": ["coca-cola-225", "pan-lactal-mesa", "playadito-500", "leche-clasica", "quilmes-lata", "papel-higienico", "azucar-1kg", "aceite-cocinero", "manteca-100", "agua-nestle-225"]
+  },
   "tira": {
    "activa": true,
    "segundos": 40,

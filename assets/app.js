@@ -474,6 +474,22 @@ function flechas(id) {
 
 
 /* ---------- barra de categorías deslizable ---------- */
+/* ---------- ¿te quedaste sin algo? ---------- */
+function urgente() {
+  const u = cfg.urgente, W = $("urgW"); if (!u || !u.activa) { W.hidden = true; return; }
+  const ps = (u.ids || []).map(id => P[id]).filter(p => p && !p.agotado); if (ps.length < 3) { W.hidden = true; return; }
+  if (u.minutos) { const S = $("urgS"); S.textContent = "Tocá + y sumalo. "; S.append(el("b", null, "Te lo llevamos en menos de " + u.minutos + " minutos"), document.createTextNode(", sin cargo y aunque sea una sola cosa.")); }
+  const L = $("urgL"); L.textContent = "";
+  ps.forEach(p => {
+    const c = el("div", "urg-i"); c.dataset.pid = p.id; c.dataset.origen = "urgente";
+    if (p.img) { const i = imgNodo(p.img, p.n); i.removeAttribute("width"); i.removeAttribute("height"); c.append(i); }
+    c.append(el("b", null, p.n + (p.p ? " " + p.p : "")), precioNodo(p));
+    const ctl = el("div", "ctl"); ctl.append(control(p, "urgente")); c.append(ctl);
+    L.append(c);
+  });
+  W.hidden = false; flechas("urgL");
+}
+
 /* ---------- tira en movimiento ---------- */
 function tira() {
   const t = cfg.tira; if (!t || !t.activa || !(t.mensajes || []).length) return;
@@ -612,7 +628,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); pintar(); actualizarBarra();
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
