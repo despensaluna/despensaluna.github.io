@@ -65,7 +65,7 @@
    "segundos": 40,
    "mensajes": [
     {"t": "¡Felices fiestas!", "ic": "🎄"},
-    {"t": "Envío $0. Sí, cero. Ni $4.000 ni nada", "ic": "😉"},
+    {"t": "Envío $0. Sí, leíste bien: $0", "ic": "😉"},
     {"t": "Tu almacén está acá adentro del barrio", "ic": "🏡"},
     {"t": "Sin mínimo: podés pedir solo una coca", "ic": "🥤"},
     {"t": "Abierto todos los días de 8 a 00 h", "ic": "🕗"},
