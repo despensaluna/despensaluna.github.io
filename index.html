@@ -19,7 +19,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=5">
+<link rel="stylesheet" href="assets/app.css?v=6">
+<link rel="preload" as="image" href="img/banners/institucional_d.webp" media="(min-width: 641px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/banners/institucional_m.webp" media="(max-width: 640px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
 </head>
 <body>
@@ -33,15 +35,8 @@
 </header>
 
 <main id="main">
-<section class="hero wrap" id="hero" aria-labelledby="heroT">
-  <div class="hero-card">
-    <div class="hero-tx">
-      <h1 id="heroT">¿Te falta algo? <span>No salgas de casa.</span></h1>
-      <p>Armá tu pedido acá y te lo llevamos <b>sin cargo</b>, sin mínimo de compra.</p>
-      <div class="hero-cta"><a class="btn btn-yel" href="#buscar" id="ctaComprar">Comprar ahora</a><a class="btn btn-ghost" id="ctaWA" target="_blank" rel="noopener" href="#" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg><span class="lbl">Escribinos</span></a></div>
-    </div>
-    <div class="hero-pics" id="heroPics" aria-hidden="true"></div>
-  </div>
+<section class="hero wrap" id="hero">
+  <div class="slider" id="slider"><div class="sl-vp"><div class="sl-track"><div class="sl-slide sl-ph"></div></div></div></div>
   <ul class="perks">
     <li><svg><use href="#i-truck"/></svg><span><b>Envío sin cargo</b>a tu casa</span></li>
     <li><svg><use href="#i-bag"/></svg><span><b>Sin mínimo</b>pedí lo que necesites</span></li>
@@ -119,6 +114,7 @@
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<script src="assets/app.js?v=5" defer></script>
+<script src="assets/slider.js?v=6" defer></script>
+<script src="assets/app.js?v=6" defer></script>
 </body>
 </html>

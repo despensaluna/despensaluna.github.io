@@ -2574,5 +2574,110 @@
    "promo": null,
    "recorte": false
   }
- ]
+ ],
+ "slider": {
+  "_ayuda": "Campañas del carrusel principal. activo: true/false. orden: número (menor = primero). desde/hasta: AAAA-MM-DD (vacío = siempre). destino: 'buscar', 'c:ID-categoría', 'n:ID-situación', 'f:nuevo', 'f:dest', '#ID-de-sección' o 'home'. tema: 'oscuro' (texto blanco) o 'claro' (texto oscuro). precio (opcional): {producto: ID, texto} toma el precio real del catálogo. Imágenes: escritorio 2280×506 (4,5:1) y celular 1170×651 (1,8:1), en WebP.",
+  "autoplayMs": 6000,
+  "transicionMs": 500,
+  "campanas": [
+   {
+    "id": "institucional",
+    "activo": true,
+    "orden": 1,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Tu almacén del barrio",
+    "titulo": "¿Te falta algo? No salgas de casa.",
+    "subtitulo": "Envío sin cargo y sin mínimo de compra. Todos los días de 8 a 00 h.",
+    "boton": "Comprar ahora",
+    "destino": "buscar",
+    "tema": "oscuro",
+    "alt": "Coca-Cola, yogur Milkaut, papas Good Show y jugo Cepita",
+    "img": {
+     "escritorio": "img/banners/institucional_d.webp",
+     "celular": "img/banners/institucional_m.webp"
+    }
+   },
+   {
+    "id": "bebidas",
+    "activo": true,
+    "orden": 2,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Para el calor",
+    "titulo": "Este calor pide algo bien frío",
+    "subtitulo": "Gaseosas, aguas, cervezas y energizantes",
+    "boton": "Ver bebidas",
+    "destino": "n:calor",
+    "tema": "claro",
+    "alt": "Sprite, Heineken, Coca-Cola, Cepita y Monster",
+    "img": {
+     "escritorio": "img/banners/bebidas_d.webp",
+     "celular": "img/banners/bebidas_m.webp"
+    },
+    "precio": {
+     "producto": "coca-cola-225",
+     "texto": "Coca-Cola 2,25 L"
+    }
+   },
+   {
+    "id": "cena",
+    "activo": true,
+    "orden": 3,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Congelados y más",
+    "titulo": "Hoy te resolvemos la cena",
+    "subtitulo": "Medallones, tapas de empanada y aderezos",
+    "boton": "Ver opciones",
+    "destino": "n:cena",
+    "tema": "oscuro",
+    "alt": "Tapas de empanada La Salteña, medallones Paty Express, mayonesa y ketchup Natura",
+    "img": {
+     "escritorio": "img/banners/cena_d.webp",
+     "celular": "img/banners/cena_m.webp"
+    },
+    "precio": {
+     "producto": "medallon-paty-express",
+     "texto": "Medallones Paty"
+    }
+   },
+   {
+    "id": "ahorro",
+    "activo": true,
+    "orden": 4,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Envío sin cargo",
+    "titulo": "Ahorrá comprando en Luna",
+    "subtitulo": "Sin costo de envío y sin mínimo: pagás solo lo que pedís.",
+    "boton": "Ver combos",
+    "destino": "#combosW",
+    "tema": "claro",
+    "alt": "El gatito de Despensa Luna en su carrito",
+    "img": {
+     "escritorio": "img/banners/ahorro_d.webp",
+     "celular": "img/banners/ahorro_m.webp"
+    }
+   },
+   {
+    "id": "nuevos",
+    "activo": true,
+    "orden": 5,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Nuevos ingresos",
+    "titulo": "¡Mirá todo lo que llegó!",
+    "subtitulo": "Sprite, Aquarius, Speed, helados Grido y más",
+    "boton": "Ver novedades",
+    "destino": "f:nuevo",
+    "tema": "oscuro",
+    "alt": "Productos nuevos: Aquarius, Sprite, Speed, budín 9 de Oro y bombón suizo Grido",
+    "img": {
+     "escritorio": "img/banners/nuevos_d.webp",
+     "celular": "img/banners/nuevos_m.webp"
+    }
+   }
+  ]
+ }
 }

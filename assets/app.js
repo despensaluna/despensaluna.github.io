@@ -149,9 +149,17 @@ function tarjeta(p, origen) {
 
 /* ---------- inicio ---------- */
 const fotoDe = id => P[id] && P[id].img;
-function heroFotos() {
-  const H = $("heroPics"); H.textContent = "";
-  ["coca-cola-225", "good-show-cheddar", "yogur-milkaut-bebible-frutilla"].forEach((id, i) => { if (fotoDe(id)) { const im = imgNodo(fotoDe(id), "", true); im.removeAttribute("width"); im.removeAttribute("height"); H.append(im); } });
+function slider() {
+  if (!window.LunaSlider) return;
+  window.LunaSlider.init($("slider"), D.slider, {
+    ir: dest => {
+      if (dest === "buscar") { irA("buscar"); setTimeout(() => $("q").focus({ preventScroll: true }), 450); return; }
+      if (dest && dest[0] === "#") { irA(dest.slice(1)); return; }
+      ir(dest || "home");
+    },
+    precio: id => { const p = P[id]; return p && !p.agotado ? { nombre: p.n, texto: fmt(precioDe(p)) } : null; },
+    track: (c, i) => Analytics.track("clic_promocion", { promo_id: "banner_" + c.id, tipo: "banner", posicion: i + 1 })
+  });
 }
 function campanas() {
   const C = $("camps"); C.textContent = "";
@@ -408,8 +416,7 @@ function flechas(id) {
 /* ---------- arranque ---------- */
 function enlacesFijos() {
   const saludo = waLink("¡Hola Despensa Luna! Quería hacer una consulta.");
-  $("ctaWA").href = saludo; $("footWA").href = saludo; $("footWA").textContent = cfg.whatsappVisible;
-  $("ctaComprar").onclick = e => { e.preventDefault(); Analytics.track("clic_promocion", { promo_id: "hero_comprar", tipo: "banner" }); irA("buscar"); setTimeout(() => $("q").focus({ preventScroll: true }), 400); };
+  $("footWA").href = saludo; $("footWA").textContent = cfg.whatsappVisible;
   $("faqPago").textContent = cfg.pagos && cfg.pagos.length ? "Aceptamos " + cfg.pagos.join(" y ").toLowerCase() + ". Lo coordinamos por WhatsApp al confirmar el pedido." : "Lo coordinamos por WhatsApp al confirmar el pedido.";
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => ir(b.dataset.go));
   document.querySelector("[data-home]").onclick = e => { e.preventDefault(); ir("home"); };
@@ -438,7 +445,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
-  heroFotos(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
   ["combos", "dest", "nuevos", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
