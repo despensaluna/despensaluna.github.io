@@ -466,6 +466,74 @@ function flechas(id) {
 
 
 /* ---------- barra de categorías deslizable ---------- */
+/* ---------- panel deslizante de categorías ---------- */
+let menuCerrando = 0;
+function armarMenu() {
+  const L = $("menuL"); L.textContent = ""; let d = 0;
+  const k = claveVista();
+  const item = (o) => {
+    const b = el("button", "menu-i" + (o.esp ? " esp" : "")); b.type = "button"; b.style.setProperty("--d", d++);
+    const f = el("span", "mi-f");
+    if (o.img) { const i = imgNodo(o.img, ""); f.append(i); } else f.append(icon(o.ic || "bag"));
+    const n = el("span", "mi-n", o.n);
+    b.append(f, n);
+    if (o.c != null) b.append(el("span", "mi-c", String(o.c)));
+    b.append(icon("arrow"));
+    if (o.k === k) b.setAttribute("aria-current", "true");
+    b.onclick = () => { cerrarMenu(true); ir(o.k); };
+    L.append(b);
+  };
+  const g = t => L.append(el("div", "menu-g", t));
+  g("Para empezar");
+  item({ k: "home", n: "Ver todo", ic: "bag", esp: true });
+  item({ k: "f:combos", n: "Combos", ic: "bag", esp: true });
+  item({ k: "f:ofertas", n: "Ofertas", ic: "tag", esp: true });
+  g("Categorías");
+  D.categorias.forEach(c => {
+    const ps = D.productos.filter(p => p.c === c.id); if (!ps.length) return;
+    const f = ps.find(p => p.img);
+    item({ k: "c:" + c.id, n: c.n, img: f && f.img, c: ps.length });
+  });
+  const ns = (D.necesidades || []).filter(n => n.enMenu !== false);
+  if (ns.length) {
+    g("Según el momento");
+    ns.forEach(n => { const p = D.productos.find(x => x.id === n.foto); item({ k: "n:" + n.id, n: n.n, img: p && p.img }); });
+  }
+}
+function abrirMenu() {
+  const M = $("menu"); clearTimeout(menuCerrando);
+  armarMenu(); M.hidden = false; document.body.style.overflow = "hidden";
+  $("menuBtn").setAttribute("aria-expanded", "true");
+  M.offsetWidth; M.classList.add("open");
+  setTimeout(() => { const a = M.querySelector('.menu-i[aria-current="true"]') || $("menuX"); a.focus({ preventScroll: true }); if (a.scrollIntoView && a !== $("menuX")) a.scrollIntoView({ block: "nearest" }); }, 60);
+  if (window.dataLayer) dataLayer.push({ event: "abrir_categorias" });
+}
+function cerrarMenu(sinFoco) {
+  const M = $("menu"); if (M.hidden) return;
+  M.classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+  const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380;
+  menuCerrando = setTimeout(() => { M.hidden = true; }, ms);
+  if (!sinFoco) $("menuBtn").focus({ preventScroll: true });
+}
+function menuCategorias() {
+  $("menuBtn").onclick = abrirMenu; $("menuX").onclick = () => cerrarMenu();
+  $("menu").querySelector("[data-cerrar]").onclick = () => cerrarMenu();
+  document.addEventListener("keydown", e => {
+    const M = $("menu"); if (M.hidden) return;
+    if (e.key === "Escape") { cerrarMenu(); return; }
+    if (e.key === "Tab") {
+      const f = [...M.querySelectorAll("button")]; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  // deslizar hacia la izquierda para cerrar
+  const P = $("menu").querySelector(".menu-p"); let x0 = null, dx = 0;
+  P.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; dx = 0; }, { passive: true });
+  P.addEventListener("touchmove", e => { if (x0 == null) return; dx = Math.min(0, e.touches[0].clientX - x0); if (dx < -8) { P.style.transition = "none"; P.style.transform = "translateX(" + dx + "px)"; } }, { passive: true });
+  P.addEventListener("touchend", () => { P.style.transition = ""; P.style.transform = ""; if (dx < -70) cerrarMenu(true); x0 = null; });
+}
 function barraCategorias() {
   const C = $("cats"), W = $("catsW"), prev = $("catsPrev"), next = $("catsNext");
   if (!C || W.dataset.ok) return; W.dataset.ok = "1";
@@ -516,7 +584,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); pintar(); actualizarBarra();
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();

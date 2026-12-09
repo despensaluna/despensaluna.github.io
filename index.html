@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=15">
+<link rel="stylesheet" href="assets/app.css?v=16">
 <link rel="preload" as="image" href="img/banners/institucional_d.webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/banners/institucional_m.webp" media="(max-width: 640px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
@@ -50,7 +50,8 @@
 
 <div class="bar" id="buscar">
   <div class="wrap">
-    <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="¿Qué necesitás? Yerba, coca, pan…" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search"><button class="clear" id="qClear" aria-label="Borrar búsqueda" hidden><svg><use href="#i-x"/></svg></button></label>
+    <div class="bar-row"><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><span class="hamb" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-t">Categorías</span></button>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="¿Qué necesitás? Yerba, coca, pan…" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search"><button class="clear" id="qClear" aria-label="Borrar búsqueda" hidden><svg><use href="#i-x"/></svg></button></label></div>
     <div class="cats-w" id="catsW"><button class="cats-arr cats-prev" id="catsPrev" type="button" aria-label="Ver categorías anteriores" hidden><svg><use href="#i-arrow"/></svg></button><nav class="cats" id="cats" aria-label="Categorías"></nav><button class="cats-arr cats-next" id="catsNext" type="button" aria-label="Ver más categorías" hidden><svg><use href="#i-arrow"/></svg></button></div>
   </div>
 </div>
@@ -103,6 +104,13 @@
 <div class="cartbar" id="cartbar" hidden><button id="openCart"><span class="cb-l"><span class="cnt" id="cnt">0</span>Ver mi pedido</span><span id="ctot">$0</span></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-labelledby="menuT" hidden>
+  <div class="menu-bg" data-cerrar></div>
+  <aside class="menu-p">
+    <div class="menu-h"><b id="menuT">Categorías</b><button class="menu-x" id="menuX" type="button" aria-label="Cerrar categorías"><svg><use href="#i-x"/></svg></button></div>
+    <nav class="menu-l" id="menuL" aria-label="Todas las categorías"></nav>
+  </aside>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetT">
     <div class="panel-h"><h2 id="sheetT">Tu pedido</h2><button class="icon-btn" id="closeSheet" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
@@ -127,6 +135,6 @@
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
 </svg>
 <script src="assets/slider.js?v=16" defer></script>
-<script src="assets/app.js?v=16" defer></script>
+<script src="assets/app.js?v=17" defer></script>
 </body>
 </html>
