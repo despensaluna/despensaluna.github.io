@@ -303,7 +303,7 @@ function ir(k, sinScroll) {
 function irA(id) { const e = $(id); if (!e) return; if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else e.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function seccionGrid(titulo, ps, origen) {
   const s = el("div", "cat-sec"); if (titulo) s.append(el("h3", null, titulo));
-  const g = el("div", "grid"); ps.forEach(p => g.append(tarjeta(p, origen))); s.append(g); return s;
+  const g = el("div", "grid"); ps.slice().sort((a, b) => !!a.agotado - !!b.agotado).forEach(p => g.append(tarjeta(p, origen))); s.append(g); return s;
 }
 function vacio(msg) {
   const e = el("div", "empty"); e.append(el("p", null, msg));
