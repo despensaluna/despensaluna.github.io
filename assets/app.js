@@ -301,8 +301,16 @@ function ir(k, sinScroll) {
   pintar(); if (!sinScroll) irA(view.tipo === "home" ? "top" : "catalogo");
 }
 function irA(id) { const e = $(id); if (!e) return; if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else e.scrollIntoView({ behavior: "smooth", block: "start" }); }
-function seccionGrid(titulo, ps, origen) {
-  const s = el("div", "cat-sec"); if (titulo) s.append(el("h3", null, titulo));
+function seccionGrid(titulo, ps, origen, cat) {
+  const s = el("div", "cat-sec" + (titulo ? " con-h" : ""));
+  if (titulo) {
+    const h = el("div", "cs-h");
+    const f = ps.find(p => p.img);
+    if (f) { const ph = el("span", "cs-f"); const i = imgNodo(f.img, ""); ph.append(i); h.append(ph); }
+    const t = el("div", "cs-t"); t.append(el("h3", null, titulo), el("span", "cs-n", ps.length + (ps.length === 1 ? " producto" : " productos"))); h.append(t);
+    if (cat) { const b = el("button", "cs-v"); b.type = "button"; b.append(document.createTextNode("Ver todo"), icon("arrow")); b.setAttribute("aria-label", "Ver solo " + titulo); b.onclick = () => ir("c:" + cat); h.append(b); }
+    s.append(h);
+  }
   const g = el("div", "grid"); ps.slice().sort((a, b) => !!a.agotado - !!b.agotado).forEach(p => g.append(tarjeta(p, origen))); s.append(g); return s;
 }
 function vacio(msg) {
@@ -328,7 +336,7 @@ function pintar() {
   }
   if (view.tipo === "cat") { const c = D.categorias.find(x => x.id === view.id); T.textContent = c ? c.n : "Productos"; L.append(seccionGrid(null, D.productos.filter(p => p.c === view.id), "categoria")); return; }
   if (view.tipo === "need") { const n = D.necesidades.find(x => x.id === view.id); T.textContent = n ? n.n : "Productos"; const ps = n ? productosNecesidad(n) : [];
-    if (n && n.cats) n.cats.forEach(cid => { const c = D.categorias.find(x => x.id === cid); const g = ps.filter(p => p.c === cid); if (g.length) L.append(seccionGrid(c ? c.n : "", g, "necesidad")); });
+    if (n && n.cats) n.cats.forEach(cid => { const c = D.categorias.find(x => x.id === cid); const g = ps.filter(p => p.c === cid); if (g.length) L.append(seccionGrid(c ? c.n : "", g, "necesidad", c && c.id)); });
     else L.append(seccionGrid(null, ps, "necesidad")); return; }
   if (view.tipo === "filtro" && view.id === "combos") {
     T.textContent = "Combos Luna";
@@ -342,7 +350,7 @@ function pintar() {
   }
   if (view.tipo === "filtro") { const nuevo = view.id === "nuevo"; T.textContent = nuevo ? "Nuevos ingresos" : "Destacados"; L.append(seccionGrid(null, D.productos.filter(p => nuevo ? p.nuevo : p.destacado), view.id)); return; }
   T.textContent = "Todos los productos";
-  D.categorias.forEach(c => { const ps = D.productos.filter(p => p.c === c.id); if (ps.length) L.append(seccionGrid(c.n, ps, "catalogo")); });
+  D.categorias.forEach(c => { const ps = D.productos.filter(p => p.c === c.id); if (ps.length) L.append(seccionGrid(c.n, ps, "catalogo", c.id)); });
 }
 
 /* ---------- recomendaciones ---------- */

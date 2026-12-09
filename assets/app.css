@@ -172,7 +172,18 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 
 /* catálogo */
 .cat-sec{padding-top:6px;padding-bottom:16px}
-.cat-sec h3{font-size:19px;margin:6px 0 10px}
+.cat-sec.con-h{padding-top:18px;padding-bottom:22px}
+.cat-sec.con-h+.cat-sec.con-h{border-top:2px dashed var(--line)}
+.cs-h{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:16px;padding:8px 8px 8px 10px;margin:0 0 12px;scroll-margin-top:170px}
+.cs-f{width:48px;height:48px;border-radius:50%;background:var(--yel-l);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.cs-f img{width:38px;height:38px;object-fit:contain}
+.cs-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.cs-h h3{font-size:22px;line-height:1.05;margin:0}
+.cs-n{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px}
+.cs-v{display:flex;align-items:center;gap:4px;border:0;background:var(--cream-2);color:var(--red);font:800 13px Inter,sans-serif;border-radius:10px;padding:9px 10px 9px 12px;cursor:pointer;flex-shrink:0}
+.cs-v:hover{background:var(--yel-l)}
+.cs-v svg{width:14px;height:14px}
+@media (max-width:420px){.cs-h h3{font-size:19px}.cs-f{width:42px;height:42px}.cs-f img{width:33px;height:33px}}
 .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);padding:28px 18px;text-align:center;color:var(--muted);font-weight:600}
 .empty .btn{margin-top:12px}
 .res-count{color:var(--muted);font-weight:600;font-size:13px;margin:-4px 0 10px}
