@@ -444,3 +444,18 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .cmb-grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:640px){.cmb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.cmb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* barra de categorías con flechas */
+.cats-w{position:relative}
+.cats-w::before,.cats-w::after{content:"";position:absolute;top:10px;bottom:0;width:36px;z-index:2;pointer-events:none;transition:opacity .2s}
+.cats-w::before{left:0;background:linear-gradient(90deg,var(--cream),rgba(255,248,231,0))}
+.cats-w::after{right:0;background:linear-gradient(270deg,var(--cream),rgba(255,248,231,0))}
+.cats-w.ini::before,.cats-w.fin::after{opacity:0}
+.cats{scroll-behavior:smooth}
+.cats.drag{cursor:grabbing;scroll-behavior:auto}
+.cats.drag *{pointer-events:none}
+.cats-arr{position:absolute;top:calc(50% + 5px);transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;box-shadow:0 2px 8px rgba(31,23,20,.12)}
+.cats-arr:hover{color:var(--red);border-color:var(--red)}
+.cats-prev{left:-4px}.cats-prev svg{transform:rotate(180deg)}
+.cats-next{right:-4px}
+@media(hover:none){.cats-arr{display:none}}

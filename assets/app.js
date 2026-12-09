@@ -464,6 +464,26 @@ function flechas(id) {
   R.addEventListener("click", e => { if (movio) { e.preventDefault(); e.stopPropagation(); movio = false; } }, true);
 }
 
+
+/* ---------- barra de categorías deslizable ---------- */
+function barraCategorias() {
+  const C = $("cats"), W = $("catsW"), prev = $("catsPrev"), next = $("catsNext");
+  if (!C || W.dataset.ok) return; W.dataset.ok = "1";
+  const upd = () => { const max = C.scrollWidth - C.clientWidth - 2; prev.hidden = C.scrollLeft <= 2; next.hidden = C.scrollLeft >= max; W.classList.toggle("ini", C.scrollLeft <= 2); W.classList.toggle("fin", C.scrollLeft >= max); };
+  const mover = d => C.scrollBy({ left: d * Math.max(160, C.clientWidth * 0.7), behavior: "smooth" });
+  prev.onclick = () => mover(-1); next.onclick = () => mover(1);
+  C.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd);
+  // rueda del mouse: mover de costado
+  C.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && C.scrollWidth > C.clientWidth) { e.preventDefault(); C.scrollLeft += e.deltaY; } }, { passive: false });
+  // arrastrar con el mouse
+  let x0 = null, s0 = 0, movio = false;
+  C.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button > 0) return; x0 = e.clientX; s0 = C.scrollLeft; movio = false; });
+  window.addEventListener("pointermove", e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { movio = true; C.classList.add("drag"); } if (movio) C.scrollLeft = s0 - dx; });
+  window.addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; C.classList.remove("drag"); setTimeout(() => movio = false, 50); });
+  C.addEventListener("click", e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true);
+  setTimeout(upd, 50); upd();
+}
+
 /* ---------- arranque ---------- */
 function enlacesFijos() {
   const saludo = waLink("¡Hola Despensa Luna! Quería hacer una consulta.");
@@ -496,7 +516,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); pintar(); actualizarBarra();
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
