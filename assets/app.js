@@ -264,7 +264,7 @@ function rieles() {
   $("destW").hidden = !dest.length; const R1 = $("dest"); R1.textContent = ""; dest.forEach(p => R1.append(tarjeta(p, "destacados")));
   const nue = D.productos.filter(p => p.nuevo && !p.agotado).sort((a, b) => !!b.img - !!a.img);
   $("nuevosW").hidden = !nue.length; const R2 = $("nuevos"); R2.textContent = "";
-  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R2, nue.map(p => () => tarjeta(p, "nuevos")), { etiqueta: "Nuevos ingresos", clase: "crs-prods", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
+  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R2, nue.map(p => () => tarjeta(p, "nuevos")), { etiqueta: "Nuevos ingresos", clase: "crs-prods", paso: 5, autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
   else { R2.className = "rail prods"; nue.forEach(p => R2.append(tarjeta(p, "nuevos"))); }
 }
 function repetir() {

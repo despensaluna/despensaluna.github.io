@@ -149,7 +149,7 @@ function tarjetas(host, fabricas, conf) {
   conf = conf || {};
   const n = fabricas.length; host.textContent = ""; host.className = "crs" + (conf.clase ? " " + conf.clase : ""); if (!n) return;
   const reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DUR = reducir ? 0 : (conf.transicionMs || 500), AUTO = conf.autoplayMs || 6000, K = Math.min(n, 5);
+  const DUR = reducir ? 0 : (conf.transicionMs || 500), AUTO = conf.autoplayMs || 6000, PASO_MAX = Math.max(1, conf.paso || 1), K = Math.min(n, Math.max(5, PASO_MAX + 7));
   host.setAttribute("role", "region"); host.setAttribute("aria-roledescription", "carrusel"); host.setAttribute("aria-label", conf.etiqueta || "Carrusel");
   const vp = el("div", "crs-vp"); vp.tabIndex = 0; const track = el("div", "crs-track"); vp.append(track); host.append(vp);
   const reales = fabricas.map(f => f());
@@ -159,23 +159,27 @@ function tarjetas(host, fabricas, conf) {
   for (let i = 0; i < K; i++) track.append(clon(i));
   const prev = el("button", "crs-arr crs-prev"); prev.type = "button"; prev.setAttribute("aria-label", "Anterior"); prev.append(icon("arrow"));
   const next = el("button", "crs-arr crs-next"); next.type = "button"; next.setAttribute("aria-label", "Siguiente"); next.append(icon("arrow"));
-  const nav = el("div", "crs-dots"); const dots = fabricas.map((f, i) => { const d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Ir al " + (i + 1) + " de " + n); d.onclick = () => { usuario(); ir(i + K); }; nav.append(d); return d; });
+  const nav = el("div", "crs-dots"); let dots = [];
+  function armarPuntos() { nav.textContent = ""; const pag = Math.ceil(n / paso()); dots = Array.from({ length: pag }, (x, i) => { const d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Ir a la parte " + (i + 1) + " de " + pag); d.onclick = () => { usuario(); ir(K + i * paso()); }; nav.append(d); return d; }); marcar(); }
   host.append(prev, next, nav);
-  let idx = K, paso = 0, animando = false;
-  function medir() { const c = track.children[K]; const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0; paso = c.getBoundingClientRect().width + gap; }
+  let idx = K, ancho = 0, animando = false;
+  function medir() { const c = track.children[K]; const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0; ancho = c.getBoundingClientRect().width + gap; paso0 = ancho; }
   function poner(anim, extra) {
     track.style.transition = anim && DUR ? "transform " + DUR + "ms cubic-bezier(.22,.61,.36,1)" : "none";
-    track.style.transform = "translate3d(" + (-idx * paso + (extra || 0)) + "px,0,0)";
+    track.style.transform = "translate3d(" + (-idx * ancho + (extra || 0)) + "px,0,0)";
   }
-  function marcar() { const r = ((idx - K) % n + n) % n; dots.forEach((d, i) => d.setAttribute("aria-current", i === r ? "true" : "false")); }
-  function corregir() { animando = false; if (idx >= n + K) { idx -= n; poner(false); } else if (idx < K) { idx += n; poner(false); } }
+  function visibles() { return paso0 ? Math.max(1, Math.floor((vp.clientWidth + 1) / paso0)) : 1; }
+  let paso0 = 0;
+  function paso() { return Math.min(PASO_MAX, visibles()); }
+  function marcar() { const r = ((idx - K) % n + n) % n, a = Math.floor(r / paso()); dots.forEach((d, i) => d.setAttribute("aria-current", i === a ? "true" : "false")); }
+  function corregir() { animando = false; while (idx >= n + K) idx -= n; while (idx < K) idx += n; poner(false); }
   function ir(i) { if (animando) return; idx = i; animando = !!DUR; poner(true); marcar(); if (!DUR) corregir(); }
   track.addEventListener("transitionend", e => { if (e.target === track) corregir(); });
-  prev.onclick = () => { usuario(); ir(idx - 1); }; next.onclick = () => { usuario(); ir(idx + 1); };
-  vp.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); usuario(); ir(idx + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); usuario(); ir(idx - 1); } });
+  prev.onclick = () => { usuario(); ir(idx - paso()); }; next.onclick = () => { usuario(); ir(idx + paso()); };
+  vp.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); usuario(); ir(idx + paso()); } if (e.key === "ArrowLeft") { e.preventDefault(); usuario(); ir(idx - paso()); } });
   // autoplay con pausa
   let timer, pausa = 0, encima = false;
-  const tick = () => { if (reducir || encima || document.hidden || Date.now() < pausa) return; ir(idx + 1); };
+  const tick = () => { if (reducir || encima || document.hidden || Date.now() < pausa) return; ir(idx + paso()); };
   const arrancar = () => { if (reducir || n < 2) return; clearInterval(timer); timer = setInterval(tick, AUTO); };
   function usuario() { pausa = Date.now() + Math.max(AUTO * 2, 12000); arrancar(); }
   host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") encima = true; });
@@ -192,18 +196,18 @@ function tarjetas(host, fabricas, conf) {
   const soltar = () => {
     if (x0 === null) return; x0 = null; vp.classList.remove("drag"); if (!horiz) return;
     usuario(); const v = Math.abs(dx) / Math.max(1, Date.now() - t0);
-    const pasos = Math.max(1, Math.round(Math.abs(dx) / paso));
-    if (Math.abs(dx) > paso * .2 || v > .45) ir(idx + (dx < 0 ? pasos : -pasos)); else poner(true);
+    const pasos = Math.max(paso(), Math.round(Math.abs(dx) / ancho));
+    if (Math.abs(dx) > ancho * .2 || v > .45) ir(idx + (dx < 0 ? pasos : -pasos)); else poner(true);
     setTimeout(() => movido = false, 60);
   };
   window.addEventListener("pointerup", soltar); window.addEventListener("pointercancel", soltar);
   vp.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); } }, true);
   vp.addEventListener("touchmove", e => { if (horiz) e.preventDefault(); }, { passive: false });
   vp.addEventListener("dragstart", e => e.preventDefault());
-  const ajustar = () => { medir(); poner(false); };
+  const ajustar = () => { medir(); poner(false); armarPuntos(); };
   window.addEventListener("resize", ajustar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
-  ajustar(); marcar(); arrancar();
+  ajustar(); arrancar();
 }
 window.LunaSlider = { init, vigentes, tarjetas };
 })();
