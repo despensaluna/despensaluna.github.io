@@ -236,7 +236,7 @@ $("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").hidden=true};
 ["nom","dir","nota"].forEach(i=>$(i).addEventListener("input",link));
 const dd=ls.get("dl_datos");if(dd){$("nom").value=dd.nom||"";$("dir").value=dd.dir||""}
 let tq;$("q").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{q=e.target.value;if(q)cat="todo",chips();render()},120)});
-fetch("data.json").then(r=>r.json()).then(j=>{D=j;slides();destacados();chips();render();updCart()}).catch(()=>{$("list").append(el("div","empty","No se pudo cargar el catálogo. Escribinos al 11 5745-5582."))});
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{D=j;slides();destacados();chips();render();updCart()}).catch(()=>{$("list").append(el("div","empty","No se pudo cargar el catálogo. Escribinos al 11 5745-5582."))});
 </script>
 </body>
 </html>
