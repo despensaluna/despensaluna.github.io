@@ -427,3 +427,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .cmb-add.ok{background:var(--green)}
 @media(min-width:960px) and (max-width:1180px){.cmb-ft{flex-direction:column;align-items:stretch}.cmb-add{width:100%}}
 @media(max-width:360px){.cmb-ft .price{font-size:22px}.cmb-add{padding:0 11px;font-size:13px}}
+
+/* venta por peso */
+.x-peso{font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
+.qty.peso span{font-size:14.5px;white-space:nowrap}

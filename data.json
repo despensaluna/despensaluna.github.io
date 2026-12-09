@@ -1,5 +1,5 @@
 {
- "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners).",
+ "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners). Venta por peso: 'peso': {\"unidad\":100,\"paso\":50,\"minimo\":100} → el precio es por 'unidad' gramos y el cliente elige de a 'paso' gramos.",
  "config": {
   "negocio": "Despensa Luna",
   "ubicacion": "Barrio Cardales Chico",
@@ -1298,7 +1298,12 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   }
   },
   {
    "id": "jamon-cabana-100g",
@@ -1311,7 +1316,12 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   }
   },
   {
    "id": "oregano-cuyaires-100g",
@@ -1324,7 +1334,12 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 50
+   }
   },
   {
    "id": "queso-tybo-pinasco-100g",
@@ -1337,7 +1352,12 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": true
+   "recorte": true,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   }
   },
   {
    "id": "leche-clasica",

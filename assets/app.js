@@ -76,8 +76,20 @@ function precioNodo(p) {
   const w = el("div", "price" + (promoActiva(p) ? " oferta" : ""));
   if (promoActiva(p)) w.append(el("s", null, fmt(p.precio)));
   w.append(el("small", null, "$"), document.createTextNode(Math.round(precioDe(p)).toLocaleString("es-AR")));
+  if (esPeso(p)) w.append(el("span", "x-peso", " / " + gramos(uPeso(p))));
   return w;
 }
+
+/* ---------- venta por peso ---------- */
+const esPeso = p => !!(p && p.peso);
+const uPeso = p => (p.peso && p.peso.unidad) || 100;
+const pasoPeso = p => (p.peso && p.peso.paso) || 50;
+const minPeso = p => (p.peso && p.peso.minimo) || pasoPeso(p);
+const gramos = g => g >= 1000 ? (g / 1000).toLocaleString("es-AR", { maximumFractionDigits: 2 }) + " kg" : g + " g";
+const subtotal = (p, n) => esPeso(p) ? precioDe(p) * n / uPeso(p) : precioDe(p) * n;
+const cantTexto = (p, n) => esPeso(p) ? gramos(n) : String(n);
+const precioTexto = p => fmt(precioDe(p)) + (esPeso(p) ? " / " + gramos(uPeso(p)) : "");
+const cantCombo = (p, q) => esPeso(p) ? q * uPeso(p) : q;   // en combos, q = cantidad de unidades de precio (ej. 2 × 100 g)
 
 /* ---------- carrito ---------- */
 function setQ(id, n, origen) {
@@ -89,15 +101,22 @@ function setQ(id, n, origen) {
   if (!$("sheet").hidden && !$("sheet").dataset.done) pintarCarrito();
 }
 function lineas() { return Object.entries(cart).filter(([id]) => P[id]).map(([id, n]) => ({ p: P[id], n })); }
-function total() { return lineas().reduce((a, x) => a + precioDe(x.p) * x.n, 0); }
-function unidades() { return lineas().reduce((a, x) => a + x.n, 0); }
+function total() { return lineas().reduce((a, x) => a + subtotal(x.p, x.n), 0); }
+function unidades() { return lineas().reduce((a, x) => a + (esPeso(x.p) ? 1 : x.n), 0); }
 function control(p, origen) {
   const n = cart[p.id] || 0;
   if (p.agotado) { const b = el("button", "add"); b.disabled = true; b.textContent = "Sin stock"; return b; }
   if (!n) {
-    const b = el("button", "add"); b.append(icon("plus"), document.createTextNode("Agregar"));
-    b.setAttribute("aria-label", "Agregar " + p.n); b.onclick = () => { setQ(p.id, 1, origen); toast(p.n + " agregado"); };
+    const b = el("button", "add"); b.append(icon("plus"), document.createTextNode(esPeso(p) ? "Agregar " + gramos(minPeso(p)) : "Agregar"));
+    b.setAttribute("aria-label", "Agregar " + p.n); b.onclick = () => { setQ(p.id, esPeso(p) ? minPeso(p) : 1, origen); toast(p.n + " agregado" + (esPeso(p) ? " (" + gramos(minPeso(p)) + ")" : "")); };
     return b;
+  }
+  if (esPeso(p)) {
+    const w = el("div", "qty peso"), st = pasoPeso(p), mn = minPeso(p);
+    const m = el("button"); m.append(icon("minus")); m.setAttribute("aria-label", n <= mn ? "Quitar " + p.n : "Restar " + st + " g de " + p.n); m.onclick = () => setQ(p.id, n - st < mn ? 0 : n - st, origen);
+    const c = el("span", null, gramos(n)); c.setAttribute("aria-label", gramos(n) + " en el pedido");
+    const pl = el("button"); pl.append(icon("plus")); pl.setAttribute("aria-label", "Sumar " + st + " g de " + p.n); pl.onclick = () => setQ(p.id, n + st, origen);
+    w.append(m, c, pl); return w;
   }
   const w = el("div", "qty");
   const m = el("button"); m.append(icon("minus")); m.setAttribute("aria-label", "Quitar uno de " + p.n); m.onclick = () => setQ(p.id, n - 1, origen);
@@ -202,16 +221,16 @@ function combos() {
     // góndola con fotos recortadas
     const g = el("div", "cmb-g"); g.setAttribute("aria-hidden", "true");
     c.items.slice(0, 4).forEach((it, k) => { const src = "img/recorte/" + it.id + ".webp"; const im = imgNodo(src, ""); im.removeAttribute("width"); im.removeAttribute("height");
-      im.onerror = () => { if (P[it.id].img) im.src = P[it.id].img; }; if (it.q > 1) { const w = el("span", "cmb-ph"); w.append(im, el("b", "cmb-q", "×" + it.q)); g.append(w); } else g.append(im); });
+      im.onerror = () => { if (P[it.id].img) im.src = P[it.id].img; }; if (it.q > 1 || esPeso(P[it.id])) { const w = el("span", "cmb-ph"); w.append(im, el("b", "cmb-q", esPeso(P[it.id]) ? gramos(cantCombo(P[it.id], it.q)) : "×" + it.q)); g.append(w); } else g.append(im); });
     if (pr.fin < pr.suma) { const sl = el("span", "cmb-sello"); sl.append(el("small", null, "Ahorrás"), document.createTextNode(fmt(pr.suma - pr.fin))); g.append(sl); }
     // cuerpo
     const body = el("div", "cmb-body");
-    const ul = el("ul"); c.items.forEach(it => { const p = P[it.id]; const li = el("li"); li.append(el("b", null, it.q + "×"), el("span", null, p.n + (p.p ? " " + p.p : ""))); ul.append(li); });
+    const ul = el("ul"); c.items.forEach(it => { const p = P[it.id]; const li = el("li"); li.append(el("b", null, esPeso(p) ? gramos(cantCombo(p, it.q)) : it.q + "×"), el("span", null, p.n + (p.p && !esPeso(p) ? " " + p.p : ""))); ul.append(li); });
     const pw = el("div", "price" + (pr.fin < pr.suma ? " oferta" : ""));
     if (pr.fin < pr.suma) pw.append(el("s", null, fmt(pr.suma)));
     pw.append(el("small", null, "$"), document.createTextNode(pr.fin.toLocaleString("es-AR")));
     const b = el("button", "btn btn-red cmb-add"); b.type = "button"; b.append(icon(agot ? "x" : "bag"), document.createTextNode(agot ? "Sin stock" : "Agregar combo")); b.disabled = agot;
-    b.onclick = () => { c.items.forEach(it => { cart[it.id] = (cart[it.id] || 0) + it.q; }); store.set("cart", cart);
+    b.onclick = () => { c.items.forEach(it => { cart[it.id] = (cart[it.id] || 0) + cantCombo(P[it.id], it.q); }); store.set("cart", cart);
       c.items.forEach(it => refrescarControles(it.id)); actualizarBarra(true); toast("Combo " + c.n + " agregado");
       b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 900);
       Analytics.track("clic_promocion", { promo_id: c.id, tipo: "combo" }); Analytics.track("agregar_carrito", { item_id: "combo_" + c.id, cantidad: 1, origen: "combo" }); };
@@ -327,7 +346,7 @@ function sugerencias() {
 function waLink(texto) { return "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(texto); }
 function mensaje(datos) {
   const L = lineas();
-  let m = "¡Hola Despensa Luna! Quiero hacer este pedido:\n\n" + L.map(({ p, n }) => "• " + n + " × " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(precioDe(p) * n)).join("\n");
+  let m = "¡Hola Despensa Luna! Quiero hacer este pedido:\n\n" + L.map(({ p, n }) => esPeso(p) ? "• " + gramos(n) + " de " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n)) + " (peso aprox.)" : "• " + n + " × " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n))).join("\n");
   m += "\n\nTotal estimado: " + fmt(total());
   m += "\nNombre: " + datos.nom + "\nDirección: " + datos.dir;
   if (datos.pago) m += "\nPago: " + datos.pago;
@@ -350,9 +369,9 @@ function pintarCarrito() {
   L.forEach(({ p, n }) => {
     const li = el("div", "li"); li.dataset.pid = p.id; li.dataset.origen = "carrito";
     if (p.img) { const i = imgNodo(p.img, ""); i.width = 46; i.height = 46; li.append(i); } else li.append(el("div", "noimg"));
-    const t = el("div", "t"); t.append(el("b", null, p.n), el("span", null, [p.p, fmt(precioDe(p)) + " c/u"].filter(Boolean).join(" · ")));
+    const t = el("div", "t"); t.append(el("b", null, p.n), el("span", null, [p.p, esPeso(p) ? precioTexto(p) : fmt(precioDe(p)) + " c/u"].filter(Boolean).join(" · ")));
     const ctl = el("div", "ctl"); ctl.append(control(p, "carrito"));
-    const lr = el("div", "lrow"); lr.append(ctl, el("div", "sub", fmt(precioDe(p) * n)));
+    const lr = el("div", "lrow"); lr.append(ctl, el("div", "sub", fmt(subtotal(p, n))));
     li.append(t, lr); B.append(li);
   });
   const sg = sugerencias();
@@ -360,9 +379,9 @@ function pintarCarrito() {
     const w = el("div", "sugg"); w.append(el("h3", null, "Suele ir bien con tu pedido"));
     const r = el("div", "sugg-row");
     sg.forEach(p => { const c = el("div", "sg"); if (p.img) { const i = imgNodo(p.img, ""); i.width = 60; i.height = 60; c.append(i); }
-      c.append(el("b", null, p.n), el("span", "p", fmt(precioDe(p))));
+      c.append(el("b", null, p.n), el("span", "p", precioTexto(p)));
       const b = el("button"); b.append(icon("plus"), document.createTextNode("Sumar")); b.setAttribute("aria-label", "Sumar " + p.n);
-      b.onclick = () => { setQ(p.id, 1, "sugerencia"); toast(p.n + " agregado"); }; c.append(b); r.append(c); });
+      b.onclick = () => { setQ(p.id, esPeso(p) ? minPeso(p) : 1, "sugerencia"); toast(p.n + " agregado"); }; c.append(b); r.append(c); });
     w.append(r); B.append(w);
   }
   const tt = el("div", "tot"); tt.append(el("span", null, "Total estimado"), el("b", null, fmt(total()))); B.append(tt);
@@ -461,7 +480,7 @@ function fallo() {
 }
 fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
   D = j; cfg = j.config; D.productos.forEach(p => P[p.id] = p);
-  Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; }); store.set("cart", cart);
+  Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
