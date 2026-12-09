@@ -227,7 +227,9 @@ function rieles() {
   if (f) { const nd = D.necesidades.find(n => n.id === f.necesidad); if (nd) { const ids = new Set(productosNecesidad(nd).map(p => p.id)); dest = dest.sort((a, b) => ids.has(b.id) - ids.has(a.id)); } }
   $("destW").hidden = !dest.length; const R1 = $("dest"); R1.textContent = ""; dest.forEach(p => R1.append(tarjeta(p, "destacados")));
   const nue = D.productos.filter(p => p.nuevo && !p.agotado).sort((a, b) => !!b.img - !!a.img);
-  $("nuevosW").hidden = !nue.length; const R2 = $("nuevos"); R2.textContent = ""; nue.forEach(p => R2.append(tarjeta(p, "nuevos")));
+  $("nuevosW").hidden = !nue.length; const R2 = $("nuevos"); R2.textContent = "";
+  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R2, nue.map(p => () => tarjeta(p, "nuevos")), { etiqueta: "Nuevos ingresos", clase: "crs-prods", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
+  else { R2.className = "rail prods"; nue.forEach(p => R2.append(tarjeta(p, "nuevos"))); }
 }
 function repetir() {
   const u = store.get("ultimo", null); const W = $("repetirW");
@@ -448,6 +450,6 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
-  ["dest", "nuevos", "promos"].forEach(flechas);
+  ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();

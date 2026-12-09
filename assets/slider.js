@@ -147,7 +147,7 @@ function init(host, conf, api) {
    flechas, puntos, arrastre, teclado y movimiento reducido. */
 function tarjetas(host, fabricas, conf) {
   conf = conf || {};
-  const n = fabricas.length; host.textContent = ""; host.className = "crs"; if (!n) return;
+  const n = fabricas.length; host.textContent = ""; host.className = "crs" + (conf.clase ? " " + conf.clase : ""); if (!n) return;
   const reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR = reducir ? 0 : (conf.transicionMs || 500), AUTO = conf.autoplayMs || 6000, K = Math.min(n, 5);
   host.setAttribute("role", "region"); host.setAttribute("aria-roledescription", "carrusel"); host.setAttribute("aria-label", conf.etiqueta || "Carrusel");

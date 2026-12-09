@@ -349,3 +349,16 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .dest-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:520px){.dest-in .rnav{display:none}.dest-in h2{font-size:24px}.dest-logo,.dest-logo svg{width:40px;height:40px}}
 @media(max-width:360px){.dest-in h2{font-size:21px}.dest-logo,.dest-logo svg{width:34px;height:34px}.dest-more{padding:8px 11px;font-size:12.5px}.dest-in .sec-h{padding:0 12px;gap:8px}.dest-tit{gap:7px}}
+
+/* ---------- nuevos ingresos ---------- */
+.nue-sec{padding-top:26px}
+.nue-h{align-items:center;flex-wrap:nowrap}
+.nue-tit{display:flex;align-items:center;gap:10px;min-width:0}
+.nue-tit>div{min-width:0}
+.nue-tit p{margin:2px 0 0;width:auto;color:var(--muted);font-weight:600;font-size:13px}
+.nue-badge{flex-shrink:0;background:var(--yel);color:var(--wine);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:8px;transform:rotate(-6deg);box-shadow:0 2px 0 rgba(142,42,34,.25)}
+.crs-prods .crs-track>*{flex:0 0 44%}
+@media(min-width:640px){.crs-prods .crs-track>*{flex-basis:calc((100% - 20px)/3)}}
+@media(min-width:960px){.crs-prods .crs-track>*{flex-basis:calc((100% - 60px)/6)}}
+.crs-prods .crs-arr{top:62px}
+#nuevosW .card .tag.nuevo{display:none}
