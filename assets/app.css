@@ -8,8 +8,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Inter,system-ui,-apple-system,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Inter,system-ui,-apple-system,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));overflow-x:hidden;overflow-x:clip}
 body.lock{overflow:hidden}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
@@ -176,18 +176,23 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 @media(min-width:600px){.sits{grid-auto-columns:46%}}
 @media(min-width:960px){.sits{grid-auto-columns:calc((100% - 20px)/3)}}
 .sit{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44%;min-height:150px;border-radius:18px;overflow:hidden;text-decoration:none;isolation:isolate}
-.sit::after{content:"";position:absolute;left:52%;right:0;bottom:0;height:22px;background:rgba(0,0,0,.14);z-index:-1}
+
 .sit-tx{padding:14px 0 14px 15px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .sit .k{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 .sit h3{font-size:21px;line-height:1.02;margin-top:4px}
 .sit p{margin:5px 0 0;font-size:12.5px;font-weight:600;opacity:.88;line-height:1.3}
 .sit .go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:13px}
-.sit .gondola{padding:12px 8px 16px 0;height:150px}
+.sit{box-shadow:inset 0 -12px 0 rgba(0,0,0,.16)}
+.sit.t-amarillo,.sit.t-crema{box-shadow:inset 0 -12px 0 rgba(142,42,34,.14)}
+.sit-tx{padding-bottom:22px!important}
+.sit .gondola{padding:12px 10px 12px 0;height:150px;gap:4px;justify-content:flex-end}
+.sit .gondola img{margin-left:0;flex:0 1 auto;min-width:0;max-width:48%}
+.sit .gondola img.caja{margin-left:0}
 .t-rojo{background:var(--red);color:#fff}
 .t-amarillo{background:var(--yel);color:var(--wine)}
 .t-vino{background:var(--wine);color:#fff}
 .t-crema{background:var(--cream);color:var(--ink)}
-.t-amarillo::after,.t-crema::after{background:rgba(142,42,34,.12)}
+
 
 /* ---------- combos ---------- */
 .combos{grid-auto-columns:84%}

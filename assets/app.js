@@ -310,7 +310,7 @@ function chips() {
 function marcarChip() {
   const h = location.hash; let act = null;
   document.querySelectorAll("#cats .cat").forEach(a => { const on = q ? false : (a.dataset.h === h || (!h && !a.dataset.h)); a.setAttribute("aria-current", on ? "page" : "false"); if (on) act = a; });
-  if (act) act.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  if (act) { const C = $("cats"); C.scrollTo({ left: Math.max(0, act.offsetLeft - (C.clientWidth - act.offsetWidth) / 2), behavior: "smooth" }); }
 }
 function vista() {
   const h = decodeURIComponent(location.hash.slice(1));
