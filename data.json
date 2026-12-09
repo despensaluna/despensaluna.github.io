@@ -2480,7 +2480,7 @@
   {
    "id": "gomitas-sueltas",
    "n": "Gomitas",
-   "p": "Por peso",
+   "p": "Sueltas",
    "precio": 3000,
    "c": "snacks",
    "img": "img/gomitas-sueltas.webp",
@@ -2488,7 +2488,12 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   }
   },
   {
    "id": "alfajor-marley",
