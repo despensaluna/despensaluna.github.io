@@ -503,3 +503,16 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .menu-i>svg{width:14px;height:14px;color:var(--grey);flex-shrink:0}
 .menu-i.esp .mi-f{background:var(--yel);border-color:var(--yel);color:var(--wine)}
 @media (prefers-reduced-motion:reduce){.menu-p,.menu-bg{transition:none}.menu.open .menu-i{animation:none;opacity:1;transform:none}}
+
+/* ---------- tira en movimiento ---------- */
+.tira{background:var(--wine);color:#fff;overflow:hidden;white-space:nowrap;font:800 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding-top:env(safe-area-inset-top,0px)}
+.tira-in{display:inline-flex;width:max-content;animation:tira var(--tira-s,40s) linear infinite}
+.tira:hover .tira-in{animation-play-state:paused}
+.tira-g{display:inline-flex;align-items:center}
+.tira-m{display:inline-flex;align-items:center;gap:8px;padding:8px 0}
+.tira-m:nth-child(4n+1) b{color:var(--yel)}
+.tira-m b{font-weight:800}
+.tira-sep{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yel);margin:0 22px;opacity:.8}
+.tira-ic{font-size:14px;line-height:1}
+@keyframes tira{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tira-in{animation:none}}

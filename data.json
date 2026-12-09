@@ -54,7 +54,20 @@
   "analytics": {
    "ga4": ""
   },
-  "stockSincronizado": "2026-12-09 14:52"
+  "stockSincronizado": "2026-12-09 14:52",
+  "tira": {
+   "activa": true,
+   "segundos": 40,
+   "mensajes": [
+    {"t": "¡Felices fiestas!", "ic": "🎄"},
+    {"t": "Envío sin cargo a todo el barrio", "ic": "🛵"},
+    {"t": "Sin mínimo de compra", "ic": "🛒"},
+    {"t": "Abierto todos los días de 8 a 00 h", "ic": "🕗"},
+    {"t": "Pedí por WhatsApp al 11 5745-5582", "ic": "💬"},
+    {"t": "Combos listos para la cena, el mate y la previa", "ic": "🍕"},
+    {"t": "Pagás en efectivo o transferencia", "ic": "💵"}
+   ]
+  }
  },
  "categorias": [
   {

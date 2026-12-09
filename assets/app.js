@@ -474,6 +474,26 @@ function flechas(id) {
 
 
 /* ---------- barra de categorías deslizable ---------- */
+/* ---------- tira en movimiento ---------- */
+function tira() {
+  const t = cfg.tira; if (!t || !t.activa || !(t.mensajes || []).length) return;
+  const T = $("tira"), I = $("tiraIn"); I.textContent = "";
+  const grupo = (oculto) => {
+    const g = el("div", "tira-g"); if (oculto) g.setAttribute("aria-hidden", "true");
+    // repetir los mensajes hasta llenar pantallas anchas
+    const veces = Math.max(1, Math.ceil(2400 / (t.mensajes.length * 260)));
+    for (let r = 0; r < veces; r++) t.mensajes.forEach(m => {
+      const s = el("span", "tira-m"); if (m.ic) s.append(el("span", "tira-ic", m.ic)); s.append(el("b", null, m.t));
+      g.append(s, el("span", "tira-sep"));
+    });
+    return g;
+  };
+  I.append(grupo(false), grupo(true));
+  I.style.setProperty("--tira-s", ((t.segundos || 40) * Math.max(1, Math.ceil(2400 / (t.mensajes.length * 260)))) + "s");
+  T.setAttribute("role", "marquee"); T.setAttribute("aria-label", "Novedades de Despensa Luna");
+  T.hidden = false;
+}
+
 /* ---------- panel deslizante de categorías ---------- */
 let menuCerrando = 0;
 function armarMenu() {
@@ -592,7 +612,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); pintar(); actualizarBarra();
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
