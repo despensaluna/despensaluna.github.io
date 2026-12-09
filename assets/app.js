@@ -187,7 +187,7 @@ function promos() {
 function combos() {
   const cs = (D.combos || []).filter(c => c.activo !== false && c.items.every(it => P[it.id]));
   $("combosW").hidden = !cs.length; const R = $("combos"); R.textContent = "";
-  cs.forEach(c => {
+  const crear = c => () => {
     const a = el("article", "combo");
     const ph = el("div", "cph"); c.items.forEach(it => { if (P[it.id].img) { const i = imgNodo(P[it.id].img, ""); i.removeAttribute("width"); i.removeAttribute("height"); ph.append(i); } });
     const ul = el("ul"); c.items.forEach(it => { const li = el("li"); li.append(el("span", null, (it.q > 1 ? it.q + " × " : "") + P[it.id].n + (P[it.id].p ? " " + P[it.id].p : "")), el("span", null, fmt(precioDe(P[it.id]) * it.q))); ul.append(li); });
@@ -202,8 +202,10 @@ function combos() {
     const ft = el("div", "foot2"); ft.append(pw, b);
     a.append(ph, el("h3", null, c.n), el("div", "sub", c.sub || ""), ul, ft);
     if (pr.fin < pr.suma) a.querySelector(".sub").textContent += " · ahorrás " + fmt(pr.suma - pr.fin);
-    R.append(a);
-  });
+    return a;
+  };
+  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R, cs.map(crear), { etiqueta: "Combos Luna", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
+  else cs.forEach(c => R.append(crear(c)()));
 }
 function productosNecesidad(nd) {
   if (nd.cats) return D.productos.filter(p => nd.cats.includes(p.c));
@@ -446,6 +448,6 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); pintar(); actualizarBarra();
-  ["combos", "dest", "nuevos", "promos"].forEach(flechas);
+  ["dest", "nuevos", "promos"].forEach(flechas);
 }).catch(fallo);
 })();
