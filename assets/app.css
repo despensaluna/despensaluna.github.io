@@ -322,3 +322,30 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .crs-dots button[aria-current="true"]{width:20px;background:var(--red)}
 @media(max-width:640px){.crs-arr{display:none}}
 @media(min-width:641px) and (max-width:1180px){.crs-prev{left:4px}.crs-next{right:4px}}
+
+/* ---------- destacados: sección protagonista ---------- */
+.dest-sec{padding-top:26px}
+.dest-in{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:16px 0 14px;background:
+  radial-gradient(70% 120% at 100% 0%,rgba(255,199,44,.35),transparent 60%),
+  linear-gradient(135deg,#C8382E 0%,#A92F26 60%,#8E2A22 100%);color:#fff;box-shadow:0 10px 28px rgba(142,42,34,.22)}
+.dest-in::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px)}
+.dest-in .sec-h{padding:0 16px;margin-bottom:12px;align-items:center;flex-wrap:nowrap}
+.dest-tit{display:flex;align-items:center;gap:10px;min-width:0}
+.dest-logo{flex-shrink:0;width:46px;height:46px;display:block;transform:rotate(-8deg);filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.dest-logo svg{width:46px;height:46px}
+.dest-k{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}
+.dest-in h2{font-size:26px;color:#fff;line-height:1}
+.dest-more{background:var(--yel);color:var(--wine);border-radius:999px;padding:9px 14px;font-size:13.5px}
+.dest-in .rnav-b{background:rgba(255,255,255,.95);border-color:transparent}
+.dest-in .rail{margin:0;padding:2px 16px 8px;scroll-padding:0 16px}
+.dest-in .card{border:0;box-shadow:0 6px 16px rgba(60,10,5,.22)}
+.dest-in .card .tag.dest{display:none}
+.dest-in .card .price{color:var(--red)}
+@media(min-width:760px){.dest-in{padding:22px 0 18px}.dest-in .sec-h{padding:0 24px}.dest-in .rail{padding:2px 24px 10px}.dest-in h2{font-size:32px}.dest-logo,.dest-logo svg{width:56px;height:56px}}
+@media(min-width:960px){.dest-in .rail.prods{grid-auto-columns:calc((100% - 48px - 50px)/6)}}
+.dest-in .card{color:var(--ink)}
+.dest-more{white-space:nowrap;flex-shrink:0}
+.dest-tit>div{min-width:0}
+.dest-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.dest-in .rnav{display:none}.dest-in h2{font-size:24px}.dest-logo,.dest-logo svg{width:40px;height:40px}}
+@media(max-width:360px){.dest-in h2{font-size:21px}.dest-logo,.dest-logo svg{width:34px;height:34px}.dest-more{padding:8px 11px;font-size:12.5px}.dest-in .sec-h{padding:0 12px;gap:8px}.dest-tit{gap:7px}}
