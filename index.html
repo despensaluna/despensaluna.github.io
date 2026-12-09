@@ -19,94 +19,55 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=4">
-<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-<symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#FFC72C"></circle><path d="M42 36L43 14 52 23Q57 21 62 23L71 14 72 36Q74 46 70 50H44Q40 46 42 36Z" fill="#8E2A22"></path><path d="M45.5 18.5L46.5 26 50.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M68.5 18.5L67.5 26 63.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M47 32Q50 36.5 53 32Q50 34.5 47 32Z" fill="#FFC72C"></path><path d="M61 32Q64 36.5 67 32Q64 34.5 61 32Z" fill="#FFC72C"></path><path d="M55 38.5H59L57 40.9Z" fill="#FFC72C"></path><path d="M33 46H80L74 70H38Z" fill="#FFC72C" stroke="#8E2A22" stroke-width="4" stroke-linejoin="round"></path><path d="M46 46V70M57 46V70M68 46V70M35.5 58H77" fill="none" stroke="#8E2A22" stroke-width="2"></path><path d="M16 38H27L33 46" fill="none" stroke="#8E2A22" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 70L36 75H74" fill="none" stroke="#8E2A22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="42" cy="81" r="5" fill="#8E2A22"></circle><circle cx="68" cy="81" r="5" fill="#8E2A22"></circle><ellipse cx="49" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse><ellipse cx="65" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse></symbol>
-<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h4.5l3.5 3.5V16h-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.3c.3-.6.7-.6 1-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5 0 .5-.2 1.2-.8 1.6-.6.4-1.6.6-3.1-.1-1.7-.8-3.2-2.3-4-4-.6-1.3-.6-2.3-.2-3z" fill="currentColor"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
-</svg>
 <a class="skip" href="#catalogo">Ir a los productos</a>
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a class="brand" href="#" aria-label="Despensa Luna, inicio"><svg class="lg" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg><span><b>Despensa Luna</b><small>Barrio Cardales Chico</small></span></a>
+    <a class="brand" href="#" data-home><svg role="img" aria-label="Logo de Despensa Luna: gatito asomado en un carrito de supermercado" width="40" height="40" aria-hidden="true" viewBox="0 0 100 100" style="flex-shrink: 0"><circle cx="50" cy="50" r="48" fill="#FFC72C"></circle><path d="M42 36L43 14 52 23Q57 21 62 23L71 14 72 36Q74 46 70 50H44Q40 46 42 36Z" fill="#8E2A22"></path><path d="M45.5 18.5L46.5 26 50.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M68.5 18.5L67.5 26 63.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M47 32Q50 36.5 53 32Q50 34.5 47 32Z" fill="#FFC72C"></path><path d="M61 32Q64 36.5 67 32Q64 34.5 61 32Z" fill="#FFC72C"></path><path d="M55 38.5H59L57 40.9Z" fill="#FFC72C"></path><path d="M33 46H80L74 70H38Z" fill="#FFC72C" stroke="#8E2A22" stroke-width="4" stroke-linejoin="round"></path><path d="M46 46V70M57 46V70M68 46V70M35.5 58H77" fill="none" stroke="#8E2A22" stroke-width="2"></path><path d="M16 38H27L33 46" fill="none" stroke="#8E2A22" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 70L36 75H74" fill="none" stroke="#8E2A22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="42" cy="81" r="5" fill="#8E2A22"></circle><circle cx="68" cy="81" r="5" fill="#8E2A22"></circle><ellipse cx="49" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse><ellipse cx="65" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse></svg><span><b>Despensa Luna</b><small>Barrio Cardales Chico</small></span></a>
     <span class="estado" id="estado" aria-live="polite"></span>
-    <button class="cart-btn" id="cartBtn" type="button" aria-label="Ver mi pedido"><svg><use href="#i-cart"/></svg><span class="badge" id="badge" hidden>0</span></button>
+    <button class="cart-btn" id="cartBtn" aria-label="Ver mi pedido"><svg><use href="#i-cart"/></svg><span class="badge" id="badge" hidden>0</span></button>
   </div>
 </header>
-<div class="aviso-cierre" id="avisoCierre" hidden role="status"><div class="wrap"><svg><use href="#i-clock"/></svg><span></span></div></div>
 
 <main id="main">
 <section class="hero wrap" id="hero" aria-labelledby="heroT">
   <div class="hero-card">
     <div class="hero-tx">
-      <span class="hero-k">Tu almacén del barrio</span>
       <h1 id="heroT">¿Te falta algo? <span>No salgas de casa.</span></h1>
-      <ul class="hero-chips"><li><svg><use href="#i-truck"/></svg>Envío sin cargo</li><li><svg><use href="#i-bag"/></svg>Sin mínimo</li><li><svg><use href="#i-clock"/></svg>8 a 00 h</li></ul>
-      <div class="hero-cta"><a class="btn btn-yel" href="#dest" id="ctaComprar">Comprar ahora</a><a class="btn btn-ghost" id="ctaWA" target="_blank" rel="noopener" href="#" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg><span class="lbl">WhatsApp</span></a></div>
+      <p>Armá tu pedido acá y te lo llevamos <b>sin cargo</b>, sin mínimo de compra.</p>
+      <div class="hero-cta"><a class="btn btn-yel" href="#buscar" id="ctaComprar">Comprar ahora</a><a class="btn btn-ghost" id="ctaWA" target="_blank" rel="noopener" href="#" aria-label="Escribinos por WhatsApp"><svg><use href="#i-wa"/></svg><span class="lbl">Escribinos</span></a></div>
     </div>
-    <div class="hero-vis" aria-hidden="true">
-      <div class="hero-sello"><svg class="lg" width="52" height="52" aria-hidden="true"><use href="#logo"/></svg></div>
-      <div id="heroGondola"></div>
-    </div>
-    <div class="estante"></div>
+    <div class="hero-pics" id="heroPics" aria-hidden="true"></div>
   </div>
+  <ul class="perks">
+    <li><svg><use href="#i-truck"/></svg><span><b>Envío sin cargo</b>a tu casa</span></li>
+    <li><svg><use href="#i-bag"/></svg><span><b>Sin mínimo</b>pedí lo que necesites</span></li>
+    <li><svg><use href="#i-clock"/></svg><span><b>8 a 00 h</b>todos los días</span></li>
+  </ul>
 </section>
 
 <div class="bar" id="buscar">
   <div class="wrap">
-    <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="¿Qué necesitás? Yerba, coca, pan…" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search"><button class="clear" id="qClear" type="button" aria-label="Borrar búsqueda" hidden><svg><use href="#i-x"/></svg></button></label>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="¿Qué necesitás? Yerba, coca, pan…" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search"><button class="clear" id="qClear" aria-label="Borrar búsqueda" hidden><svg><use href="#i-x"/></svg></button></label>
     <nav class="cats" id="cats" aria-label="Categorías"></nav>
   </div>
 </div>
 
 <div id="home">
   <section class="wrap sec" id="repetirW" hidden><div class="repeat" id="repetir"></div></section>
-  <section class="wrap sec sec-promo" id="promosW" hidden aria-labelledby="promosT">
-    <div class="sec-h"><div><h2 id="promosT"><svg><use href="#i-tag"/></svg>Ofertas</h2><p id="promosSub"></p></div><a class="more" href="#promos">Ver todas</a></div>
-    <div class="rail prods" id="promos"></div>
-  </section>
-  <section class="wrap sec" id="destW" hidden aria-labelledby="destT">
-    <div class="sec-h"><div><h2 id="destT">Precios destacados</h2><p id="destSub"></p></div></div>
-    <div class="rail prods" id="dest"></div>
-  </section>
-  <section class="wrap sec" aria-labelledby="sitsT">
-    <div class="sec-h"><div><h2 id="sitsT">¿Qué te pasó hoy?</h2><p>Elegí la situación y te mostramos lo que necesitás</p></div></div>
-    <div class="rail sits" id="sits"></div>
-  </section>
-  <section class="wrap sec" id="combosW" hidden aria-labelledby="combosT">
-    <div class="sec-h"><div><h2 id="combosT">Combos Luna</h2><p>Todo junto, con un solo toque</p></div></div>
-    <div class="rail combos" id="combos"></div>
-  </section>
-  <section class="wrap sec" id="escW" hidden aria-labelledby="escT">
-    <div class="sec-h"><div><h2 id="escT">Lo esencial</h2><p id="escSub"></p></div></div>
-    <div class="rail minis" id="esenciales"></div>
-  </section>
-  <section class="wrap sec" id="nuevosW" hidden aria-labelledby="nuevosT">
-    <div class="sec-h"><div><h2 id="nuevosT">Nuevos ingresos</h2><p>Lo último que llegó a la despensa</p></div></div>
-    <div class="rail prods" id="nuevos"></div>
-  </section>
+  <section class="wrap sec" aria-labelledby="campT"><h2 class="vh" id="campT">Campañas</h2><div class="rail camps" id="camps"></div></section>
+  <section class="wrap sec" id="promosW" hidden aria-labelledby="promosT"><div class="sec-h"><h2 id="promosT">Promociones</h2></div><div class="rail" id="promos"></div></section>
+  <section class="wrap sec" id="combosW" hidden aria-labelledby="combosT"><div class="sec-h"><h2 id="combosT">Combos Luna</h2><p>Todo lo que necesitás, con un toque</p></div><div class="rail combos" id="combos"></div></section>
+  <section class="wrap sec" aria-labelledby="needT"><div class="sec-h"><h2 id="needT">¿Qué estás resolviendo?</h2></div><div class="needs" id="needs"></div></section>
+  <section class="wrap sec" id="destW" hidden aria-labelledby="destT"><div class="sec-h"><h2 id="destT">Destacados</h2><button class="more" data-go="f:dest">Ver todos</button></div><div class="rail prods" id="dest"></div></section>
+  <section class="wrap sec" id="nuevosW" hidden aria-labelledby="nuevosT"><div class="sec-h"><h2 id="nuevosT">Nuevos ingresos</h2><button class="more" data-go="f:nuevo">Ver todos</button></div><div class="rail prods" id="nuevos"></div></section>
 </div>
 
 <section class="wrap sec" id="catalogo" aria-labelledby="catT">
-  <div class="res-top"><a class="more" id="volver" href="#" hidden>‹ Inicio</a><button class="share-btn" id="shareVista" type="button" hidden><svg><use href="#i-share"/></svg>Compartir</button></div>
-  <div class="sec-h"><div><h2 id="catT">Todos los productos</h2><p id="catSub" hidden></p></div></div>
+  <div class="sec-h res-h"><h2 id="catT">Todos los productos</h2><button class="more" id="volver" hidden>‹ Volver al inicio</button></div>
   <div id="lista"></div>
 </section>
 
@@ -122,27 +83,42 @@
     <details><summary>¿Los precios pueden cambiar?</summary><p>Los mantenemos actualizados, pero el total final te lo confirmamos por WhatsApp antes de llevarte el pedido.</p></details>
     <details><summary>¿Cómo pago?</summary><p id="faqPago"></p></details>
   </div>
-  <button class="btn btn-line share-tienda" type="button" data-share="tienda"><svg><use href="#i-share"/></svg>Compartir la tienda con un vecino</button>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="brand"><svg class="lg" width="44" height="44" aria-hidden="true"><use href="#logo"/></svg><span><b>Despensa Luna</b><small>Tu almacén del barrio</small></span></div>
+    <div class="brand"><svg role="img" aria-label="Logo de Despensa Luna: gatito asomado en un carrito de supermercado" width="44" height="44" aria-hidden="true" viewBox="0 0 100 100" style="flex-shrink: 0"><circle cx="50" cy="50" r="48" fill="#FFC72C"></circle><path d="M42 36L43 14 52 23Q57 21 62 23L71 14 72 36Q74 46 70 50H44Q40 46 42 36Z" fill="#8E2A22"></path><path d="M45.5 18.5L46.5 26 50.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M68.5 18.5L67.5 26 63.5 23Z" fill="#FFC72C" opacity="0.5"></path><path d="M47 32Q50 36.5 53 32Q50 34.5 47 32Z" fill="#FFC72C"></path><path d="M61 32Q64 36.5 67 32Q64 34.5 61 32Z" fill="#FFC72C"></path><path d="M55 38.5H59L57 40.9Z" fill="#FFC72C"></path><path d="M33 46H80L74 70H38Z" fill="#FFC72C" stroke="#8E2A22" stroke-width="4" stroke-linejoin="round"></path><path d="M46 46V70M57 46V70M68 46V70M35.5 58H77" fill="none" stroke="#8E2A22" stroke-width="2"></path><path d="M16 38H27L33 46" fill="none" stroke="#8E2A22" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 70L36 75H74" fill="none" stroke="#8E2A22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="42" cy="81" r="5" fill="#8E2A22"></circle><circle cx="68" cy="81" r="5" fill="#8E2A22"></circle><ellipse cx="49" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse><ellipse cx="65" cy="46" rx="4" ry="3" fill="#8E2A22"></ellipse></svg><span><b>Despensa Luna</b><small>Tu almacén del barrio</small></span></div>
     <div><small>Pedidos por WhatsApp</small><a class="num" id="footWA" target="_blank" rel="noopener" href="#">11 5745-5582</a></div>
     <div><small>Dónde estamos</small><b>Barrio Cardales Chico</b></div>
     <div><small>Horario</small><b>Todos los días de 8 a 00 h</b></div>
   </div>
 </footer>
 
-<div class="cartbar" id="cartbar" hidden><button id="openCart" type="button"><span class="cb-l"><span class="cnt" id="cnt">0</span>Ver mi pedido</span><span id="ctot">$0</span></button></div>
+<div class="cartbar" id="cartbar" hidden><button id="openCart"><span class="cb-l"><span class="cnt" id="cnt">0</span>Ver mi pedido</span><span id="ctot">$0</span></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetT">
-    <div class="panel-h"><h2 id="sheetT">Tu pedido</h2><button class="icon-btn" id="closeSheet" type="button" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
+    <div class="panel-h"><h2 id="sheetT">Tu pedido</h2><button class="icon-btn" id="closeSheet" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>
     <div id="sheetBody"></div>
   </div>
 </div>
-<script src="assets/app.js?v=4" defer></script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 10h4.5l3.5 3.5V16h-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.3c.3-.6.7-.6 1-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.3.3.3.5 0 .5-.2 1.2-.8 1.6-.6.4-1.6.6-3.1-.1-1.7-.8-3.2-2.3-4-4-.6-1.3-.6-2.3-.2-3z" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<script src="assets/app.js" defer></script>
 </body>
 </html>
