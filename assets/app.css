@@ -121,6 +121,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .price small{font-size:.6em;margin-right:1px}
 .price s{display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--grey);letter-spacing:0;margin-bottom:2px}
 .price.oferta{color:var(--red)}
+.price .x-pack{display:inline-block;margin-left:6px;vertical-align:middle;background:var(--yel);color:var(--wine);font:800 11.5px Inter,sans-serif;letter-spacing:0;border-radius:6px;padding:3px 6px}
 .add{margin-top:auto;border:0;background:var(--red);color:#fff;border-radius:12px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:14px;cursor:pointer;width:100%}
 .add svg{font-size:18px}
 .add:active{transform:scale(.98)}

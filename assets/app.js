@@ -67,6 +67,8 @@ function promoActiva(p) {
   return true;
 }
 const precioDe = p => promoActiva(p) ? p.promo.precio : p.precio;
+// promo por cantidad: {"pack": {"cant": 2, "precio": 8000}} dentro de promo
+const packDe = p => promoActiva(p) && p.promo.pack && p.promo.pack.cant > 1 && p.promo.pack.precio < precioDe(p) * p.promo.pack.cant ? p.promo.pack : null;
 function comboPrecio(c) {
   const suma = c.items.reduce((a, it) => a + (P[it.id] ? precioDe(P[it.id]) * it.q : 0), 0);
   let fin = suma; const d = c.descuento;
@@ -78,6 +80,7 @@ function precioNodo(p) {
   if (promoActiva(p)) w.append(el("s", null, fmt(p.precio)));
   w.append(el("small", null, "$"), document.createTextNode(Math.round(precioDe(p)).toLocaleString("es-AR")));
   if (esPeso(p)) w.append(el("span", "x-peso", " / " + gramos(uPeso(p))));
+  const pk = packDe(p); if (pk) w.append(el("span", "x-pack", pk.cant + " por " + fmt(pk.precio)));
   return w;
 }
 
@@ -87,7 +90,7 @@ const uPeso = p => (p.peso && p.peso.unidad) || 100;
 const pasoPeso = p => (p.peso && p.peso.paso) || 50;
 const minPeso = p => (p.peso && p.peso.minimo) || pasoPeso(p);
 const gramos = g => g >= 1000 ? (g / 1000).toLocaleString("es-AR", { maximumFractionDigits: 2 }) + " kg" : g + " g";
-const subtotal = (p, n) => esPeso(p) ? precioDe(p) * n / uPeso(p) : precioDe(p) * n;
+const subtotal = (p, n) => { if (esPeso(p)) return precioDe(p) * n / uPeso(p); const pk = packDe(p); return pk ? Math.floor(n / pk.cant) * pk.precio + (n % pk.cant) * precioDe(p) : precioDe(p) * n; };
 const cantTexto = (p, n) => esPeso(p) ? gramos(n) : String(n);
 const precioTexto = p => fmt(precioDe(p)) + (esPeso(p) ? " / " + gramos(uPeso(p)) : "");
 const cantCombo = (p, q) => esPeso(p) ? q * uPeso(p) : q;   // en combos, q = cantidad de unidades de precio (ej. 2 × 100 g)
