@@ -554,7 +554,7 @@ function abrirMenu() {
   $("menuBtn").setAttribute("aria-expanded", "true");
   M.offsetWidth; M.classList.add("open");
   setTimeout(() => { const a = M.querySelector('.menu-i[aria-current="true"]') || $("menuX"); a.focus({ preventScroll: true }); if (a.scrollIntoView && a !== $("menuX")) a.scrollIntoView({ block: "nearest" }); }, 60);
-  if (window.dataLayer) dataLayer.push({ event: "abrir_categorias" });
+  Analytics.track("abrir_categorias", {});
 }
 function cerrarMenu(sinFoco) {
   const M = $("menu"); if (M.hidden) return;
