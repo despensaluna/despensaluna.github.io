@@ -271,7 +271,8 @@ function rieles() {
   else { R2.className = "rail prods"; nue.forEach(p => R2.append(tarjeta(p, "nuevos"))); }
 }
 function repetir() {
-  const u = store.get("ultimo", null); const W = $("repetirW");
+  const W = $("repetirW"); if (!cfg.repetirPedido) { W.hidden = true; return; } // apagado a pedido de Fran
+  const u = store.get("ultimo", null);
   if (!u || !u.items || !u.items.length || unidades()) { W.hidden = true; return; }
   const items = u.items.filter(it => P[it.id] && !P[it.id].agotado); if (!items.length) { W.hidden = true; return; }
   W.hidden = false; const R = $("repetir"); R.textContent = "";
