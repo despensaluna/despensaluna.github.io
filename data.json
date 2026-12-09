@@ -54,7 +54,7 @@
   "analytics": {
    "ga4": ""
   },
-  "stockSincronizado": "2026-12-09 14:41"
+  "stockSincronizado": "2026-12-09 14:52"
  },
  "categorias": [
   {
@@ -660,7 +660,7 @@
    "img": "img/harina-caserita.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -673,7 +673,7 @@
    "img": "img/harina-pureza-pizza.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1141,7 +1141,7 @@
    "img": "img/dulce-de-leche-400.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1180,7 +1180,7 @@
    "img": "img/esencia-vainilla.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1245,7 +1245,7 @@
    "img": "img/budin-9-de-oro-chocolate.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -1297,7 +1297,7 @@
    "img": "img/cremoso-cremigal-100g.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false,
    "peso": {
@@ -1315,7 +1315,7 @@
    "img": "img/jamon-cabana-100g.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false,
    "peso": {
@@ -1333,7 +1333,7 @@
    "img": null,
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false,
    "peso": {
@@ -1382,7 +1382,7 @@
    "img": "img/leche-liviana.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1434,7 +1434,7 @@
    "img": "img/manteca-100.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1486,7 +1486,7 @@
    "img": "img/yogur-ls-bebible-frutilla-900.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1746,7 +1746,7 @@
    "img": "img/agua-manaos-6l.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1772,7 +1772,7 @@
    "img": "img/clight-manzana.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1785,7 +1785,7 @@
    "img": "img/clight-limon-maracuya.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1928,7 +1928,7 @@
    "img": "img/smirnoff-red-berries.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -2045,7 +2045,7 @@
    "img": "img/suavizante-querubin.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2123,7 +2123,7 @@
    "img": "img/espiral-raid-verde.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2227,7 +2227,7 @@
    "img": "img/doncella-protectores.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2240,7 +2240,7 @@
    "img": "img/doncella-tanga.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2253,7 +2253,7 @@
    "img": "img/pan-lactal-dharma-comun.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2487,7 +2487,7 @@
    "img": "img/gomitas-sueltas.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false,
    "peso": {
@@ -2557,7 +2557,7 @@
    "img": "img/palito-frutilla-grido.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
