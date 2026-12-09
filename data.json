@@ -1473,7 +1473,7 @@
    "img": "img/yogur-milkaut-frutilla.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1486,7 +1486,7 @@
    "img": "img/yogur-milkaut-vainilla.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1499,7 +1499,7 @@
    "img": "img/yogur-ls-bebible-frutilla-900.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1512,7 +1512,7 @@
    "img": "img/yogur-ls-bebible-vainilla-900.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1551,7 +1551,7 @@
    "img": "img/yogur-milkaut-bebible-frutilla.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
