@@ -1,5 +1,5 @@
 {
- "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners).",
+ "_ayuda": "Archivo de la tienda. Precios en pesos.\n• Producto: 'promo': {\"precio\": precioPromo, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real (el precio normal queda tachado y se muestra el ahorro). 'agotado': true lo muestra sin stock.\n• Combos: 'descuento' opcional: {\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}. Sin descuento, el precio es la suma.\n• Cierre excepcional: config.cierre.activo = true (con mensaje). Fechas puntuales: config.cierresProgramados = [{\"fecha\":\"2026-12-25\",\"mensaje\":\"...\"}].\n• preciosDestacados.ids y esenciales.ids: listas de productos que se muestran en esas secciones.\n• Enlaces para compartir: #p-ID (producto), #c-ID (categoría), #n-ID (situación), #combo-ID (combo), #promos.",
  "config": {
   "negocio": "Despensa Luna",
   "ubicacion": "Barrio Cardales Chico",
@@ -52,8 +52,14 @@
    ]
   },
   "analytics": {
-   "ga4": ""
-  }
+   "ga4": "",
+   "_nota": "Pegá acá el ID de medición de Google Analytics 4 (empieza con G-). Vacío = no se envía nada a Google."
+  },
+  "cierre": {
+   "activo": false,
+   "mensaje": "Hoy estamos cerrados. Podés dejar tu pedido y te respondemos apenas abramos."
+  },
+  "cierresProgramados": []
  },
  "categorias": [
   {
@@ -125,7 +131,7 @@
   {
    "id": "mates",
    "n": "Para el mate",
-   "sub": "Yerba y algo dulce",
+   "sub": "Yerba, azúcar y bizcochitos",
    "foto": "playadito-500",
    "ids": [
     "playadito-500",
@@ -141,12 +147,58 @@
     "pepas-terepin",
     "rc-varitas-150"
    ],
-   "enMenu": true
+   "enMenu": true,
+   "titulo": "Se terminó la yerba",
+   "fotos": [
+    "playadito-500",
+    "azucar-1kg",
+    "9-de-oro-clasicos"
+   ],
+   "tema": "amarillo",
+   "enInicio": true,
+   "orden": 3
+  },
+  {
+   "id": "visitas",
+   "n": "Cayeron visitas",
+   "titulo": "Cayeron visitas",
+   "sub": "Algo para picar y para tomar",
+   "fotos": [
+    "good-show-cheddar",
+    "quilmes-lata",
+    "coca-cola-225"
+   ],
+   "tema": "rojo",
+   "enMenu": true,
+   "ids": [
+    "good-show-cheddar",
+    "good-show-cebolla-crema",
+    "papas-asado-criollo",
+    "chisito-good-show",
+    "batata-good-show",
+    "good-show-picante",
+    "good-show-huevo-frito",
+    "good-show-pimienta",
+    "quilmes-lata",
+    "brahma-lata",
+    "budweiser-lata-473",
+    "heineken-lata-710",
+    "coca-cola-225",
+    "sprite-225",
+    "manaos-cola-225",
+    "vino-toro",
+    "criollitas",
+    "mini-crackers",
+    "jamon-cabana-100g",
+    "queso-tybo-pinasco-100g"
+   ],
+   "enInicio": true,
+   "orden": 0
   },
   {
    "id": "cena",
    "n": "La cena",
-   "sub": "Resolvé en minutos",
+   "sub": "Hamburguesas, fideos o empanadas",
    "foto": "medallon-paty-express",
    "ids": [
     "medallon-paty-express",
@@ -166,12 +218,21 @@
     "jamon-cabana-100g",
     "queso-tybo-pinasco-100g"
    ],
-   "enMenu": true
+   "enMenu": true,
+   "titulo": "¿Qué hay de cena?",
+   "fotos": [
+    "medallon-paty-express",
+    "pan-hamburguesa",
+    "pure-tomate"
+   ],
+   "tema": "rojo",
+   "enInicio": true,
+   "orden": 2
   },
   {
    "id": "calor",
    "n": "Para el calor",
-   "sub": "Bebidas y helados",
+   "sub": "Gaseosas, cervezas y helados",
    "foto": "coca-cola-225",
    "cats": [
     "bebidas",
@@ -179,12 +240,21 @@
     "energizantes",
     "helados"
    ],
-   "enMenu": true
+   "enMenu": true,
+   "titulo": "Este calor no da más",
+   "fotos": [
+    "coca-cola-225",
+    "heineken-lata-710",
+    "palito-naranja-grido"
+   ],
+   "tema": "vino",
+   "enInicio": true,
+   "orden": 1
   },
   {
    "id": "merienda",
    "n": "La merienda",
-   "sub": "Leche, galletitas, budines",
+   "sub": "Leche, chocolatada y galletitas",
    "foto": "toddy-180",
    "ids": [
     "leche-clasica",
@@ -205,23 +275,41 @@
     "budin-9-de-oro-chocolate",
     "budin-nevares-choco-choco"
    ],
-   "enMenu": true
+   "enMenu": true,
+   "titulo": "Llegan los chicos del cole",
+   "fotos": [
+    "toddy-180",
+    "leche-clasica",
+    "oreo-118"
+   ],
+   "tema": "amarillo",
+   "enInicio": true,
+   "orden": 4
   },
   {
    "id": "hogar",
    "n": "Indispensables del hogar",
-   "sub": "Limpieza e higiene",
+   "sub": "Limpieza e higiene sin salir",
    "foto": "papel-higienico",
    "cats": [
     "limpieza",
     "higiene"
    ],
-   "enMenu": true
+   "enMenu": true,
+   "titulo": "Se acabó el papel",
+   "fotos": [
+    "papel-higienico",
+    "lavandina-querubin",
+    "ayudin-gel-lavanda"
+   ],
+   "tema": "crema",
+   "enInicio": true,
+   "orden": 5
   },
   {
    "id": "desayuno",
    "n": "El desayuno",
-   "sub": "Café, leche y pan",
+   "sub": "Café, leche y pan para el desayuno",
    "foto": "cafe-arlistan",
    "ids": [
     "cafe-arlistan",
@@ -239,12 +327,21 @@
     "cremoso-cremigal-100g",
     "jamon-cabana-100g"
    ],
-   "enMenu": false
+   "enMenu": false,
+   "titulo": "Arrancá el día",
+   "fotos": [
+    "cafe-arlistan",
+    "leche-clasica",
+    "pan-lactal-mesa"
+   ],
+   "tema": "amarillo",
+   "enInicio": false,
+   "orden": 99
   },
   {
    "id": "almuerzo",
    "n": "El almuerzo",
-   "sub": "Pastas, arroz y más",
+   "sub": "Pastas, arroz y algo para tomar",
    "foto": "fideos-spaghetti",
    "ids": [
     "fideos-spaghetti",
@@ -263,7 +360,16 @@
     "agua-villa-del-sur",
     "coca-cola-225"
    ],
-   "enMenu": false
+   "enMenu": false,
+   "titulo": "Resolvé el almuerzo",
+   "fotos": [
+    "fideos-spaghetti",
+    "pure-tomate",
+    "coca-cola-225"
+   ],
+   "tema": "rojo",
+   "enInicio": false,
+   "orden": 99
   }
  ],
  "combos": [
@@ -2482,5 +2588,37 @@
    "promo": null,
    "recorte": false
   }
- ]
+ ],
+ "preciosDestacados": {
+  "titulo": "Precios destacados",
+  "sub": "Los de todos los días, a la vista",
+  "ids": [
+   "playadito-500",
+   "coca-cola-225",
+   "brahma-lata",
+   "manaos-cola-225",
+   "fideos-spaghetti",
+   "azucar-1kg",
+   "harina-caserita",
+   "pan-lactal-mesa"
+  ]
+ },
+ "esenciales": {
+  "titulo": "Lo esencial",
+  "sub": "Lo que nunca puede faltar en casa",
+  "ids": [
+   "leche-clasica",
+   "pan-lactal-mesa",
+   "playadito-500",
+   "azucar-1kg",
+   "aceite-natura",
+   "fideos-spaghetti",
+   "arroz-gallo-oro",
+   "harina-caserita",
+   "sal-fina",
+   "agua-villa-del-sur",
+   "papel-higienico",
+   "lavandina-querubin"
+  ]
+ }
 }
