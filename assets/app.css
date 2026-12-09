@@ -388,3 +388,42 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 @media(max-width:360px){.nue-in h2{font-size:21px}.nue-more{padding:8px 11px;font-size:12.5px}.nue-in .sec-h{padding:0 12px;gap:8px}.nue-in .crs{padding:0 12px 22px}}
 .nue-in .card{color:var(--ink)}
 @media(max-width:520px){.nue-in .nue-badge{font-size:10.5px;padding:5px 8px}.nue-tit{gap:8px}}
+
+/* ---------- combos (tarjetas con góndola) ---------- */
+.crs-cmb .crs-track>*{flex:0 0 84%}
+@media(min-width:640px){.crs-cmb .crs-track>*{flex-basis:calc((100% - 10px)/2)}}
+@media(min-width:960px){.crs-cmb .crs-track>*{flex-basis:calc((100% - 36px)/4)}}
+.crs-cmb .crs-arr{top:110px}
+.cmb{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(31,23,20,.07);min-width:0}
+.cmb.t-rojo{--c:var(--red);--fg:#fff;--k:var(--yel);--sh:rgba(0,0,0,.16)}
+.cmb.t-amarillo{--c:var(--yel);--fg:var(--wine);--k:var(--red);--sh:rgba(142,42,34,.16)}
+.cmb.t-vino{--c:var(--wine);--fg:#fff;--k:var(--yel);--sh:rgba(0,0,0,.22)}
+.cmb.t-crema{--c:var(--cream);--fg:var(--ink);--k:var(--red);--sh:rgba(142,42,34,.12)}
+.cmb-top{background:var(--c);color:var(--fg);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 12px 0 16px}
+.cmb-hd{min-width:0}
+.cmb-k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
+.cmb-hd h3{font-size:22px;line-height:1.03;margin-top:3px;min-height:2.06em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmb-share{flex-shrink:0;border:0;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px}
+.t-amarillo .cmb-share,.t-crema .cmb-share{background:rgba(142,42,34,.1)}
+.cmb-g{position:relative;margin-top:-1px;height:128px;background:var(--c);display:flex;align-items:flex-end;justify-content:center;padding:6px 14px 0;box-shadow:inset 0 -16px 0 var(--sh)}
+.cmb-g>img,.cmb-ph img{height:100%;width:auto;max-width:34%;object-fit:contain;object-position:bottom;margin-left:-5%;filter:drop-shadow(0 8px 7px rgba(30,8,4,.3));transform-origin:bottom}
+.cmb-g>:first-child{margin-left:0}
+.cmb-g>:nth-child(2){height:86%}.cmb-g>:nth-child(3){height:74%}.cmb-g>:nth-child(4){height:66%}
+.cmb-ph{position:relative;display:flex;align-items:flex-end;height:100%;max-width:34%;margin-left:-5%}
+.cmb-ph img{max-width:100%;margin:0}
+.cmb-q{position:absolute;right:-4px;top:4px;background:#fff;color:var(--red);font-family:var(--display);font-weight:800;font-size:13px;border-radius:999px;padding:2px 7px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cmb-sello{position:absolute;right:10px;top:2px;z-index:2;background:var(--yel);color:var(--wine);font-family:var(--display);font-weight:800;font-size:16px;line-height:1;padding:6px 9px;border-radius:12px;transform:rotate(-6deg);display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cmb-sello small{font-family:Inter,sans-serif;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.t-amarillo .cmb-sello{background:var(--red);color:#fff}
+.cmb-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cmb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.cmb li{display:flex;gap:6px;min-width:0}
+.cmb li b{color:var(--ink);flex-shrink:0;min-width:1.6em}
+.cmb li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmb-ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.cmb-ft .price{margin:0;font-size:26px;flex-shrink:0}
+.cmb-add{min-height:44px;padding:0 14px;font-size:14px;gap:6px;min-width:0;flex-shrink:1}
+.cmb-add svg{font-size:17px}
+.cmb-add.ok{background:var(--green)}
+@media(min-width:960px) and (max-width:1180px){.cmb-ft{flex-direction:column;align-items:stretch}.cmb-add{width:100%}}
+@media(max-width:360px){.cmb-ft .price{font-size:22px}.cmb-add{padding:0 11px;font-size:13px}}

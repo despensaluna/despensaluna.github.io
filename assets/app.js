@@ -187,25 +187,40 @@ function promos() {
 function combos() {
   const cs = (D.combos || []).filter(c => c.activo !== false && c.items.every(it => P[it.id]));
   $("combosW").hidden = !cs.length; const R = $("combos"); R.textContent = "";
-  const crear = c => () => {
-    const a = el("article", "combo");
-    const ph = el("div", "cph"); c.items.forEach(it => { if (P[it.id].img) { const i = imgNodo(P[it.id].img, ""); i.removeAttribute("width"); i.removeAttribute("height"); ph.append(i); } });
-    const ul = el("ul"); c.items.forEach(it => { const li = el("li"); li.append(el("span", null, (it.q > 1 ? it.q + " × " : "") + P[it.id].n + (P[it.id].p ? " " + P[it.id].p : "")), el("span", null, fmt(precioDe(P[it.id]) * it.q))); ul.append(li); });
-    const pr = comboPrecio(c); const pw = el("div", "price" + (pr.fin < pr.suma ? " oferta" : ""));
+  const temas = ["rojo", "amarillo", "vino", "crema"];
+  const crear = (c, n) => () => {
+    const pr = comboPrecio(c), agot = c.items.some(it => P[it.id].agotado);
+    const a = el("article", "cmb t-" + (c.tema || temas[n % temas.length]));
+    // cabecera
+    const top = el("div", "cmb-top");
+    const hd = el("div", "cmb-hd"); hd.append(el("span", "cmb-k", "Combo Luna"), el("h3", null, c.n));
+    const sh = el("button", "cmb-share"); sh.type = "button"; sh.setAttribute("aria-label", "Compartir combo " + c.n); sh.append(icon("share"));
+    sh.onclick = () => { const url = (D.config.url || location.href.split("#")[0]); const t = "Combo " + c.n + " a " + fmt(pr.fin) + " en Despensa Luna, con envío sin cargo.";
+      Analytics.track("compartir", { tipo: "combo", promo_id: c.id });
+      if (navigator.share) navigator.share({ title: "Despensa Luna", text: t, url }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + url), "_blank", "noopener"); };
+    top.append(hd, sh);
+    // góndola con fotos recortadas
+    const g = el("div", "cmb-g"); g.setAttribute("aria-hidden", "true");
+    c.items.slice(0, 4).forEach((it, k) => { const src = "img/recorte/" + it.id + ".webp"; const im = imgNodo(src, ""); im.removeAttribute("width"); im.removeAttribute("height");
+      im.onerror = () => { if (P[it.id].img) im.src = P[it.id].img; }; if (it.q > 1) { const w = el("span", "cmb-ph"); w.append(im, el("b", "cmb-q", "×" + it.q)); g.append(w); } else g.append(im); });
+    if (pr.fin < pr.suma) { const sl = el("span", "cmb-sello"); sl.append(el("small", null, "Ahorrás"), document.createTextNode(fmt(pr.suma - pr.fin))); g.append(sl); }
+    // cuerpo
+    const body = el("div", "cmb-body");
+    const ul = el("ul"); c.items.forEach(it => { const p = P[it.id]; const li = el("li"); li.append(el("b", null, it.q + "×"), el("span", null, p.n + (p.p ? " " + p.p : ""))); ul.append(li); });
+    const pw = el("div", "price" + (pr.fin < pr.suma ? " oferta" : ""));
     if (pr.fin < pr.suma) pw.append(el("s", null, fmt(pr.suma)));
     pw.append(el("small", null, "$"), document.createTextNode(pr.fin.toLocaleString("es-AR")));
-    const agot = c.items.some(it => P[it.id].agotado);
-    const b = el("button", "btn btn-red"); b.append(icon("plus"), document.createTextNode(agot ? "Sin stock" : "Agregar")); b.disabled = agot;
+    const b = el("button", "btn btn-red cmb-add"); b.type = "button"; b.append(icon(agot ? "x" : "bag"), document.createTextNode(agot ? "Sin stock" : "Agregar combo")); b.disabled = agot;
     b.onclick = () => { c.items.forEach(it => { cart[it.id] = (cart[it.id] || 0) + it.q; }); store.set("cart", cart);
       c.items.forEach(it => refrescarControles(it.id)); actualizarBarra(true); toast("Combo " + c.n + " agregado");
+      b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 900);
       Analytics.track("clic_promocion", { promo_id: c.id, tipo: "combo" }); Analytics.track("agregar_carrito", { item_id: "combo_" + c.id, cantidad: 1, origen: "combo" }); };
-    const ft = el("div", "foot2"); ft.append(pw, b);
-    a.append(ph, el("h3", null, c.n), el("div", "sub", c.sub || ""), ul, ft);
-    if (pr.fin < pr.suma) a.querySelector(".sub").textContent += " · ahorrás " + fmt(pr.suma - pr.fin);
+    const ft = el("div", "cmb-ft"); ft.append(pw, b);
+    body.append(ul, ft); a.append(top, g, body);
     return a;
   };
-  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R, cs.map(crear), { etiqueta: "Combos Luna", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
-  else cs.forEach(c => R.append(crear(c)()));
+  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R, cs.map((c, n) => crear(c, n)), { etiqueta: "Combos Luna", clase: "crs-cmb", autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
+  else cs.forEach((c, n) => R.append(crear(c, n)()));
 }
 function productosNecesidad(nd) {
   if (nd.cats) return D.productos.filter(p => nd.cats.includes(p.c));
