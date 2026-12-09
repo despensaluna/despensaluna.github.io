@@ -1,1 +1,2486 @@
-{"cats": [{"id": "almacen", "n": "Almacén"}, {"id": "condimentos", "n": "Condimentos y aderezos"}, {"id": "galletitas", "n": "Galletitas"}, {"id": "dulces", "n": "Dulces y repostería"}, {"id": "fiambreria", "n": "Fiambrería"}, {"id": "lacteos", "n": "Lácteos y refrigerados"}, {"id": "congelados", "n": "Congelados"}, {"id": "bebidas", "n": "Gaseosas, aguas y jugos"}, {"id": "energizantes", "n": "Energizantes"}, {"id": "cervezas", "n": "Cervezas y bebidas alcohólicas"}, {"id": "vinos", "n": "Vinos"}, {"id": "snacks", "n": "Snacks y golosinas"}, {"id": "limpieza", "n": "Limpieza"}, {"id": "higiene", "n": "Higiene personal"}, {"id": "panaderia", "n": "Panadería"}, {"id": "helados", "n": "Helados"}], "prods": [{"id": "playadito-500", "n": "Yerba Playadito", "p": "500 g", "$": 3500, "c": "almacen", "i": "img/playadito-500.webp", "nuevo": false, "dest": true}, {"id": "cbse-serranas", "n": "Yerba CBSé Hierbas Serranas", "p": "500 g", "$": 2500, "c": "almacen", "i": "img/cbse-serranas.webp", "nuevo": false, "dest": false}, {"id": "cbse-tropicales", "n": "Yerba CBSé Frutos Tropicales", "p": "500 g", "$": 2800, "c": "almacen", "i": "img/cbse-tropicales.webp", "nuevo": false, "dest": false}, {"id": "cafe-arlistan", "n": "Café Arlistán", "p": "100 g", "$": 3600, "c": "almacen", "i": "img/cafe-arlistan.webp", "nuevo": false, "dest": false}, {"id": "te-la-virginia-negro-20", "n": "Té La Virginia negro intenso", "p": "x20 saquitos", "$": 1500, "c": "almacen", "i": null, "nuevo": true, "dest": false}, {"id": "azucar-1kg", "n": "Azúcar Ledesma", "p": "1 kg", "$": 1900, "c": "almacen", "i": "img/azucar-1kg.webp", "nuevo": false, "dest": false}, {"id": "harina-caserita", "n": "Harina Caserita 000", "p": "1 kg", "$": 1200, "c": "almacen", "i": "img/harina-caserita.webp", "nuevo": false, "dest": false}, {"id": "harina-pureza-pizza", "n": "Harina Pureza leudante (pizza)", "p": "1 kg", "$": 3000, "c": "almacen", "i": "img/harina-pureza-pizza.webp", "nuevo": false, "dest": false}, {"id": "arroz-gallo-oro", "n": "Arroz Gallo Oro", "p": "500 g", "$": 1600, "c": "almacen", "i": "img/arroz-gallo-oro.webp", "nuevo": false, "dest": false}, {"id": "arroz-lucchetti", "n": "Arroz largo fino Lucchetti", "p": "500 g", "$": 1700, "c": "almacen", "i": "img/arroz-lucchetti.webp", "nuevo": false, "dest": false}, {"id": "aceite-natura", "n": "Aceite Natura", "p": "900 ml", "$": 5500, "c": "almacen", "i": "img/aceite-natura.webp", "nuevo": false, "dest": false}, {"id": "aceite-cocinero", "n": "Aceite Cocinero girasol", "p": "900 cc", "$": 4800, "c": "almacen", "i": "img/aceite-cocinero.webp", "nuevo": false, "dest": false}, {"id": "fideos-spaghetti", "n": "Spaghetti Lucchetti", "p": "500 g", "$": 2000, "c": "almacen", "i": "img/fideos-spaghetti.webp", "nuevo": false, "dest": false}, {"id": "fideos-mostachol", "n": "Mostachol Lucchetti", "p": "500 g", "$": 2000, "c": "almacen", "i": "img/fideos-mostachol.webp", "nuevo": false, "dest": false}, {"id": "pure-tomate", "n": "Puré de tomate Baggio", "p": "530 g", "$": 1400, "c": "almacen", "i": "img/pure-tomate.webp", "nuevo": false, "dest": false}, {"id": "fideos-codito", "n": "Codito Matarazzo", "p": "500 g", "$": 2600, "c": "almacen", "i": "img/fideos-codito.webp", "nuevo": false, "dest": false}, {"id": "fideos-tirabuzon", "n": "Tirabuzón Matarazzo", "p": "500 g", "$": 2600, "c": "almacen", "i": "img/fideos-tirabuzon.webp", "nuevo": false, "dest": false}, {"id": "sal-fina", "n": "Sal fina Dos Anclas", "p": "500 g", "$": 1400, "c": "almacen", "i": "img/sal-fina.webp", "nuevo": false, "dest": false}, {"id": "mayonesa", "n": "Mayonesa Natura", "p": "118 g", "$": 1100, "c": "condimentos", "i": "img/mayonesa.webp", "nuevo": false, "dest": false}, {"id": "ketchup-natura", "n": "Ketchup Natura", "p": "", "$": 2500, "c": "condimentos", "i": "img/ketchup-natura.webp", "nuevo": false, "dest": false}, {"id": "mostaza-danica", "n": "Mostaza Dánica", "p": "60 g", "$": 600, "c": "condimentos", "i": "img/mostaza-danica.webp", "nuevo": false, "dest": false}, {"id": "vinagre-menoyo", "n": "Vinagre de vino Menoyo", "p": "", "$": 1900, "c": "condimentos", "i": "img/vinagre-menoyo.webp", "nuevo": false, "dest": false}, {"id": "sal-parrillera", "n": "Sal parrillera Dos Anclas", "p": "1 kg", "$": 1800, "c": "condimentos", "i": "img/sal-parrillera.webp", "nuevo": false, "dest": false}, {"id": "pan-rallado", "n": "Pan rallado Preferido", "p": "1 kg", "$": 2500, "c": "condimentos", "i": "img/pan-rallado.webp", "nuevo": false, "dest": false}, {"id": "criollitas", "n": "Criollitas Original", "p": "", "$": 1300, "c": "galletitas", "i": "img/criollitas.webp", "nuevo": false, "dest": false}, {"id": "don-satur-dulce", "n": "Don Satur dulce", "p": "200 g", "$": 2100, "c": "galletitas", "i": "img/don-satur-dulce.webp", "nuevo": false, "dest": false}, {"id": "don-satur-salado", "n": "Don Satur salado", "p": "200 g", "$": 2100, "c": "galletitas", "i": "img/don-satur-salado.webp", "nuevo": false, "dest": false}, {"id": "9-de-oro-clasicos", "n": "9 de Oro clásicos", "p": "", "$": 1900, "c": "galletitas", "i": "img/9-de-oro-clasicos.webp", "nuevo": false, "dest": false}, {"id": "9-de-oro-agridulce", "n": "9 de Oro agridulce", "p": "", "$": 1900, "c": "galletitas", "i": "img/9-de-oro-agridulce.webp", "nuevo": false, "dest": false}, {"id": "9-de-oro-azucaradas", "n": "9 de Oro azucaradas", "p": "", "$": 1900, "c": "galletitas", "i": "img/9-de-oro-azucaradas.webp", "nuevo": false, "dest": false}, {"id": "kesitas", "n": "Traviata Kesitas", "p": "96 g", "$": 1200, "c": "galletitas", "i": "img/kesitas.webp", "nuevo": false, "dest": false}, {"id": "galletitas-arroz", "n": "Galletitas de arroz con sal", "p": "", "$": 2000, "c": "galletitas", "i": "img/galletitas-arroz.webp", "nuevo": false, "dest": false}, {"id": "mini-crackers", "n": "Mini crackers Paseo Salvado", "p": "300 g", "$": 1800, "c": "galletitas", "i": "img/mini-crackers.webp", "nuevo": false, "dest": false}, {"id": "terrabusi-chocolate", "n": "Terrabusi Variedad Chocolate", "p": "300 g", "$": 3600, "c": "galletitas", "i": "img/terrabusi-chocolate.webp", "nuevo": false, "dest": false}, {"id": "terrabusi-variedad", "n": "Terrabusi Variedad", "p": "390 g", "$": 5000, "c": "galletitas", "i": "img/terrabusi-variedad.webp", "nuevo": false, "dest": false}, {"id": "vainillas-valente-flow", "n": "Vainillas Valente Flow", "p": "148 g", "$": 3500, "c": "galletitas", "i": "img/vainillas-valente-flow.webp", "nuevo": false, "dest": false}, {"id": "oreo-118", "n": "Oreo", "p": "118 g", "$": 3000, "c": "galletitas", "i": "img/oreo-118.webp", "nuevo": false, "dest": false}, {"id": "rc-varitas-150", "n": "Galletitas RC Varitas", "p": "150 g", "$": 2500, "c": "galletitas", "i": "img/rc-varitas-150.webp", "nuevo": false, "dest": true}, {"id": "mini-oreo", "n": "Mini Oreo", "p": "", "$": 1500, "c": "galletitas", "i": "img/mini-oreo.webp", "nuevo": false, "dest": false}, {"id": "oblita-vainilla", "n": "Oblita vainilla", "p": "50 g", "$": 800, "c": "galletitas", "i": "img/oblita-vainilla.webp", "nuevo": false, "dest": false}, {"id": "oblita-chocolate", "n": "Oblita chocolate", "p": "50 g", "$": 800, "c": "galletitas", "i": "img/oblita-chocolate.webp", "nuevo": false, "dest": false}, {"id": "oblita-frutilla", "n": "Oblita frutilla", "p": "50 g", "$": 800, "c": "galletitas", "i": "img/oblita-frutilla.webp", "nuevo": false, "dest": false}, {"id": "pepas-terepin", "n": "Pepas Terepín", "p": "200 g", "$": 1400, "c": "galletitas", "i": "img/pepas-terepin.webp", "nuevo": false, "dest": false}, {"id": "dulce-de-leche-400", "n": "Dulce de leche La Serenísima Clásico", "p": "400 g", "$": 5500, "c": "dulces", "i": "img/dulce-de-leche-400.webp", "nuevo": false, "dest": false}, {"id": "dulce-de-leche-colonial-400", "n": "Dulce de leche La Serenísima Colonial", "p": "400 g", "$": 6500, "c": "dulces", "i": "img/dulce-de-leche-colonial-400.webp", "nuevo": false, "dest": false}, {"id": "mermelada-noel-durazno", "n": "Mermelada Noel durazno", "p": "", "$": 3000, "c": "dulces", "i": "img/mermelada-noel-durazno.webp", "nuevo": false, "dest": false}, {"id": "esencia-vainilla", "n": "Esencia de vainilla Dos Anclas", "p": "", "$": 3000, "c": "dulces", "i": "img/esencia-vainilla.webp", "nuevo": false, "dest": false}, {"id": "budin-buon-natale-frutas", "n": "Budín Buon Natale con frutas", "p": "170 g", "$": 2000, "c": "dulces", "i": "img/budin-buon-natale-frutas.webp", "nuevo": false, "dest": false}, {"id": "budin-buon-natale-vainilla", "n": "Budín Buon Natale vainilla", "p": "170 g", "$": 2000, "c": "dulces", "i": "img/budin-buon-natale-vainilla.webp", "nuevo": false, "dest": false}, {"id": "budin-buon-natale-marmolado", "n": "Budín Buon Natale marmolado", "p": "170 g", "$": 2000, "c": "dulces", "i": "img/budin-buon-natale-marmolado.webp", "nuevo": false, "dest": false}, {"id": "budin-nevares-choco-choco", "n": "Budín Nevares choco choco", "p": "170 g", "$": 3200, "c": "dulces", "i": "img/budin-nevares-choco-choco.webp", "nuevo": false, "dest": false}, {"id": "budin-9-de-oro-chocolate", "n": "Budín 9 de Oro chocolate", "p": "170 g", "$": 2300, "c": "dulces", "i": "img/budin-9-de-oro-chocolate.webp", "nuevo": false, "dest": false}, {"id": "budin-9-de-oro-marmolado", "n": "Budín 9 de Oro marmolado", "p": "170 g", "$": 2300, "c": "dulces", "i": "img/budin-9-de-oro-marmolado.webp", "nuevo": true, "dest": false}, {"id": "toddy-180", "n": "Cacao Toddy", "p": "180 g", "$": 3200, "c": "dulces", "i": "img/toddy-180.webp", "nuevo": false, "dest": false}, {"id": "pan-dulce-nevares-frutas", "n": "Pan dulce Nevares con frutas", "p": "500 g", "$": 4100, "c": "dulces", "i": "img/pan-dulce-nevares-frutas.webp", "nuevo": false, "dest": true}, {"id": "cremoso-cremigal-100g", "n": "Queso cremoso", "p": "Cremigal · cortado en el momento", "$": 1600, "c": "fiambreria", "i": "img/cremoso-cremigal-100g.webp", "nuevo": false, "dest": false}, {"id": "jamon-cabana-100g", "n": "Jamón cocido", "p": "Cabaña Antonativa · en fetas finitas", "$": 1400, "c": "fiambreria", "i": "img/jamon-cabana-100g.webp", "nuevo": false, "dest": false}, {"id": "oregano-cuyaires-100g", "n": "Orégano suelto", "p": "Cuyaires · ideal para la pizza", "$": 1600, "c": "condimentos", "i": null, "nuevo": false, "dest": false}, {"id": "queso-tybo-pinasco-100g", "n": "Queso tybo", "p": "Pinasco · cortado en el momento", "$": 1600, "c": "fiambreria", "i": "img/queso-tybo-pinasco-100g.webp", "nuevo": false, "dest": false}, {"id": "leche-clasica", "n": "Leche La Serenísima Clásica", "p": "1 L", "$": 4000, "c": "lacteos", "i": "img/leche-clasica.webp", "nuevo": false, "dest": false}, {"id": "leche-liviana", "n": "Leche La Serenísima Liviana", "p": "1 L", "$": 3300, "c": "lacteos", "i": "img/leche-liviana.webp", "nuevo": false, "dest": false}, {"id": "cindor-1l", "n": "Chocolatada Cindor", "p": "1 L", "$": 10500, "c": "lacteos", "i": "img/cindor-1l.webp", "nuevo": false, "dest": false}, {"id": "leche-descremada-armonia", "n": "Leche descremada Armonía", "p": "1 L", "$": 3400, "c": "lacteos", "i": "img/leche-descremada-armonia.webp", "nuevo": false, "dest": false}, {"id": "leche-armonia-entera", "n": "Leche entera Armonía", "p": "1 L", "$": 3400, "c": "lacteos", "i": "img/leche-armonia-entera.webp", "nuevo": false, "dest": false}, {"id": "manteca-100", "n": "Manteca La Serenísima", "p": "100 g", "$": 3900, "c": "lacteos", "i": "img/manteca-100.webp", "nuevo": false, "dest": false}, {"id": "crema-tres-ninas", "n": "Crema para batir Las Tres Niñas", "p": "", "$": 3200, "c": "lacteos", "i": "img/crema-tres-ninas.webp", "nuevo": false, "dest": false}, {"id": "yogur-milkaut-frutilla", "n": "Yogur Milkaut Firme frutilla", "p": "180 g", "$": 2300, "c": "lacteos", "i": "img/yogur-milkaut-frutilla.webp", "nuevo": false, "dest": false}, {"id": "yogur-milkaut-vainilla", "n": "Yogur Milkaut Firme vainilla", "p": "180 g", "$": 2300, "c": "lacteos", "i": "img/yogur-milkaut-vainilla.webp", "nuevo": false, "dest": false}, {"id": "yogur-ls-bebible-frutilla-900", "n": "Yogur bebible La Serenísima frutilla", "p": "900 ml", "$": 5000, "c": "lacteos", "i": "img/yogur-ls-bebible-frutilla-900.webp", "nuevo": false, "dest": false}, {"id": "yogur-ls-bebible-vainilla-900", "n": "Yogur bebible La Serenísima vainilla", "p": "900 ml", "$": 5000, "c": "lacteos", "i": "img/yogur-ls-bebible-vainilla-900.webp", "nuevo": false, "dest": false}, {"id": "queso-rallado", "n": "Queso rallado La Serenísima", "p": "70 g", "$": 3200, "c": "lacteos", "i": "img/queso-rallado.webp", "nuevo": false, "dest": false}, {"id": "tonadita-gruyere-180", "n": "Queso untable Tonadita Gruyère", "p": "180 g", "$": 3900, "c": "lacteos", "i": "img/tonadita-gruyere-180.webp", "nuevo": false, "dest": false}, {"id": "yogur-milkaut-bebible-frutilla", "n": "Yogur bebible Milkaut frutilla", "p": "1 L", "$": 6500, "c": "lacteos", "i": "img/yogur-milkaut-bebible-frutilla.webp", "nuevo": false, "dest": false}, {"id": "coca-500", "n": "Coca-Cola", "p": "500 ml", "$": 2600, "c": "bebidas", "i": "img/coca-500.webp", "nuevo": false, "dest": false}, {"id": "coca-zero-500", "n": "Coca-Cola Zero", "p": "500 ml", "$": 2600, "c": "bebidas", "i": "img/coca-zero-500.webp", "nuevo": false, "dest": false}, {"id": "coca-cola-225", "n": "Coca-Cola", "p": "2,25 L", "$": 6800, "c": "bebidas", "i": "img/coca-cola-225.webp", "nuevo": false, "dest": true}, {"id": "manaos-cola-225", "n": "Manaos cola", "p": "2,25 L", "$": 2700, "c": "bebidas", "i": "img/manaos-cola-225.webp", "nuevo": false, "dest": false}, {"id": "manaos-lima-225", "n": "Manaos lima limón", "p": "2,25 L", "$": 2700, "c": "bebidas", "i": "img/manaos-lima-225.webp", "nuevo": false, "dest": false}, {"id": "manaos-pomelo-225", "n": "Manaos pomelo", "p": "2,25 L", "$": 2700, "c": "bebidas", "i": "img/manaos-pomelo-225.webp", "nuevo": false, "dest": false}, {"id": "sprite-225", "n": "Sprite lima limón", "p": "2,25 L", "$": 7000, "c": "bebidas", "i": "img/sprite-225.webp", "nuevo": true, "dest": false}, {"id": "aquarius-pera", "n": "Aquarius pera", "p": "2,25 L", "$": 4200, "c": "bebidas", "i": "img/aquarius-pera.webp", "nuevo": false, "dest": false}, {"id": "aquarius-manzana-225", "n": "Aquarius manzana", "p": "2,25 L", "$": 4200, "c": "bebidas", "i": "img/aquarius-manzana-225.webp", "nuevo": true, "dest": false}, {"id": "aquarius-naranja-225", "n": "Aquarius naranja", "p": "2,25 L", "$": 4200, "c": "bebidas", "i": "img/aquarius-naranja-225.webp", "nuevo": true, "dest": false}, {"id": "cepita-naranja-995", "n": "Jugo Cepita naranja", "p": "995 cc", "$": 4000, "c": "bebidas", "i": "img/cepita-naranja-995.webp", "nuevo": true, "dest": false}, {"id": "agua-placer-manzana", "n": "Agua saborizada Placer manzana", "p": "1,5 L", "$": 2500, "c": "bebidas", "i": "img/agua-placer-manzana.webp", "nuevo": false, "dest": false}, {"id": "agua-placer-pera", "n": "Agua saborizada Placer pera", "p": "1,5 L", "$": 2500, "c": "bebidas", "i": "img/agua-placer-pera.webp", "nuevo": false, "dest": false}, {"id": "agua-villa-del-sur", "n": "Agua Villa del Sur", "p": "2,25 L", "$": 4000, "c": "bebidas", "i": "img/agua-villa-del-sur.webp", "nuevo": false, "dest": false}, {"id": "agua-nestle-225", "n": "Agua Nestlé Pureza Vital", "p": "2,25 L", "$": 3000, "c": "bebidas", "i": "img/agua-nestle-225.webp", "nuevo": false, "dest": false}, {"id": "agua-manaos-6l", "n": "Agua Manaos bidón", "p": "6 L", "$": 5000, "c": "bebidas", "i": "img/agua-manaos-6l.webp", "nuevo": false, "dest": false}, {"id": "clight-naranja", "n": "Clight naranja", "p": "Sobre", "$": 700, "c": "bebidas", "i": "img/clight-naranja.webp", "nuevo": false, "dest": false}, {"id": "clight-manzana", "n": "Clight manzana", "p": "Sobre", "$": 700, "c": "bebidas", "i": "img/clight-manzana.webp", "nuevo": false, "dest": false}, {"id": "clight-limon-maracuya", "n": "Clight limón maracuyá", "p": "Sobre", "$": 700, "c": "bebidas", "i": "img/clight-limon-maracuya.webp", "nuevo": false, "dest": false}, {"id": "brahma-lata", "n": "Cerveza Brahma", "p": "Lata 473 ml", "$": 2900, "c": "cervezas", "i": "img/brahma-lata.webp", "nuevo": false, "dest": true}, {"id": "quilmes-lata", "n": "Cerveza Quilmes", "p": "Lata 473 ml", "$": 2800, "c": "cervezas", "i": "img/quilmes-lata.webp", "nuevo": false, "dest": false}, {"id": "corona-330", "n": "Cerveza Corona", "p": "330 cc", "$": 5000, "c": "cervezas", "i": "img/corona-330.webp", "nuevo": false, "dest": false}, {"id": "heineken-lata-710", "n": "Cerveza Heineken", "p": "Lata 710 cc", "$": 6500, "c": "cervezas", "i": "img/heineken-lata-710.webp", "nuevo": false, "dest": false}, {"id": "imperial-ipa", "n": "Cerveza Imperial IPA", "p": "Lata", "$": 4000, "c": "cervezas", "i": "img/imperial-ipa.webp", "nuevo": false, "dest": false}, {"id": "budweiser-lata-473", "n": "Cerveza Budweiser", "p": "Lata 473 ml", "$": 3500, "c": "cervezas", "i": "img/budweiser-lata-473.webp", "nuevo": true, "dest": false}, {"id": "schneider-lata-710", "n": "Cerveza Schneider", "p": "Lata 710 cc", "$": 4800, "c": "cervezas", "i": "img/schneider-lata-710.webp", "nuevo": true, "dest": false}, {"id": "monster", "n": "Monster Energy", "p": "Lata 473 ml", "$": 4500, "c": "energizantes", "i": "img/monster.webp", "nuevo": false, "dest": false}, {"id": "speed-lata-473", "n": "Speed", "p": "Lata 473 ml", "$": 3500, "c": "energizantes", "i": "img/speed-lata-473.webp", "nuevo": true, "dest": false}, {"id": "smirnoff-green-apple", "n": "Smirnoff Green Apple", "p": "Lata 473 ml", "$": 4600, "c": "cervezas", "i": "img/smirnoff-green-apple.webp", "nuevo": false, "dest": false}, {"id": "smirnoff-red-berries", "n": "Smirnoff Red Berries", "p": "Lata 473 ml", "$": 4600, "c": "cervezas", "i": "img/smirnoff-red-berries.webp", "nuevo": false, "dest": false}, {"id": "smirnoff-citric", "n": "Smirnoff Citric Ruby Orange & Lime", "p": "Lata 473 ml", "$": 4600, "c": "cervezas", "i": "img/smirnoff-citric.webp", "nuevo": false, "dest": false}, {"id": "dr-lemon-green-apple", "n": "Dr. Lemon Green Apple", "p": "Lata 473 ml", "$": 3800, "c": "cervezas", "i": "img/dr-lemon-green-apple.webp", "nuevo": true, "dest": false}, {"id": "dr-lemon-vodka", "n": "Dr. Lemon Vodka", "p": "Lata 473 ml", "$": 3500, "c": "cervezas", "i": "img/dr-lemon-vodka.webp", "nuevo": true, "dest": false}, {"id": "vino-cosecha-tardia", "n": "Vino Norton Cosecha Tardía", "p": "750 cc", "$": 7000, "c": "vinos", "i": "img/vino-cosecha-tardia.webp", "nuevo": false, "dest": false}, {"id": "vino-toro", "n": "Vino Toro tinto", "p": "1 L", "$": 4000, "c": "vinos", "i": "img/vino-toro.webp", "nuevo": false, "dest": false}, {"id": "lavandina-querubin", "n": "Lavandina Querubín", "p": "1 L", "$": 1700, "c": "limpieza", "i": "img/lavandina-querubin.webp", "nuevo": false, "dest": false}, {"id": "detergente-cif", "n": "Detergente Cif", "p": "300 ml", "$": 2200, "c": "limpieza", "i": "img/detergente-cif.webp", "nuevo": false, "dest": false}, {"id": "poett-espiritu-play", "n": "Poett Espíritu Play", "p": "900 ml", "$": 2700, "c": "limpieza", "i": "img/poett-espiritu-play.webp", "nuevo": false, "dest": false}, {"id": "suavizante-querubin", "n": "Suavizante Querubín", "p": "900 ml", "$": 4500, "c": "limpieza", "i": "img/suavizante-querubin.webp", "nuevo": false, "dest": false}, {"id": "jabon-liquido-granby", "n": "Jabón líquido Granby", "p": "800 ml", "$": 3100, "c": "limpieza", "i": "img/jabon-liquido-granby.webp", "nuevo": false, "dest": false}, {"id": "virulana", "n": "Virulana Multiuso", "p": "", "$": 1400, "c": "limpieza", "i": "img/virulana.webp", "nuevo": false, "dest": false}, {"id": "papel-higienico", "n": "Papel higiénico Elegante", "p": "x4", "$": 3000, "c": "limpieza", "i": "img/papel-higienico.webp", "nuevo": false, "dest": false}, {"id": "rollo-cocina", "n": "Rollo de cocina Elegante", "p": "x3", "$": 2800, "c": "limpieza", "i": "img/rollo-cocina.webp", "nuevo": false, "dest": false}, {"id": "bolsas-residuo", "n": "Bolsas de residuo", "p": "50 x 70", "$": 2100, "c": "limpieza", "i": "img/bolsas-residuo.webp", "nuevo": false, "dest": false}, {"id": "espiral-raid-verde", "n": "Espiral Raid verde", "p": "x4 · anti mosquitos", "$": 2000, "c": "limpieza", "i": "img/espiral-raid-verde.webp", "nuevo": false, "dest": false}, {"id": "ayudin-gel-lavanda", "n": "Lavandina en gel Ayudín lavanda", "p": "700 ml", "$": 3800, "c": "limpieza", "i": "img/ayudin-gel-lavanda.webp", "nuevo": false, "dest": false}, {"id": "rejilla", "n": "Rejilla Mr Trapo", "p": "", "$": 1700, "c": "limpieza", "i": null, "nuevo": false, "dest": false}, {"id": "velas", "n": "Velas", "p": "", "$": 2300, "c": "limpieza", "i": null, "nuevo": false, "dest": false}, {"id": "jabon-lux", "n": "Jabón Lux", "p": "", "$": 1800, "c": "higiene", "i": "img/jabon-lux.webp", "nuevo": false, "dest": false}, {"id": "sedal-shampoo", "n": "Shampoo Sedal", "p": "", "$": 5100, "c": "higiene", "i": "img/sedal-shampoo.webp", "nuevo": false, "dest": false}, {"id": "dove-shampoo", "n": "Shampoo Dove", "p": "", "$": 5000, "c": "higiene", "i": "img/dove-shampoo.webp", "nuevo": false, "dest": false}, {"id": "dove-acondicionador", "n": "Acondicionador Dove", "p": "", "$": 5000, "c": "higiene", "i": "img/dove-acondicionador.webp", "nuevo": false, "dest": false}, {"id": "doncella-protectores", "n": "Protectores Doncella", "p": "Anatómicos x20", "$": 1400, "c": "higiene", "i": "img/doncella-protectores.webp", "nuevo": false, "dest": false}, {"id": "doncella-tanga", "n": "Protectores Doncella", "p": "Tanga x20", "$": 1900, "c": "higiene", "i": "img/doncella-tanga.webp", "nuevo": false, "dest": false}, {"id": "pan-lactal-dharma-comun", "n": "Pan lactal Dharma común", "p": "", "$": 5000, "c": "panaderia", "i": "img/pan-lactal-dharma-comun.webp", "nuevo": false, "dest": false}, {"id": "pan-lactal-salvado-dharma", "n": "Pan lactal Dharma salvado", "p": "Integral", "$": 5500, "c": "panaderia", "i": "img/pan-lactal-salvado-dharma.webp", "nuevo": false, "dest": false}, {"id": "pan-lactal-mesa", "n": "Pan lactal Lactal de mesa", "p": "315 g", "$": 5000, "c": "panaderia", "i": "img/pan-lactal-mesa.webp", "nuevo": true, "dest": false}, {"id": "pan-hamburguesa", "n": "Pan de hamburguesa Bimbo", "p": "", "$": 3500, "c": "panaderia", "i": "img/pan-hamburguesa.webp", "nuevo": false, "dest": false}, {"id": "grasa-vacuna-esani-500", "n": "Grasa vacuna Esani", "p": "500 g", "$": 4500, "c": "panaderia", "i": "img/grasa-vacuna-esani-500.webp", "nuevo": false, "dest": false}, {"id": "medallon-paty-express", "n": "Medallones de carne Paty Express", "p": "", "$": 8000, "c": "congelados", "i": "img/medallon-paty-express.webp", "nuevo": false, "dest": true}, {"id": "tapa-empanada", "n": "Tapas de empanada", "p": "x12", "$": 4200, "c": "congelados", "i": "img/tapa-empanada.webp", "nuevo": false, "dest": false}, {"id": "medallon-pollo-artico-300", "n": "Medallón de pollo Ártico", "p": "300 g", "$": 5500, "c": "congelados", "i": null, "nuevo": true, "dest": false}, {"id": "pizza-sibarita-muzza", "n": "Pizza Sibarita muzzarella", "p": "", "$": 16000, "c": "congelados", "i": null, "nuevo": true, "dest": false}, {"id": "good-show-pimienta", "n": "Good Show pimienta", "p": "", "$": 2000, "c": "snacks", "i": "img/good-show-pimienta.webp", "nuevo": false, "dest": false}, {"id": "papas-asado-criollo", "n": "Good Show asado criollo", "p": "", "$": 2000, "c": "snacks", "i": "img/papas-asado-criollo.webp", "nuevo": false, "dest": false}, {"id": "good-show-cheddar", "n": "Good Show cheddar", "p": "", "$": 2000, "c": "snacks", "i": "img/good-show-cheddar.webp", "nuevo": false, "dest": false}, {"id": "chisito-good-show", "n": "Chisitos Good Show", "p": "", "$": 2000, "c": "snacks", "i": "img/chisito-good-show.webp", "nuevo": false, "dest": false}, {"id": "batata-good-show", "n": "Batatas fritas Good Show", "p": "", "$": 2000, "c": "snacks", "i": "img/batata-good-show.webp", "nuevo": false, "dest": false}, {"id": "good-show-picante", "n": "Good Show picante", "p": "", "$": 2000, "c": "snacks", "i": "img/good-show-picante.webp", "nuevo": false, "dest": false}, {"id": "good-show-cebolla-crema", "n": "Good Show crema y cebolla", "p": "", "$": 2000, "c": "snacks", "i": "img/good-show-cebolla-crema.webp", "nuevo": false, "dest": false}, {"id": "good-show-huevo-frito", "n": "Good Show huevo frito", "p": "", "$": 2000, "c": "snacks", "i": "img/good-show-huevo-frito.webp", "nuevo": false, "dest": false}, {"id": "san-remo-tubo", "n": "Papas San Remo", "p": "Tubo", "$": 5200, "c": "snacks", "i": null, "nuevo": false, "dest": false}, {"id": "gomitas-sueltas", "n": "Gomitas", "p": "Por peso", "$": 3000, "c": "snacks", "i": "img/gomitas-sueltas.webp", "nuevo": false, "dest": false}, {"id": "alfajor-marley", "n": "Alfajor Marley", "p": "Negro o blanco", "$": 2000, "c": "snacks", "i": "img/alfajor-marley.webp", "nuevo": false, "dest": false}, {"id": "chupetin-lipo", "n": "Chupetines Lipo", "p": "Bolsa x10", "$": 1600, "c": "snacks", "i": "img/chupetin-lipo.webp", "nuevo": false, "dest": false}, {"id": "palito-bombon-grido", "n": "Palito bombón Grido crema", "p": "Bañado en chocolate", "$": 2000, "c": "helados", "i": "img/palito-bombon-grido.webp", "nuevo": false, "dest": false}, {"id": "palito-bombon-grido-ddl", "n": "Palito bombón Grido dulce de leche", "p": "Bañado en chocolate", "$": 2000, "c": "helados", "i": "img/palito-bombon-grido-ddl.webp", "nuevo": true, "dest": false}, {"id": "palito-frutilla-grido", "n": "Palito de agua Grido frutilla", "p": "", "$": 1700, "c": "helados", "i": "img/palito-frutilla-grido.webp", "nuevo": false, "dest": false}, {"id": "palito-naranja-grido", "n": "Palito de agua Grido naranja", "p": "", "$": 1700, "c": "helados", "i": "img/palito-naranja-grido.webp", "nuevo": true, "dest": false}, {"id": "bombon-escoces-grido", "n": "Bombón escocés Grido", "p": "Bombón helado", "$": 2500, "c": "helados", "i": "img/bombon-escoces-grido.webp", "nuevo": true, "dest": false}, {"id": "bombon-suizo-grido", "n": "Bombón suizo Grido", "p": "Bombón helado", "$": 3500, "c": "helados", "i": "img/bombon-suizo-grido.webp", "nuevo": true, "dest": false}], "banners": [{"id": "nuevo", "kicker": "¡RECIÉN LLEGADOS!", "title": "Nuevos ingresos", "sub": "Cada vez más variedad, cada vez más cerca tuyo.", "cta": "Ver lo nuevo", "go": "nuevo", "tema": "rojo", "imgs": ["img/sprite-225.webp", "img/speed-lata-473.webp", "img/aquarius-naranja-225.webp", "img/cepita-naranja-995.webp"]}, {"id": "calor", "kicker": "PARA ESTE CALOR", "title": "Bebidas y helados", "sub": "Gaseosas, cervezas, helados Grido y más.", "cta": "Ver todo", "go": "calor", "tema": "amarillo", "imgs": ["img/coca-cola-225.webp", "img/heineken-lata-710.webp", "img/manaos-pomelo-225.webp", "img/smirnoff-green-apple.webp"]}, {"id": "envio", "kicker": "ENVÍO SIN CARGO", "title": "Pedí ahora, te lo llevamos", "sub": "Sin mínimo de compra · Todos los días de 8 a 00 h", "cta": "Armar mi pedido", "go": "todo", "tema": "oscuro", "imgs": []}], "grupos": {"nuevo": {"n": "Nuevos ingresos"}, "calor": {"n": "Para este calor", "cats": ["bebidas", "cervezas", "energizantes", "helados"]}}}
+{
+ "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners).",
+ "config": {
+  "negocio": "Despensa Luna",
+  "ubicacion": "Barrio Cardales Chico",
+  "whatsapp": "5491157455582",
+  "whatsappVisible": "11 5745-5582",
+  "horario": {
+   "texto": "Todos los días de 8 a 00 h",
+   "abre": 8,
+   "cierra": 24,
+   "zona": "America/Argentina/Buenos_Aires"
+  },
+  "pagos": [
+   "Efectivo",
+   "Transferencia"
+  ],
+  "url": "https://montaltofran7-alt.github.io/despensa-luna/",
+  "personalizacionHoraria": {
+   "activa": true,
+   "franjas": [
+    {
+     "desde": 6,
+     "hasta": 11,
+     "necesidad": "desayuno",
+     "titulo": "Buen día: armá el desayuno"
+    },
+    {
+     "desde": 11,
+     "hasta": 15,
+     "necesidad": "almuerzo",
+     "titulo": "Resolvé el almuerzo"
+    },
+    {
+     "desde": 15,
+     "hasta": 19,
+     "necesidad": "merienda",
+     "titulo": "Hora de la merienda"
+    },
+    {
+     "desde": 19,
+     "hasta": 24,
+     "necesidad": "cena",
+     "titulo": "¿Qué hay de cena?"
+    },
+    {
+     "desde": 0,
+     "hasta": 6,
+     "necesidad": "cena",
+     "titulo": "¿Qué hay de cena?"
+    }
+   ]
+  },
+  "analytics": {
+   "ga4": ""
+  }
+ },
+ "categorias": [
+  {
+   "id": "almacen",
+   "n": "Almacén"
+  },
+  {
+   "id": "condimentos",
+   "n": "Condimentos y aderezos"
+  },
+  {
+   "id": "galletitas",
+   "n": "Galletitas"
+  },
+  {
+   "id": "dulces",
+   "n": "Dulces y repostería"
+  },
+  {
+   "id": "fiambreria",
+   "n": "Fiambrería"
+  },
+  {
+   "id": "lacteos",
+   "n": "Lácteos y refrigerados"
+  },
+  {
+   "id": "congelados",
+   "n": "Congelados"
+  },
+  {
+   "id": "bebidas",
+   "n": "Gaseosas, aguas y jugos"
+  },
+  {
+   "id": "energizantes",
+   "n": "Energizantes"
+  },
+  {
+   "id": "cervezas",
+   "n": "Cervezas y bebidas alcohólicas"
+  },
+  {
+   "id": "vinos",
+   "n": "Vinos"
+  },
+  {
+   "id": "snacks",
+   "n": "Snacks y golosinas"
+  },
+  {
+   "id": "limpieza",
+   "n": "Limpieza"
+  },
+  {
+   "id": "higiene",
+   "n": "Higiene personal"
+  },
+  {
+   "id": "panaderia",
+   "n": "Panadería"
+  },
+  {
+   "id": "helados",
+   "n": "Helados"
+  }
+ ],
+ "necesidades": [
+  {
+   "id": "mates",
+   "n": "Para el mate",
+   "sub": "Yerba y algo dulce",
+   "foto": "playadito-500",
+   "ids": [
+    "playadito-500",
+    "cbse-serranas",
+    "cbse-tropicales",
+    "azucar-1kg",
+    "9-de-oro-clasicos",
+    "9-de-oro-agridulce",
+    "9-de-oro-azucaradas",
+    "criollitas",
+    "don-satur-dulce",
+    "don-satur-salado",
+    "pepas-terepin",
+    "rc-varitas-150"
+   ],
+   "enMenu": true
+  },
+  {
+   "id": "cena",
+   "n": "La cena",
+   "sub": "Resolvé en minutos",
+   "foto": "medallon-paty-express",
+   "ids": [
+    "medallon-paty-express",
+    "pan-hamburguesa",
+    "mayonesa",
+    "ketchup-natura",
+    "mostaza-danica",
+    "tapa-empanada",
+    "fideos-spaghetti",
+    "fideos-mostachol",
+    "fideos-codito",
+    "fideos-tirabuzon",
+    "pure-tomate",
+    "queso-rallado",
+    "harina-pureza-pizza",
+    "arroz-gallo-oro",
+    "jamon-cabana-100g",
+    "queso-tybo-pinasco-100g"
+   ],
+   "enMenu": true
+  },
+  {
+   "id": "calor",
+   "n": "Para el calor",
+   "sub": "Bebidas y helados",
+   "foto": "coca-cola-225",
+   "cats": [
+    "bebidas",
+    "cervezas",
+    "energizantes",
+    "helados"
+   ],
+   "enMenu": true
+  },
+  {
+   "id": "merienda",
+   "n": "La merienda",
+   "sub": "Leche, galletitas, budines",
+   "foto": "toddy-180",
+   "ids": [
+    "leche-clasica",
+    "leche-liviana",
+    "leche-armonia-entera",
+    "toddy-180",
+    "cindor-1l",
+    "dulce-de-leche-400",
+    "mermelada-noel-durazno",
+    "pan-lactal-mesa",
+    "pan-lactal-dharma-comun",
+    "manteca-100",
+    "terrabusi-variedad",
+    "terrabusi-chocolate",
+    "oreo-118",
+    "vainillas-valente-flow",
+    "budin-9-de-oro-marmolado",
+    "budin-9-de-oro-chocolate",
+    "budin-nevares-choco-choco"
+   ],
+   "enMenu": true
+  },
+  {
+   "id": "hogar",
+   "n": "Indispensables del hogar",
+   "sub": "Limpieza e higiene",
+   "foto": "papel-higienico",
+   "cats": [
+    "limpieza",
+    "higiene"
+   ],
+   "enMenu": true
+  },
+  {
+   "id": "desayuno",
+   "n": "El desayuno",
+   "sub": "Café, leche y pan",
+   "foto": "cafe-arlistan",
+   "ids": [
+    "cafe-arlistan",
+    "leche-clasica",
+    "leche-liviana",
+    "toddy-180",
+    "azucar-1kg",
+    "pan-lactal-mesa",
+    "pan-lactal-dharma-comun",
+    "manteca-100",
+    "mermelada-noel-durazno",
+    "dulce-de-leche-400",
+    "yogur-ls-bebible-frutilla-900",
+    "yogur-ls-bebible-vainilla-900",
+    "cremoso-cremigal-100g",
+    "jamon-cabana-100g"
+   ],
+   "enMenu": false
+  },
+  {
+   "id": "almuerzo",
+   "n": "El almuerzo",
+   "sub": "Pastas, arroz y más",
+   "foto": "fideos-spaghetti",
+   "ids": [
+    "fideos-spaghetti",
+    "fideos-mostachol",
+    "fideos-codito",
+    "fideos-tirabuzon",
+    "pure-tomate",
+    "queso-rallado",
+    "arroz-gallo-oro",
+    "arroz-lucchetti",
+    "aceite-natura",
+    "aceite-cocinero",
+    "tapa-empanada",
+    "medallon-paty-express",
+    "pan-hamburguesa",
+    "agua-villa-del-sur",
+    "coca-cola-225"
+   ],
+   "enMenu": false
+  }
+ ],
+ "combos": [
+  {
+   "id": "mate",
+   "n": "Mate completo",
+   "sub": "Yerba, azúcar y bizcochitos",
+   "items": [
+    {
+     "id": "playadito-500",
+     "q": 1
+    },
+    {
+     "id": "azucar-1kg",
+     "q": 1
+    },
+    {
+     "id": "9-de-oro-clasicos",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "fideos",
+   "n": "Fideos con tuco",
+   "sub": "Para 3 o 4 personas",
+   "items": [
+    {
+     "id": "fideos-spaghetti",
+     "q": 1
+    },
+    {
+     "id": "pure-tomate",
+     "q": 1
+    },
+    {
+     "id": "queso-rallado",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "burger",
+   "n": "Noche de hamburguesas",
+   "sub": "Medallones, pan y aderezos",
+   "items": [
+    {
+     "id": "medallon-paty-express",
+     "q": 1
+    },
+    {
+     "id": "pan-hamburguesa",
+     "q": 1
+    },
+    {
+     "id": "mayonesa",
+     "q": 1
+    },
+    {
+     "id": "ketchup-natura",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "merienda",
+   "n": "Merienda en casa",
+   "sub": "Leche, cacao y galletitas",
+   "items": [
+    {
+     "id": "leche-clasica",
+     "q": 1
+    },
+    {
+     "id": "toddy-180",
+     "q": 1
+    },
+    {
+     "id": "don-satur-dulce",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "previa",
+   "n": "La previa",
+   "sub": "4 latas y 2 snacks",
+   "items": [
+    {
+     "id": "quilmes-lata",
+     "q": 4
+    },
+    {
+     "id": "good-show-cheddar",
+     "q": 1
+    },
+    {
+     "id": "papas-asado-criollo",
+     "q": 1
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  }
+ ],
+ "promos": [],
+ "recomendaciones": [
+  {
+   "si": [
+    "medallon-paty-express",
+    "medallon-pollo-artico-300"
+   ],
+   "sugerir": [
+    "pan-hamburguesa",
+    "mayonesa",
+    "ketchup-natura"
+   ]
+  },
+  {
+   "si": [
+    "playadito-500",
+    "cbse-serranas",
+    "cbse-tropicales"
+   ],
+   "sugerir": [
+    "9-de-oro-clasicos",
+    "criollitas",
+    "azucar-1kg"
+   ]
+  },
+  {
+   "si": [
+    "fideos-spaghetti",
+    "fideos-mostachol",
+    "fideos-codito",
+    "fideos-tirabuzon"
+   ],
+   "sugerir": [
+    "pure-tomate",
+    "queso-rallado",
+    "aceite-natura"
+   ]
+  },
+  {
+   "siCat": [
+    "bebidas",
+    "cervezas"
+   ],
+   "sugerir": [
+    "good-show-cheddar",
+    "papas-asado-criollo",
+    "chisito-good-show"
+   ]
+  },
+  {
+   "si": [
+    "tapa-empanada"
+   ],
+   "sugerir": [
+    "jamon-cabana-100g",
+    "queso-tybo-pinasco-100g",
+    "pure-tomate"
+   ]
+  },
+  {
+   "si": [
+    "pan-lactal-mesa",
+    "pan-lactal-dharma-comun",
+    "pan-lactal-salvado-dharma"
+   ],
+   "sugerir": [
+    "manteca-100",
+    "mermelada-noel-durazno",
+    "jamon-cabana-100g"
+   ]
+  },
+  {
+   "si": [
+    "cafe-arlistan"
+   ],
+   "sugerir": [
+    "leche-clasica",
+    "azucar-1kg",
+    "vainillas-valente-flow"
+   ]
+  },
+  {
+   "si": [
+    "harina-pureza-pizza"
+   ],
+   "sugerir": [
+    "pure-tomate",
+    "queso-tybo-pinasco-100g",
+    "oregano-cuyaires-100g"
+   ]
+  },
+  {
+   "siCat": [
+    "helados"
+   ],
+   "sugerir": [
+    "coca-cola-225",
+    "agua-villa-del-sur",
+    "cepita-naranja-995"
+   ]
+  }
+ ],
+ "productos": [
+  {
+   "id": "playadito-500",
+   "n": "Yerba Playadito",
+   "p": "500 g",
+   "precio": 3500,
+   "c": "almacen",
+   "img": "img/playadito-500.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cbse-serranas",
+   "n": "Yerba CBSé Hierbas Serranas",
+   "p": "500 g",
+   "precio": 2500,
+   "c": "almacen",
+   "img": "img/cbse-serranas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cbse-tropicales",
+   "n": "Yerba CBSé Frutos Tropicales",
+   "p": "500 g",
+   "precio": 2800,
+   "c": "almacen",
+   "img": "img/cbse-tropicales.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cafe-arlistan",
+   "n": "Café Arlistán",
+   "p": "100 g",
+   "precio": 3600,
+   "c": "almacen",
+   "img": "img/cafe-arlistan.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "te-la-virginia-negro-20",
+   "n": "Té La Virginia negro intenso",
+   "p": "x20 saquitos",
+   "precio": 1500,
+   "c": "almacen",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "azucar-1kg",
+   "n": "Azúcar Ledesma",
+   "p": "1 kg",
+   "precio": 1900,
+   "c": "almacen",
+   "img": "img/azucar-1kg.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "harina-caserita",
+   "n": "Harina Caserita 000",
+   "p": "1 kg",
+   "precio": 1200,
+   "c": "almacen",
+   "img": "img/harina-caserita.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "harina-pureza-pizza",
+   "n": "Harina Pureza leudante (pizza)",
+   "p": "1 kg",
+   "precio": 3000,
+   "c": "almacen",
+   "img": "img/harina-pureza-pizza.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "arroz-gallo-oro",
+   "n": "Arroz Gallo Oro",
+   "p": "500 g",
+   "precio": 1600,
+   "c": "almacen",
+   "img": "img/arroz-gallo-oro.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "arroz-lucchetti",
+   "n": "Arroz largo fino Lucchetti",
+   "p": "500 g",
+   "precio": 1700,
+   "c": "almacen",
+   "img": "img/arroz-lucchetti.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "aceite-natura",
+   "n": "Aceite Natura",
+   "p": "900 ml",
+   "precio": 5500,
+   "c": "almacen",
+   "img": "img/aceite-natura.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "aceite-cocinero",
+   "n": "Aceite Cocinero girasol",
+   "p": "900 cc",
+   "precio": 4800,
+   "c": "almacen",
+   "img": "img/aceite-cocinero.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "fideos-spaghetti",
+   "n": "Spaghetti Lucchetti",
+   "p": "500 g",
+   "precio": 2000,
+   "c": "almacen",
+   "img": "img/fideos-spaghetti.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "fideos-mostachol",
+   "n": "Mostachol Lucchetti",
+   "p": "500 g",
+   "precio": 2000,
+   "c": "almacen",
+   "img": "img/fideos-mostachol.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pure-tomate",
+   "n": "Puré de tomate Baggio",
+   "p": "530 g",
+   "precio": 1400,
+   "c": "almacen",
+   "img": "img/pure-tomate.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "fideos-codito",
+   "n": "Codito Matarazzo",
+   "p": "500 g",
+   "precio": 2600,
+   "c": "almacen",
+   "img": "img/fideos-codito.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "fideos-tirabuzon",
+   "n": "Tirabuzón Matarazzo",
+   "p": "500 g",
+   "precio": 2600,
+   "c": "almacen",
+   "img": "img/fideos-tirabuzon.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "sal-fina",
+   "n": "Sal fina Dos Anclas",
+   "p": "500 g",
+   "precio": 1400,
+   "c": "almacen",
+   "img": "img/sal-fina.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "mayonesa",
+   "n": "Mayonesa Natura",
+   "p": "118 g",
+   "precio": 1100,
+   "c": "condimentos",
+   "img": "img/mayonesa.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "ketchup-natura",
+   "n": "Ketchup Natura",
+   "p": "",
+   "precio": 2500,
+   "c": "condimentos",
+   "img": "img/ketchup-natura.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "mostaza-danica",
+   "n": "Mostaza Dánica",
+   "p": "60 g",
+   "precio": 600,
+   "c": "condimentos",
+   "img": "img/mostaza-danica.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "vinagre-menoyo",
+   "n": "Vinagre de vino Menoyo",
+   "p": "",
+   "precio": 1900,
+   "c": "condimentos",
+   "img": "img/vinagre-menoyo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "sal-parrillera",
+   "n": "Sal parrillera Dos Anclas",
+   "p": "1 kg",
+   "precio": 1800,
+   "c": "condimentos",
+   "img": "img/sal-parrillera.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-rallado",
+   "n": "Pan rallado Preferido",
+   "p": "1 kg",
+   "precio": 2500,
+   "c": "condimentos",
+   "img": "img/pan-rallado.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "criollitas",
+   "n": "Criollitas Original",
+   "p": "",
+   "precio": 1300,
+   "c": "galletitas",
+   "img": "img/criollitas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "don-satur-dulce",
+   "n": "Don Satur dulce",
+   "p": "200 g",
+   "precio": 2100,
+   "c": "galletitas",
+   "img": "img/don-satur-dulce.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "don-satur-salado",
+   "n": "Don Satur salado",
+   "p": "200 g",
+   "precio": 2100,
+   "c": "galletitas",
+   "img": "img/don-satur-salado.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "9-de-oro-clasicos",
+   "n": "9 de Oro clásicos",
+   "p": "",
+   "precio": 1900,
+   "c": "galletitas",
+   "img": "img/9-de-oro-clasicos.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "9-de-oro-agridulce",
+   "n": "9 de Oro agridulce",
+   "p": "",
+   "precio": 1900,
+   "c": "galletitas",
+   "img": "img/9-de-oro-agridulce.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "9-de-oro-azucaradas",
+   "n": "9 de Oro azucaradas",
+   "p": "",
+   "precio": 1900,
+   "c": "galletitas",
+   "img": "img/9-de-oro-azucaradas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "kesitas",
+   "n": "Traviata Kesitas",
+   "p": "96 g",
+   "precio": 1200,
+   "c": "galletitas",
+   "img": "img/kesitas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "galletitas-arroz",
+   "n": "Galletitas de arroz con sal",
+   "p": "",
+   "precio": 2000,
+   "c": "galletitas",
+   "img": "img/galletitas-arroz.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "mini-crackers",
+   "n": "Mini crackers Paseo Salvado",
+   "p": "300 g",
+   "precio": 1800,
+   "c": "galletitas",
+   "img": "img/mini-crackers.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "terrabusi-chocolate",
+   "n": "Terrabusi Variedad Chocolate",
+   "p": "300 g",
+   "precio": 3600,
+   "c": "galletitas",
+   "img": "img/terrabusi-chocolate.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "terrabusi-variedad",
+   "n": "Terrabusi Variedad",
+   "p": "390 g",
+   "precio": 5000,
+   "c": "galletitas",
+   "img": "img/terrabusi-variedad.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "vainillas-valente-flow",
+   "n": "Vainillas Valente Flow",
+   "p": "148 g",
+   "precio": 3500,
+   "c": "galletitas",
+   "img": "img/vainillas-valente-flow.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "oreo-118",
+   "n": "Oreo",
+   "p": "118 g",
+   "precio": 3000,
+   "c": "galletitas",
+   "img": "img/oreo-118.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "rc-varitas-150",
+   "n": "Galletitas RC Varitas",
+   "p": "150 g",
+   "precio": 2500,
+   "c": "galletitas",
+   "img": "img/rc-varitas-150.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "mini-oreo",
+   "n": "Mini Oreo",
+   "p": "",
+   "precio": 1500,
+   "c": "galletitas",
+   "img": "img/mini-oreo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "oblita-vainilla",
+   "n": "Oblita vainilla",
+   "p": "50 g",
+   "precio": 800,
+   "c": "galletitas",
+   "img": "img/oblita-vainilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "oblita-chocolate",
+   "n": "Oblita chocolate",
+   "p": "50 g",
+   "precio": 800,
+   "c": "galletitas",
+   "img": "img/oblita-chocolate.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "oblita-frutilla",
+   "n": "Oblita frutilla",
+   "p": "50 g",
+   "precio": 800,
+   "c": "galletitas",
+   "img": "img/oblita-frutilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pepas-terepin",
+   "n": "Pepas Terepín",
+   "p": "200 g",
+   "precio": 1400,
+   "c": "galletitas",
+   "img": "img/pepas-terepin.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "dulce-de-leche-400",
+   "n": "Dulce de leche La Serenísima Clásico",
+   "p": "400 g",
+   "precio": 5500,
+   "c": "dulces",
+   "img": "img/dulce-de-leche-400.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "dulce-de-leche-colonial-400",
+   "n": "Dulce de leche La Serenísima Colonial",
+   "p": "400 g",
+   "precio": 6500,
+   "c": "dulces",
+   "img": "img/dulce-de-leche-colonial-400.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "mermelada-noel-durazno",
+   "n": "Mermelada Noel durazno",
+   "p": "",
+   "precio": 3000,
+   "c": "dulces",
+   "img": "img/mermelada-noel-durazno.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "esencia-vainilla",
+   "n": "Esencia de vainilla Dos Anclas",
+   "p": "",
+   "precio": 3000,
+   "c": "dulces",
+   "img": "img/esencia-vainilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "budin-buon-natale-frutas",
+   "n": "Budín Buon Natale con frutas",
+   "p": "170 g",
+   "precio": 2000,
+   "c": "dulces",
+   "img": "img/budin-buon-natale-frutas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "budin-buon-natale-vainilla",
+   "n": "Budín Buon Natale vainilla",
+   "p": "170 g",
+   "precio": 2000,
+   "c": "dulces",
+   "img": "img/budin-buon-natale-vainilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "budin-buon-natale-marmolado",
+   "n": "Budín Buon Natale marmolado",
+   "p": "170 g",
+   "precio": 2000,
+   "c": "dulces",
+   "img": "img/budin-buon-natale-marmolado.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "budin-nevares-choco-choco",
+   "n": "Budín Nevares choco choco",
+   "p": "170 g",
+   "precio": 3200,
+   "c": "dulces",
+   "img": "img/budin-nevares-choco-choco.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "budin-9-de-oro-chocolate",
+   "n": "Budín 9 de Oro chocolate",
+   "p": "170 g",
+   "precio": 2300,
+   "c": "dulces",
+   "img": "img/budin-9-de-oro-chocolate.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "budin-9-de-oro-marmolado",
+   "n": "Budín 9 de Oro marmolado",
+   "p": "170 g",
+   "precio": 2300,
+   "c": "dulces",
+   "img": "img/budin-9-de-oro-marmolado.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "toddy-180",
+   "n": "Cacao Toddy",
+   "p": "180 g",
+   "precio": 3200,
+   "c": "dulces",
+   "img": "img/toddy-180.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-dulce-nevares-frutas",
+   "n": "Pan dulce Nevares con frutas",
+   "p": "500 g",
+   "precio": 4100,
+   "c": "dulces",
+   "img": "img/pan-dulce-nevares-frutas.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "cremoso-cremigal-100g",
+   "n": "Queso cremoso",
+   "p": "Cremigal · cortado en el momento",
+   "precio": 1600,
+   "c": "fiambreria",
+   "img": "img/cremoso-cremigal-100g.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "jamon-cabana-100g",
+   "n": "Jamón cocido",
+   "p": "Cabaña Antonativa · en fetas finitas",
+   "precio": 1400,
+   "c": "fiambreria",
+   "img": "img/jamon-cabana-100g.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "oregano-cuyaires-100g",
+   "n": "Orégano suelto",
+   "p": "Cuyaires · ideal para la pizza",
+   "precio": 1600,
+   "c": "condimentos",
+   "img": null,
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "queso-tybo-pinasco-100g",
+   "n": "Queso tybo",
+   "p": "Pinasco · cortado en el momento",
+   "precio": 1600,
+   "c": "fiambreria",
+   "img": "img/queso-tybo-pinasco-100g.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "leche-clasica",
+   "n": "Leche La Serenísima Clásica",
+   "p": "1 L",
+   "precio": 4000,
+   "c": "lacteos",
+   "img": "img/leche-clasica.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "leche-liviana",
+   "n": "Leche La Serenísima Liviana",
+   "p": "1 L",
+   "precio": 3300,
+   "c": "lacteos",
+   "img": "img/leche-liviana.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cindor-1l",
+   "n": "Chocolatada Cindor",
+   "p": "1 L",
+   "precio": 10500,
+   "c": "lacteos",
+   "img": "img/cindor-1l.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "leche-descremada-armonia",
+   "n": "Leche descremada Armonía",
+   "p": "1 L",
+   "precio": 3400,
+   "c": "lacteos",
+   "img": "img/leche-descremada-armonia.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "leche-armonia-entera",
+   "n": "Leche entera Armonía",
+   "p": "1 L",
+   "precio": 3400,
+   "c": "lacteos",
+   "img": "img/leche-armonia-entera.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "manteca-100",
+   "n": "Manteca La Serenísima",
+   "p": "100 g",
+   "precio": 3900,
+   "c": "lacteos",
+   "img": "img/manteca-100.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "crema-tres-ninas",
+   "n": "Crema para batir Las Tres Niñas",
+   "p": "",
+   "precio": 3200,
+   "c": "lacteos",
+   "img": "img/crema-tres-ninas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "yogur-milkaut-frutilla",
+   "n": "Yogur Milkaut Firme frutilla",
+   "p": "180 g",
+   "precio": 2300,
+   "c": "lacteos",
+   "img": "img/yogur-milkaut-frutilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "yogur-milkaut-vainilla",
+   "n": "Yogur Milkaut Firme vainilla",
+   "p": "180 g",
+   "precio": 2300,
+   "c": "lacteos",
+   "img": "img/yogur-milkaut-vainilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "yogur-ls-bebible-frutilla-900",
+   "n": "Yogur bebible La Serenísima frutilla",
+   "p": "900 ml",
+   "precio": 5000,
+   "c": "lacteos",
+   "img": "img/yogur-ls-bebible-frutilla-900.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "yogur-ls-bebible-vainilla-900",
+   "n": "Yogur bebible La Serenísima vainilla",
+   "p": "900 ml",
+   "precio": 5000,
+   "c": "lacteos",
+   "img": "img/yogur-ls-bebible-vainilla-900.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "queso-rallado",
+   "n": "Queso rallado La Serenísima",
+   "p": "70 g",
+   "precio": 3200,
+   "c": "lacteos",
+   "img": "img/queso-rallado.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "tonadita-gruyere-180",
+   "n": "Queso untable Tonadita Gruyère",
+   "p": "180 g",
+   "precio": 3900,
+   "c": "lacteos",
+   "img": "img/tonadita-gruyere-180.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "yogur-milkaut-bebible-frutilla",
+   "n": "Yogur bebible Milkaut frutilla",
+   "p": "1 L",
+   "precio": 6500,
+   "c": "lacteos",
+   "img": "img/yogur-milkaut-bebible-frutilla.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "coca-500",
+   "n": "Coca-Cola",
+   "p": "500 ml",
+   "precio": 2600,
+   "c": "bebidas",
+   "img": "img/coca-500.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "coca-zero-500",
+   "n": "Coca-Cola Zero",
+   "p": "500 ml",
+   "precio": 2600,
+   "c": "bebidas",
+   "img": "img/coca-zero-500.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "coca-cola-225",
+   "n": "Coca-Cola",
+   "p": "2,25 L",
+   "precio": 6800,
+   "c": "bebidas",
+   "img": "img/coca-cola-225.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "manaos-cola-225",
+   "n": "Manaos cola",
+   "p": "2,25 L",
+   "precio": 2700,
+   "c": "bebidas",
+   "img": "img/manaos-cola-225.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "manaos-lima-225",
+   "n": "Manaos lima limón",
+   "p": "2,25 L",
+   "precio": 2700,
+   "c": "bebidas",
+   "img": "img/manaos-lima-225.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "manaos-pomelo-225",
+   "n": "Manaos pomelo",
+   "p": "2,25 L",
+   "precio": 2700,
+   "c": "bebidas",
+   "img": "img/manaos-pomelo-225.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "sprite-225",
+   "n": "Sprite lima limón",
+   "p": "2,25 L",
+   "precio": 7000,
+   "c": "bebidas",
+   "img": "img/sprite-225.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "aquarius-pera",
+   "n": "Aquarius pera",
+   "p": "2,25 L",
+   "precio": 4200,
+   "c": "bebidas",
+   "img": "img/aquarius-pera.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "aquarius-manzana-225",
+   "n": "Aquarius manzana",
+   "p": "2,25 L",
+   "precio": 4200,
+   "c": "bebidas",
+   "img": "img/aquarius-manzana-225.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "aquarius-naranja-225",
+   "n": "Aquarius naranja",
+   "p": "2,25 L",
+   "precio": 4200,
+   "c": "bebidas",
+   "img": "img/aquarius-naranja-225.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "cepita-naranja-995",
+   "n": "Jugo Cepita naranja",
+   "p": "995 cc",
+   "precio": 4000,
+   "c": "bebidas",
+   "img": "img/cepita-naranja-995.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "agua-placer-manzana",
+   "n": "Agua saborizada Placer manzana",
+   "p": "1,5 L",
+   "precio": 2500,
+   "c": "bebidas",
+   "img": "img/agua-placer-manzana.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "agua-placer-pera",
+   "n": "Agua saborizada Placer pera",
+   "p": "1,5 L",
+   "precio": 2500,
+   "c": "bebidas",
+   "img": "img/agua-placer-pera.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "agua-villa-del-sur",
+   "n": "Agua Villa del Sur",
+   "p": "2,25 L",
+   "precio": 4000,
+   "c": "bebidas",
+   "img": "img/agua-villa-del-sur.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "agua-nestle-225",
+   "n": "Agua Nestlé Pureza Vital",
+   "p": "2,25 L",
+   "precio": 3000,
+   "c": "bebidas",
+   "img": "img/agua-nestle-225.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "agua-manaos-6l",
+   "n": "Agua Manaos bidón",
+   "p": "6 L",
+   "precio": 5000,
+   "c": "bebidas",
+   "img": "img/agua-manaos-6l.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "clight-naranja",
+   "n": "Clight naranja",
+   "p": "Sobre",
+   "precio": 700,
+   "c": "bebidas",
+   "img": "img/clight-naranja.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "clight-manzana",
+   "n": "Clight manzana",
+   "p": "Sobre",
+   "precio": 700,
+   "c": "bebidas",
+   "img": "img/clight-manzana.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "clight-limon-maracuya",
+   "n": "Clight limón maracuyá",
+   "p": "Sobre",
+   "precio": 700,
+   "c": "bebidas",
+   "img": "img/clight-limon-maracuya.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "brahma-lata",
+   "n": "Cerveza Brahma",
+   "p": "Lata 473 ml",
+   "precio": 2900,
+   "c": "cervezas",
+   "img": "img/brahma-lata.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "quilmes-lata",
+   "n": "Cerveza Quilmes",
+   "p": "Lata 473 ml",
+   "precio": 2800,
+   "c": "cervezas",
+   "img": "img/quilmes-lata.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "corona-330",
+   "n": "Cerveza Corona",
+   "p": "330 cc",
+   "precio": 5000,
+   "c": "cervezas",
+   "img": "img/corona-330.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "heineken-lata-710",
+   "n": "Cerveza Heineken",
+   "p": "Lata 710 cc",
+   "precio": 6500,
+   "c": "cervezas",
+   "img": "img/heineken-lata-710.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "imperial-ipa",
+   "n": "Cerveza Imperial IPA",
+   "p": "Lata",
+   "precio": 4000,
+   "c": "cervezas",
+   "img": "img/imperial-ipa.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "budweiser-lata-473",
+   "n": "Cerveza Budweiser",
+   "p": "Lata 473 ml",
+   "precio": 3500,
+   "c": "cervezas",
+   "img": "img/budweiser-lata-473.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "schneider-lata-710",
+   "n": "Cerveza Schneider",
+   "p": "Lata 710 cc",
+   "precio": 4800,
+   "c": "cervezas",
+   "img": "img/schneider-lata-710.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "monster",
+   "n": "Monster Energy",
+   "p": "Lata 473 ml",
+   "precio": 4500,
+   "c": "energizantes",
+   "img": "img/monster.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "speed-lata-473",
+   "n": "Speed",
+   "p": "Lata 473 ml",
+   "precio": 3500,
+   "c": "energizantes",
+   "img": "img/speed-lata-473.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "smirnoff-green-apple",
+   "n": "Smirnoff Green Apple",
+   "p": "Lata 473 ml",
+   "precio": 4600,
+   "c": "cervezas",
+   "img": "img/smirnoff-green-apple.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "smirnoff-red-berries",
+   "n": "Smirnoff Red Berries",
+   "p": "Lata 473 ml",
+   "precio": 4600,
+   "c": "cervezas",
+   "img": "img/smirnoff-red-berries.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "smirnoff-citric",
+   "n": "Smirnoff Citric Ruby Orange & Lime",
+   "p": "Lata 473 ml",
+   "precio": 4600,
+   "c": "cervezas",
+   "img": "img/smirnoff-citric.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "dr-lemon-green-apple",
+   "n": "Dr. Lemon Green Apple",
+   "p": "Lata 473 ml",
+   "precio": 3800,
+   "c": "cervezas",
+   "img": "img/dr-lemon-green-apple.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "dr-lemon-vodka",
+   "n": "Dr. Lemon Vodka",
+   "p": "Lata 473 ml",
+   "precio": 3500,
+   "c": "cervezas",
+   "img": "img/dr-lemon-vodka.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "vino-cosecha-tardia",
+   "n": "Vino Norton Cosecha Tardía",
+   "p": "750 cc",
+   "precio": 7000,
+   "c": "vinos",
+   "img": "img/vino-cosecha-tardia.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "vino-toro",
+   "n": "Vino Toro tinto",
+   "p": "1 L",
+   "precio": 4000,
+   "c": "vinos",
+   "img": "img/vino-toro.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "lavandina-querubin",
+   "n": "Lavandina Querubín",
+   "p": "1 L",
+   "precio": 1700,
+   "c": "limpieza",
+   "img": "img/lavandina-querubin.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "detergente-cif",
+   "n": "Detergente Cif",
+   "p": "300 ml",
+   "precio": 2200,
+   "c": "limpieza",
+   "img": "img/detergente-cif.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "poett-espiritu-play",
+   "n": "Poett Espíritu Play",
+   "p": "900 ml",
+   "precio": 2700,
+   "c": "limpieza",
+   "img": "img/poett-espiritu-play.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "suavizante-querubin",
+   "n": "Suavizante Querubín",
+   "p": "900 ml",
+   "precio": 4500,
+   "c": "limpieza",
+   "img": "img/suavizante-querubin.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "jabon-liquido-granby",
+   "n": "Jabón líquido Granby",
+   "p": "800 ml",
+   "precio": 3100,
+   "c": "limpieza",
+   "img": "img/jabon-liquido-granby.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "virulana",
+   "n": "Virulana Multiuso",
+   "p": "",
+   "precio": 1400,
+   "c": "limpieza",
+   "img": "img/virulana.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "papel-higienico",
+   "n": "Papel higiénico Elegante",
+   "p": "x4",
+   "precio": 3000,
+   "c": "limpieza",
+   "img": "img/papel-higienico.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "rollo-cocina",
+   "n": "Rollo de cocina Elegante",
+   "p": "x3",
+   "precio": 2800,
+   "c": "limpieza",
+   "img": "img/rollo-cocina.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "bolsas-residuo",
+   "n": "Bolsas de residuo",
+   "p": "50 x 70",
+   "precio": 2100,
+   "c": "limpieza",
+   "img": "img/bolsas-residuo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "espiral-raid-verde",
+   "n": "Espiral Raid verde",
+   "p": "x4 · anti mosquitos",
+   "precio": 2000,
+   "c": "limpieza",
+   "img": "img/espiral-raid-verde.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "ayudin-gel-lavanda",
+   "n": "Lavandina en gel Ayudín lavanda",
+   "p": "700 ml",
+   "precio": 3800,
+   "c": "limpieza",
+   "img": "img/ayudin-gel-lavanda.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "rejilla",
+   "n": "Rejilla Mr Trapo",
+   "p": "",
+   "precio": 1700,
+   "c": "limpieza",
+   "img": null,
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "velas",
+   "n": "Velas",
+   "p": "",
+   "precio": 2300,
+   "c": "limpieza",
+   "img": null,
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "jabon-lux",
+   "n": "Jabón Lux",
+   "p": "",
+   "precio": 1800,
+   "c": "higiene",
+   "img": "img/jabon-lux.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "sedal-shampoo",
+   "n": "Shampoo Sedal",
+   "p": "",
+   "precio": 5100,
+   "c": "higiene",
+   "img": "img/sedal-shampoo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "dove-shampoo",
+   "n": "Shampoo Dove",
+   "p": "",
+   "precio": 5000,
+   "c": "higiene",
+   "img": "img/dove-shampoo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "dove-acondicionador",
+   "n": "Acondicionador Dove",
+   "p": "",
+   "precio": 5000,
+   "c": "higiene",
+   "img": "img/dove-acondicionador.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "doncella-protectores",
+   "n": "Protectores Doncella",
+   "p": "Anatómicos x20",
+   "precio": 1400,
+   "c": "higiene",
+   "img": "img/doncella-protectores.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "doncella-tanga",
+   "n": "Protectores Doncella",
+   "p": "Tanga x20",
+   "precio": 1900,
+   "c": "higiene",
+   "img": "img/doncella-tanga.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-lactal-dharma-comun",
+   "n": "Pan lactal Dharma común",
+   "p": "",
+   "precio": 5000,
+   "c": "panaderia",
+   "img": "img/pan-lactal-dharma-comun.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-lactal-salvado-dharma",
+   "n": "Pan lactal Dharma salvado",
+   "p": "Integral",
+   "precio": 5500,
+   "c": "panaderia",
+   "img": "img/pan-lactal-salvado-dharma.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-lactal-mesa",
+   "n": "Pan lactal Lactal de mesa",
+   "p": "315 g",
+   "precio": 5000,
+   "c": "panaderia",
+   "img": "img/pan-lactal-mesa.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pan-hamburguesa",
+   "n": "Pan de hamburguesa Bimbo",
+   "p": "",
+   "precio": 3500,
+   "c": "panaderia",
+   "img": "img/pan-hamburguesa.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "grasa-vacuna-esani-500",
+   "n": "Grasa vacuna Esani",
+   "p": "500 g",
+   "precio": 4500,
+   "c": "panaderia",
+   "img": "img/grasa-vacuna-esani-500.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "medallon-paty-express",
+   "n": "Medallones de carne Paty Express",
+   "p": "",
+   "precio": 8000,
+   "c": "congelados",
+   "img": "img/medallon-paty-express.webp",
+   "nuevo": false,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "tapa-empanada",
+   "n": "Tapas de empanada",
+   "p": "x12",
+   "precio": 4200,
+   "c": "congelados",
+   "img": "img/tapa-empanada.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "medallon-pollo-artico-300",
+   "n": "Medallón de pollo Ártico",
+   "p": "300 g",
+   "precio": 5500,
+   "c": "congelados",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "pizza-sibarita-muzza",
+   "n": "Pizza Sibarita muzzarella",
+   "p": "",
+   "precio": 16000,
+   "c": "congelados",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "good-show-pimienta",
+   "n": "Good Show pimienta",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/good-show-pimienta.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "papas-asado-criollo",
+   "n": "Good Show asado criollo",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/papas-asado-criollo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "good-show-cheddar",
+   "n": "Good Show cheddar",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/good-show-cheddar.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "chisito-good-show",
+   "n": "Chisitos Good Show",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/chisito-good-show.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "batata-good-show",
+   "n": "Batatas fritas Good Show",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/batata-good-show.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "good-show-picante",
+   "n": "Good Show picante",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/good-show-picante.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "good-show-cebolla-crema",
+   "n": "Good Show crema y cebolla",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/good-show-cebolla-crema.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "good-show-huevo-frito",
+   "n": "Good Show huevo frito",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/good-show-huevo-frito.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "san-remo-tubo",
+   "n": "Papas San Remo",
+   "p": "Tubo",
+   "precio": 5200,
+   "c": "snacks",
+   "img": null,
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "gomitas-sueltas",
+   "n": "Gomitas",
+   "p": "Por peso",
+   "precio": 3000,
+   "c": "snacks",
+   "img": "img/gomitas-sueltas.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "alfajor-marley",
+   "n": "Alfajor Marley",
+   "p": "Negro o blanco",
+   "precio": 2000,
+   "c": "snacks",
+   "img": "img/alfajor-marley.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "chupetin-lipo",
+   "n": "Chupetines Lipo",
+   "p": "Bolsa x10",
+   "precio": 1600,
+   "c": "snacks",
+   "img": "img/chupetin-lipo.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-bombon-grido",
+   "n": "Palito bombón Grido crema",
+   "p": "Bañado en chocolate",
+   "precio": 2000,
+   "c": "helados",
+   "img": "img/palito-bombon-grido.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-bombon-grido-ddl",
+   "n": "Palito bombón Grido dulce de leche",
+   "p": "Bañado en chocolate",
+   "precio": 2000,
+   "c": "helados",
+   "img": "img/palito-bombon-grido-ddl.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-frutilla-grido",
+   "n": "Palito de agua Grido frutilla",
+   "p": "",
+   "precio": 1700,
+   "c": "helados",
+   "img": "img/palito-frutilla-grido.webp",
+   "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-naranja-grido",
+   "n": "Palito de agua Grido naranja",
+   "p": "",
+   "precio": 1700,
+   "c": "helados",
+   "img": "img/palito-naranja-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": true
+  },
+  {
+   "id": "bombon-escoces-grido",
+   "n": "Bombón escocés Grido",
+   "p": "Bombón helado",
+   "precio": 2500,
+   "c": "helados",
+   "img": "img/bombon-escoces-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "bombon-suizo-grido",
+   "n": "Bombón suizo Grido",
+   "p": "Bombón helado",
+   "precio": 3500,
+   "c": "helados",
+   "img": "img/bombon-suizo-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  }
+ ]
+}
