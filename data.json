@@ -1081,7 +1081,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 4500, "hasta": "2026-12-13", "pack": {"cant": 2, "precio": 8000}},
+   "promo": {"precio": 4500, "hasta": "2026-12-20", "pack": {"cant": 2, "precio": 8000}},
    "recorte": false
   },
   {
@@ -1107,7 +1107,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 2500, "hasta": "2026-12-13"},
+   "promo": {"precio": 2500, "hasta": "2026-12-20"},
    "recorte": false
   },
   {
@@ -1921,7 +1921,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 3500, "hasta": "2026-12-13"},
+   "promo": {"precio": 3500, "hasta": "2026-12-20"},
    "recorte": true
   },
   {
@@ -2038,7 +2038,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 3000, "hasta": "2026-12-13"},
+   "promo": {"precio": 3000, "hasta": "2026-12-20"},
    "recorte": false
   },
   {
@@ -2064,7 +2064,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 3500, "hasta": "2026-12-13"},
+   "promo": {"precio": 3500, "hasta": "2026-12-20"},
    "recorte": true
   },
   {
@@ -2077,7 +2077,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 1400, "hasta": "2026-12-13"},
+   "promo": {"precio": 1400, "hasta": "2026-12-20"},
    "recorte": true
   },
   {
@@ -2766,7 +2766,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 2000, "hasta": "2026-12-13"},
+   "promo": {"precio": 2000, "hasta": "2026-12-20"},
    "recorte": false
   },
   {
