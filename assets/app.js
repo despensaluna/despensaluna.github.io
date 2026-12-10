@@ -379,7 +379,7 @@ function mensaje(datos) {
   const L = lineas();
   let m = "¡Hola Despensa Luna! Quiero hacer este pedido:\n\n" + L.map(({ p, n }) => esPeso(p) ? "• " + gramos(n) + " de " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n)) + " (peso aprox.)" : "• " + n + " × " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n))).join("\n");
   m += "\n\nTotal estimado: " + fmt(total());
-  m += "\nNombre: " + datos.nom + "\nDirección: " + datos.dir;
+  m += "\nNombre: " + datos.nom + (datos.barrio ? "\nBarrio: " + datos.barrio : "") + "\nDirección: " + datos.dir;
   if (datos.pago) m += "\nPago: " + datos.pago;
   if (datos.nota) m += "\nNota: " + datos.nota;
   m += "\n\nQuedo a la espera de la confirmación. ¡Gracias!";
@@ -419,15 +419,32 @@ function pintarCarrito() {
   const ev = el("div", "envio"); ev.append(icon("truck"), document.createTextNode("Envío sin cargo · sin mínimo de compra")); B.append(ev);
   const datos = Object.assign({}, store.get("datos", {}), borrador);
   const f = el("form", "form"); f.noValidate = true;
-  f.append(campo("Tu nombre", "fNom", "text", datos.nom, { autocomplete: "name", maxlength: "60" }),
-           campo("Dirección o lote", "fDir", "text", datos.dir, { autocomplete: "street-address", maxlength: "120", placeholder: "Ej.: Lote 45, calle Los Álamos" }));
+  f.append(campo("Tu nombre", "fNom", "text", datos.nom, { autocomplete: "name", maxlength: "60" }));
+  const BS = cfg.barrios || [];
+  if (BS.length) {
+    const w = el("div"); const l = el("label", null, "¿En qué barrio estás?"); l.htmlFor = "fBar";
+    const sel = el("select"); sel.id = "fBar";
+    const o0 = el("option", null, "Elegí tu barrio"); o0.value = ""; sel.append(o0);
+    BS.forEach(b => { const o = el("option", null, b.n); o.value = b.id; sel.append(o); });
+    sel.value = BS.some(b => b.id === datos.barrio) ? datos.barrio : "";
+    const e = el("div", "err"); e.id = "fBarErr"; e.hidden = true;
+    const otro = campo("Nombre del barrio", "fBarO", "text", datos.barrioOtro, { maxlength: "60", placeholder: "Ej.: el barrio de enfrente" });
+    const av = el("div", "bar-aviso");
+    const pintarB = () => { const b = BS.find(x => x.id === sel.value); otro.hidden = !(b && b.otro); av.textContent = b && b.aviso || ""; av.hidden = !av.textContent; };
+    sel.onchange = () => { pintarB(); e.hidden = true; sel.removeAttribute("aria-invalid"); };
+    pintarB(); w.append(l, sel, e, av); f.append(w, otro);
+    otro.querySelector("input").addEventListener("input", ev => { $("fBarOErr").hidden = true; ev.target.removeAttribute("aria-invalid"); });
+  }
+  f.append(campo("Dirección o lote", "fDir", "text", datos.dir, { autocomplete: "street-address", maxlength: "120", placeholder: "Ej.: Lote 45, calle Los Álamos" }));
   if (cfg.pagos && cfg.pagos.length) {
     const w = el("div"); w.append(el("label", null, "¿Cómo vas a pagar?")); const g = el("div", "pagos"); g.setAttribute("role", "radiogroup");
     cfg.pagos.forEach((pg, i) => { const l = el("label"); const r = el("input"); r.type = "radio"; r.name = "pago"; r.value = pg; r.checked = datos.pago ? datos.pago === pg : i === 0; l.append(r, document.createTextNode(pg)); g.append(l); });
     w.append(g); f.append(w);
   }
   f.append(campo("¿Algo más? (opcional)", "fNota", "textarea", datos.nota, { maxlength: "300", placeholder: "Ej.: la gaseosa bien fría, tocar timbre" }));
-  f.addEventListener("input", () => { borrador = { nom: $("fNom").value, dir: $("fDir").value, nota: $("fNota").value }; const pg = document.querySelector('input[name="pago"]:checked'); if (pg) borrador.pago = pg.value; });
+  const leerBarrio = () => ({ barrio: $("fBar") ? $("fBar").value : "", barrioOtro: $("fBarO") ? $("fBarO").value : "" });
+  f.addEventListener("change", () => Object.assign(borrador, leerBarrio()));
+  f.addEventListener("input", () => { borrador = Object.assign({ nom: $("fNom").value, dir: $("fDir").value, nota: $("fNota").value }, leerBarrio()); const pg = document.querySelector('input[name="pago"]:checked'); if (pg) borrador.pago = pg.value; });
   B.append(f);
   if (!abierto()) B.append(el("div", "aviso", "Ahora estamos cerrados. Podés mandar el pedido igual: te respondemos cuando abrimos, a las " + cfg.horario.abre + " h."));
   const send = el("button", "btn btn-green send"); send.type = "button"; send.append(icon("wa"), document.createTextNode("Enviar pedido por WhatsApp"));
@@ -444,11 +461,21 @@ function enviar() {
     const e = $(id + "Err"); const i = $(id);
     if (!v) { e.textContent = msg; e.hidden = false; i.setAttribute("aria-invalid", "true"); if (ok) i.focus(); ok = false; } else { e.hidden = true; i.removeAttribute("aria-invalid"); }
   });
+  // barrio
+  let barrio = "", barrioId = "", barrioOtro = "";
+  const sel = $("fBar");
+  if (sel) {
+    const b = (cfg.barrios || []).find(x => x.id === sel.value); barrioId = sel.value; barrioOtro = $("fBarO") ? $("fBarO").value.trim() : "";
+    const e = $("fBarErr"), eo = $("fBarOErr");
+    if (!b) { e.textContent = "Elegí tu barrio para saber a dónde llevarte el pedido."; e.hidden = false; sel.setAttribute("aria-invalid", "true"); if (ok) sel.focus(); ok = false; }
+    else if (b.otro && !barrioOtro) { eo.textContent = "Escribí el nombre de tu barrio."; eo.hidden = false; $("fBarO").setAttribute("aria-invalid", "true"); if (ok) $("fBarO").focus(); ok = false; }
+    else { e.hidden = true; if (eo) eo.hidden = true; barrio = b.otro ? barrioOtro : b.n; }
+  }
   if (!ok || !lineas().length) return;
-  store.set("datos", { nom, dir, pago }); borrador = { nota: "" };
-  const url = waLink(mensaje({ nom, dir, pago, nota }));
+  store.set("datos", { nom, dir, pago, barrio: barrioId, barrioOtro }); borrador = { nota: "" };
+  const url = waLink(mensaje({ nom, dir, pago, nota, barrio }));
   store.set("ultimo", { fecha: Date.now(), items: lineas().map(x => ({ id: x.p.id, q: x.n })) });
-  Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length });
+  Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length, barrio: barrioId === "otro" ? "otro: " + barrioOtro : barrioId });
   const w = window.open(url, "_blank", "noopener");
   if (!w) location.href = url;
   pintarEnviado(url);

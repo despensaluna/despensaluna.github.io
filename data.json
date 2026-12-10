@@ -60,6 +60,11 @@
    "minutos": null,
    "ids": ["coca-cola-225", "pan-lactal-mesa", "playadito-500", "leche-clasica", "quilmes-lata", "papel-higienico", "azucar-1kg", "aceite-cocinero", "manteca-100", "agua-nestle-225"]
   },
+  "barrios": [
+   {"id": "cardales-chico", "n": "Cardales Chico"},
+   {"id": "san-jorge", "n": "San Jorge", "aviso": "Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."},
+   {"id": "otro", "n": "Otro barrio", "otro": true, "aviso": "Escribí el nombre del barrio. Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."}
+  ],
   "tira": {
    "activa": true,
    "segundos": 40,
