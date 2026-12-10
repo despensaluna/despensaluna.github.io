@@ -231,7 +231,7 @@ function combos() {
     // góndola con fotos recortadas
     const g = el("div", "cmb-g"); g.setAttribute("aria-hidden", "true");
     c.items.slice(0, 4).forEach((it, k) => { const src = "img/recorte/" + it.id + ".webp"; const im = imgNodo(src, ""); im.removeAttribute("width"); im.removeAttribute("height");
-      im.onerror = () => { if (P[it.id].img) im.src = P[it.id].img; }; if (it.q > 1 || esPeso(P[it.id])) { const w = el("span", "cmb-ph"); w.append(im, el("b", "cmb-q", esPeso(P[it.id]) ? gramos(cantCombo(P[it.id], it.q)) : "×" + it.q)); g.append(w); } else g.append(im); });
+      im.onerror = () => { const f = P[it.id].img; if (f && !im.src.endsWith(f)) im.src = f; else (im.closest(".cmb-ph") || im).hidden = true; }; if (it.q > 1 || esPeso(P[it.id])) { const w = el("span", "cmb-ph"); w.append(im, el("b", "cmb-q", esPeso(P[it.id]) ? gramos(cantCombo(P[it.id], it.q)) : "×" + it.q)); g.append(w); } else g.append(im); });
     if (pr.fin < pr.suma) { const sl = el("span", "cmb-sello"); sl.append(el("small", null, "Ahorrás"), document.createTextNode(fmt(pr.suma - pr.fin))); g.append(sl); }
     // cuerpo
     const body = el("div", "cmb-body");

@@ -176,6 +176,10 @@
    "ids": [
     "medallon-paty-express",
     "pan-hamburguesa",
+    "pan-hamburguesa-lactal",
+    "papas-mccain-400",
+    "salchichas-paty-viena-6",
+    "pan-pancho-mendia",
     "mayonesa",
     "ketchup-natura",
     "mostaza-danica",
@@ -344,7 +348,7 @@
      "q": 1
     },
     {
-     "id": "pan-hamburguesa",
+     "id": "pan-hamburguesa-lactal",
      "q": 1
     },
     {
@@ -394,7 +398,7 @@
      "q": 1
     },
     {
-     "id": "papas-asado-criollo",
+     "id": "good-show-clasica",
      "q": 1
     }
    ],
@@ -618,6 +622,32 @@
    "c": "almacen",
    "img": "img/cbse-serranas.webp",
    "nuevo": false,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cbse-naranja",
+   "n": "Yerba CBSé naranja",
+   "p": "500 g",
+   "precio": 2500,
+   "c": "almacen",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "cbse-pomelo",
+   "n": "Yerba CBSé pomelo",
+   "p": "500 g",
+   "precio": 2500,
+   "c": "almacen",
+   "img": null,
+   "nuevo": true,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -1554,6 +1584,19 @@
    "recorte": false
   },
   {
+   "id": "tonadita-clasica-180",
+   "n": "Queso untable Tonadita clásico",
+   "p": "180 g",
+   "precio": 3900,
+   "c": "lacteos",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
    "id": "yogur-milkaut-bebible-frutilla",
    "n": "Yogur bebible Milkaut frutilla",
    "p": "1 L",
@@ -1770,7 +1813,7 @@
    "img": "img/agua-manaos-6l.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1913,7 +1956,7 @@
    "img": "img/monster.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -1952,7 +1995,7 @@
    "img": "img/smirnoff-red-berries.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2277,7 +2320,7 @@
    "img": "img/pan-lactal-dharma-comun.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2290,7 +2333,7 @@
    "img": "img/pan-lactal-salvado-dharma.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2316,7 +2359,7 @@
    "img": "img/pan-hamburguesa.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2472,7 +2515,7 @@
    "img": "img/papas-asado-criollo.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2553,6 +2596,19 @@
    "agotado": false,
    "promo": null,
    "recorte": true
+  },
+  {
+   "id": "good-show-ketchup",
+   "n": "Good Show ketchup",
+   "p": "",
+   "precio": 2000,
+   "c": "snacks",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
   },
   {
    "id": "good-show-clasica",
