@@ -542,3 +542,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .add.avisame:hover{background:#eafbf1}
 .add.avisame svg{width:16px;height:16px}
 .card.agotado .add.avisame{opacity:1;filter:none}
+/* celu: que entre el nombre completo con el botón de categorías */
+@media (max-width:430px){.top-in{gap:8px}.brand{gap:7px}.brand svg{width:34px;height:34px}.brand b{font-size:17px}.brand small{font-size:11px}.estado{padding:5px 8px}}
+@media (max-width:370px){.estado{font-size:0;gap:0;padding:6px}.estado::before{margin:0}}
