@@ -78,13 +78,18 @@ function init(host, conf, api) {
     dots.forEach((d, i) => d.setAttribute("aria-current", i === r ? "true" : "false"));
     reales.forEach((s, i) => { const act = i === r; s.setAttribute("aria-hidden", act ? "false" : "true"); s.tabIndex = act ? 0 : -1; });
   }
+  const seVe = () => host.getClientRects().length > 0;
+  let seguro = 0;
   function ir(p) {
-    if (!loop || animando) return;
-    pos = p; animando = !!DUR; poner(pos, true); marcar();
-    if (!DUR) corregir();
+    if (!loop) return;
+    if (animando) corregir();                       // un toque rápido no se pierde
+    const anim = !!DUR && seVe();                   // si está oculto, sin animación (no llega transitionend)
+    pos = p; animando = anim; poner(pos, anim); marcar();
+    clearTimeout(seguro);
+    if (!anim) corregir(); else seguro = setTimeout(() => { if (animando) corregir(); }, DUR + 120);
   }
   function corregir() {
-    animando = false;
+    animando = false; clearTimeout(seguro);
     if (pos === 0) { pos = n; poner(pos, false); }
     else if (pos === n + 1) { pos = 1; poner(pos, false); }
   }
@@ -93,7 +98,7 @@ function init(host, conf, api) {
 
   // reproducción automática con pausa
   let timer = null, pausaHasta = 0, encima = false;
-  function tick() { if (!loop || reducir) return; if (encima || document.hidden || Date.now() < pausaHasta) return; ir(pos + 1); }
+  function tick() { if (!loop || reducir) return; if (encima || document.hidden || x0 !== null || !seVe() || Date.now() < pausaHasta) return; ir(pos + 1); }
   function arrancar() { if (!loop || reducir) return; clearInterval(timer); timer = setInterval(tick, AUTO); }
   function usuario() { pausaHasta = Date.now() + Math.max(AUTO * 2, 12000); arrancar(); }
   host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") encima = true; });
@@ -163,7 +168,8 @@ function tarjetas(host, fabricas, conf) {
   function armarPuntos() { nav.textContent = ""; const pag = Math.ceil(n / paso()); dots = Array.from({ length: pag }, (x, i) => { const d = el("button"); d.type = "button"; d.setAttribute("aria-label", "Ir a la parte " + (i + 1) + " de " + pag); d.onclick = () => { usuario(); ir(K + i * paso()); }; nav.append(d); return d; }); marcar(); }
   host.append(prev, next, nav);
   let idx = K, ancho = 0, animando = false;
-  function medir() { const c = track.children[K]; const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0; ancho = c.getBoundingClientRect().width + gap; paso0 = ancho; }
+  const seVe = () => host.getClientRects().length > 0 && vp.clientWidth > 0;
+  function medir() { const c = track.children[K]; const w = c.getBoundingClientRect().width; if (!w) return false; const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0; ancho = w + gap; paso0 = ancho; return true; }
   function poner(anim, extra) {
     track.style.transition = anim && DUR ? "transform " + DUR + "ms cubic-bezier(.22,.61,.36,1)" : "none";
     track.style.transform = "translate3d(" + (-idx * ancho + (extra || 0)) + "px,0,0)";
@@ -172,14 +178,21 @@ function tarjetas(host, fabricas, conf) {
   let paso0 = 0;
   function paso() { return Math.min(PASO_MAX, visibles()); }
   function marcar() { const r = ((idx - K) % n + n) % n, a = Math.floor(r / paso()); dots.forEach((d, i) => d.setAttribute("aria-current", i === a ? "true" : "false")); }
-  function corregir() { animando = false; while (idx >= n + K) idx -= n; while (idx < K) idx += n; poner(false); }
-  function ir(i) { if (animando) return; idx = i; animando = !!DUR; poner(true); marcar(); if (!DUR) corregir(); }
+  let seguro = 0;
+  function corregir() { animando = false; clearTimeout(seguro); while (idx >= n + K) idx -= n; while (idx < K) idx += n; poner(false); }
+  function ir(i) {
+    if (animando) corregir();                       // un toque rápido no se pierde
+    if (!ancho && !medir()) return;
+    const anim = !!DUR && seVe();
+    idx = i; animando = anim; poner(anim); marcar(); clearTimeout(seguro);
+    if (!anim) corregir(); else seguro = setTimeout(() => { if (animando) corregir(); }, DUR + 120);
+  }
   track.addEventListener("transitionend", e => { if (e.target === track) corregir(); });
   prev.onclick = () => { usuario(); ir(idx - paso()); }; next.onclick = () => { usuario(); ir(idx + paso()); };
   vp.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); usuario(); ir(idx + paso()); } if (e.key === "ArrowLeft") { e.preventDefault(); usuario(); ir(idx - paso()); } });
   // autoplay con pausa
   let timer, pausa = 0, encima = false;
-  const tick = () => { if (reducir || encima || document.hidden || Date.now() < pausa) return; ir(idx + paso()); };
+  const tick = () => { if (reducir || encima || document.hidden || x0 !== null || !seVe() || Date.now() < pausa) return; ir(idx + paso()); };
   const arrancar = () => { if (reducir || n < 2) return; clearInterval(timer); timer = setInterval(tick, AUTO); };
   function usuario() { pausa = Date.now() + Math.max(AUTO * 2, 12000); arrancar(); }
   host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") encima = true; });
@@ -204,8 +217,9 @@ function tarjetas(host, fabricas, conf) {
   vp.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); } }, true);
   vp.addEventListener("touchmove", e => { if (horiz) e.preventDefault(); }, { passive: false });
   vp.addEventListener("dragstart", e => e.preventDefault());
-  const ajustar = () => { medir(); poner(false); armarPuntos(); };
+  const ajustar = () => { if (!medir()) return; if (animando) corregir(); else poner(false); armarPuntos(); };
   window.addEventListener("resize", ajustar);
+  if (window.ResizeObserver) new ResizeObserver(() => ajustar()).observe(vp);   // vuelve a medir al reaparecer
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
   ajustar(); arrancar();
 }
