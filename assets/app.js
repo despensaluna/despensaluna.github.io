@@ -304,7 +304,23 @@ function chips() {
   });
 }
 function claveVista() { return view.tipo === "home" ? "home" : view.tipo === "cat" ? "c:" + view.id : view.tipo === "need" ? "n:" + view.id : view.tipo === "filtro" ? "f:" + view.id : "q"; }
-function ir(k, sinScroll) {
+/* ---------- historial: que funcione el "atrás" del celular ---------- */
+let pasos = 0; // vistas abiertas desde el inicio
+const claveAHash = k => k === "home" ? "" : "#" + k.replace(":", "-");
+function hashAClave(h) {
+  h = (h || "").replace(/^#/, ""); const i = h.indexOf("-"); if (i < 1) return null;
+  const t = h.slice(0, i), id = h.slice(i + 1);
+  if (t === "c" && D.categorias.some(c => c.id === id)) return "c:" + id;
+  if (t === "n" && (D.necesidades || []).some(n => n.id === id)) return "n:" + id;
+  if (t === "f" && ["nuevo", "dest", "combos", "ofertas"].includes(id)) return "f:" + id;
+  return null;
+}
+function claveActual() { return view.tipo === "home" ? "home" : (view.tipo === "cat" ? "c:" : view.tipo === "need" ? "n:" : "f:") + view.id; }
+function ir(k, sinScroll, desdeHistorial) {
+  if (!desdeHistorial && history.pushState) {
+    if (k === "home") { if (pasos > 0) { history.go(-pasos); return; } }
+    else if (k !== claveActual()) { pasos++; history.pushState({ k, n: pasos }, "", location.pathname + location.search + claveAHash(k)); }
+  }
   q = ""; $("q").value = ""; $("qClear").hidden = true;
   if (k === "home") view = { tipo: "home" };
   else { const [t, id] = k.split(":"); view = { tipo: t === "c" ? "cat" : t === "n" ? "need" : "filtro", id }; }
@@ -665,7 +681,9 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
+  window.addEventListener("popstate", e => { const k = (e.state && e.state.k) || hashAClave(location.hash) || "home"; pasos = (e.state && e.state.n) || 0; if (!$("sheet").hidden) cerrarCarrito(); cerrarMenu(true); ir(k, false, true); });
   slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); pintar(); actualizarBarra();
+  { const k0 = hashAClave(location.hash); try { history.replaceState({ k: k0 || "home", n: 0 }, "", location.href); } catch (e) {} if (k0) ir(k0, false, true); }
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
 })();

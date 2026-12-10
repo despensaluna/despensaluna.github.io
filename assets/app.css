@@ -545,3 +545,10 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 /* celu: que entre el nombre completo con el botón de categorías */
 @media (max-width:430px){.top-in{gap:8px}.brand{gap:7px}.brand svg{width:34px;height:34px}.brand b{font-size:17px}.brand small{font-size:11px}.estado{padding:5px 8px}}
 @media (max-width:370px){.estado{font-size:0;gap:0;padding:6px}.estado::before{margin:0}}
+
+/* botón volver bien visible */
+.res-h{flex-wrap:wrap}
+#volver{order:-1;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;color:var(--ink);font-weight:800;font-size:14px;width:auto;margin:0 0 4px}
+#volver:hover{border-color:var(--red);color:var(--red)}
+#volver[hidden]{display:none}
+.res-h #volver + h2,.res-h h2{flex-basis:100%}
