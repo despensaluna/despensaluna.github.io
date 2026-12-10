@@ -2869,6 +2869,28 @@
     }
    },
    {
+    "id": "congelados",
+    "activo": true,
+    "orden": 0.5,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Congelados",
+    "titulo": "Del freezer a la mesa",
+    "subtitulo": "Papas McCain, medallones, pizza y salchichas",
+    "boton": "Ver congelados",
+    "destino": "c:congelados",
+    "tema": "oscuro",
+    "alt": "Pizza Sibarita, papas McCain, salchichas Paty Viena, medallones de pollo Ártico y Paty Express",
+    "img": {
+     "escritorio": "img/banners/congelados_d.webp",
+     "celular": "img/banners/congelados_m.webp"
+    },
+    "precio": {
+     "producto": "papas-mccain-400",
+     "texto": "Papas McCain 400 g"
+    }
+   },
+   {
     "id": "nuevos",
     "activo": true,
     "orden": 0,
