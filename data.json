@@ -65,9 +65,9 @@
    "segundos": 40,
    "mensajes": [
     {"t": "¡Felices fiestas!", "ic": "🎄"},
-    {"t": "Envío $0. Sí, leíste bien: $0", "ic": "😉"},
+    {"t": "Envío sin costo", "ic": "🛵"},
     {"t": "Tu almacén está acá adentro del barrio", "ic": "🏡"},
-    {"t": "Sin mínimo: podés pedir solo una coca", "ic": "🥤"},
+    {"t": "Sin mínimo de compra", "ic": "🛒"},
     {"t": "Abierto todos los días de 8 a 00 h", "ic": "🕗"},
     {"t": "Pedí por WhatsApp al 11 5745-5582", "ic": "💬"},
     {"t": "Combos listos para la cena, el mate y la previa", "ic": "🍕"},
