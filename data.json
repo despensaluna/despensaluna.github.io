@@ -2511,7 +2511,7 @@
    "img": "img/batata-good-show.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2524,7 +2524,7 @@
    "img": "img/good-show-picante.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2553,6 +2553,32 @@
    "agotado": false,
    "promo": null,
    "recorte": true
+  },
+  {
+   "id": "good-show-clasica",
+   "n": "Good Show clásicas",
+   "p": "65 g",
+   "precio": 2000,
+   "c": "snacks",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "good-show-conitos",
+   "n": "Conitos Good Show",
+   "p": "65 g",
+   "precio": 2000,
+   "c": "snacks",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
   },
   {
    "id": "san-remo-tubo",
