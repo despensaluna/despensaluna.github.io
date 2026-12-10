@@ -224,7 +224,7 @@ function combos() {
     const top = el("div", "cmb-top");
     const hd = el("div", "cmb-hd"); hd.append(el("span", "cmb-k", "Combo Luna"), el("h3", null, c.n));
     const sh = el("button", "cmb-share"); sh.type = "button"; sh.setAttribute("aria-label", "Compartir combo " + c.n); sh.append(icon("share"));
-    sh.onclick = () => { const url = (D.config.url || location.href.split("#")[0]); const t = "Combo " + c.n + " a " + fmt(pr.fin) + " en Despensa Luna, con envío sin cargo.";
+    sh.onclick = () => { const url = (D.config.url || location.href.split("#")[0]); const t = "Combo " + c.n + " a " + fmt(pr.fin) + " en Despensa Luna, con envío sin cargo en Cardales Chico.";
       Analytics.track("compartir", { tipo: "combo", promo_id: c.id });
       if (navigator.share) navigator.share({ title: "Despensa Luna", text: t, url }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + url), "_blank", "noopener"); };
     top.append(hd, sh);
@@ -391,10 +391,20 @@ function sugerencias() {
 
 /* ---------- pedido ---------- */
 function waLink(texto) { return "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(texto); }
+// envío según el barrio elegido (0 = sin cargo)
+function barrioElegido() { const sel = $("fBar"); const id = sel ? sel.value : (store.get("datos", {}).barrio || ""); return (cfg.barrios || []).find(b => b.id === id) || null; }
+function costoEnvio() { const b = barrioElegido(); return b && b.envio ? b.envio : 0; }
+function pintarEnvio() {
+  const e = costoEnvio(), b = barrioElegido(), ev = $("envioTxt"), tb = $("totB");
+  if (ev) ev.textContent = e ? "Envío a " + b.n + ": " + fmt(e) + " · sin mínimo de compra" : b ? "Envío sin cargo · sin mínimo de compra" : "Envío sin cargo en Cardales Chico · " + fmt(((cfg.barrios || []).find(x => x.envio) || {}).envio || 0) + " a otros barrios";
+  if (tb) tb.textContent = fmt(total() + e);
+}
 function mensaje(datos) {
   const L = lineas();
   let m = "¡Hola Despensa Luna! Quiero hacer este pedido:\n\n" + L.map(({ p, n }) => esPeso(p) ? "• " + gramos(n) + " de " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n)) + " (peso aprox.)" : "• " + n + " × " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n))).join("\n");
-  m += "\n\nTotal estimado: " + fmt(total());
+  const env = datos.envio || 0;
+  if (env) m += "\n\nSubtotal: " + fmt(total()) + "\nEnvío: " + fmt(env) + "\nTotal estimado: " + fmt(total() + env);
+  else m += "\n\nTotal estimado: " + fmt(total()) + "\nEnvío: sin cargo";
   m += "\nNombre: " + datos.nom + (datos.barrio ? "\nBarrio: " + datos.barrio : "") + "\nDirección: " + datos.dir;
   if (datos.pago) m += "\nPago: " + datos.pago;
   if (datos.nota) m += "\nNota: " + datos.nota;
@@ -431,8 +441,8 @@ function pintarCarrito() {
       b.onclick = () => { setQ(p.id, esPeso(p) ? minPeso(p) : 1, "sugerencia"); toast(p.n + " agregado"); }; c.append(b); r.append(c); });
     w.append(r); B.append(w);
   }
-  const tt = el("div", "tot"); tt.append(el("span", null, "Total estimado"), el("b", null, fmt(total()))); B.append(tt);
-  const ev = el("div", "envio"); ev.append(icon("truck"), document.createTextNode("Envío sin cargo · sin mínimo de compra")); B.append(ev);
+  const tt = el("div", "tot"); const tb = el("b", null, fmt(total())); tb.id = "totB"; tt.append(el("span", null, "Total estimado"), tb); B.append(tt);
+  const ev = el("div", "envio"); const et = el("span"); et.id = "envioTxt"; ev.append(icon("truck"), et); B.append(ev);
   const datos = Object.assign({}, store.get("datos", {}), borrador);
   const f = el("form", "form"); f.noValidate = true;
   f.append(campo("Tu nombre", "fNom", "text", datos.nom, { autocomplete: "name", maxlength: "60" }));
@@ -447,7 +457,7 @@ function pintarCarrito() {
     const otro = campo("Nombre del barrio", "fBarO", "text", datos.barrioOtro, { maxlength: "60", placeholder: "Ej.: el barrio de enfrente" });
     const av = el("div", "bar-aviso");
     const pintarB = () => { const b = BS.find(x => x.id === sel.value); otro.hidden = !(b && b.otro); av.textContent = b && b.aviso || ""; av.hidden = !av.textContent; };
-    sel.onchange = () => { pintarB(); e.hidden = true; sel.removeAttribute("aria-invalid"); };
+    sel.onchange = () => { pintarB(); pintarEnvio(); e.hidden = true; sel.removeAttribute("aria-invalid"); };
     pintarB(); w.append(l, sel, e, av); f.append(w, otro);
     otro.querySelector("input").addEventListener("input", ev => { $("fBarOErr").hidden = true; ev.target.removeAttribute("aria-invalid"); });
   }
@@ -461,7 +471,7 @@ function pintarCarrito() {
   const leerBarrio = () => ({ barrio: $("fBar") ? $("fBar").value : "", barrioOtro: $("fBarO") ? $("fBarO").value : "" });
   f.addEventListener("change", () => Object.assign(borrador, leerBarrio()));
   f.addEventListener("input", () => { borrador = Object.assign({ nom: $("fNom").value, dir: $("fDir").value, nota: $("fNota").value }, leerBarrio()); const pg = document.querySelector('input[name="pago"]:checked'); if (pg) borrador.pago = pg.value; });
-  B.append(f);
+  B.append(f); pintarEnvio();
   if (!abierto()) B.append(el("div", "aviso", "Ahora estamos cerrados. Podés mandar el pedido igual: te respondemos cuando abrimos, a las " + cfg.horario.abre + " h."));
   const send = el("button", "btn btn-green send"); send.type = "button"; send.append(icon("wa"), document.createTextNode("Enviar pedido por WhatsApp"));
   send.onclick = () => enviar();
@@ -489,7 +499,7 @@ function enviar() {
   }
   if (!ok || !lineas().length) return;
   store.set("datos", { nom, dir, pago, barrio: barrioId, barrioOtro }); borrador = { nota: "" };
-  const url = waLink(mensaje({ nom, dir, pago, nota, barrio }));
+  const url = waLink(mensaje({ nom, dir, pago, nota, barrio, envio: costoEnvio() }));
   store.set("ultimo", { fecha: Date.now(), items: lineas().map(x => ({ id: x.p.id, q: x.n })) });
   Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length, barrio: barrioId === "otro" ? "otro: " + barrioOtro : barrioId });
   const w = window.open(url, "_blank", "noopener");

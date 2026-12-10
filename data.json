@@ -62,15 +62,15 @@
   },
   "barrios": [
    {"id": "cardales-chico", "n": "Cardales Chico"},
-   {"id": "san-jorge", "n": "San Jorge", "aviso": "Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."},
-   {"id": "otro", "n": "Otro barrio", "otro": true, "aviso": "Escribí el nombre del barrio. Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."}
+   {"id": "san-jorge", "n": "San Jorge", "envio": 1000, "aviso": "Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."},
+   {"id": "otro", "n": "Otro barrio", "otro": true, "envio": 1000, "aviso": "Escribí el nombre del barrio. Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."}
   ],
   "tira": {
    "activa": true,
    "segundos": 40,
    "mensajes": [
     {"t": "¡Felices fiestas!", "ic": "🎄"},
-    {"t": "Envío sin costo", "ic": "🛵"},
+    {"t": "Envío sin costo en Cardales Chico", "ic": "🛵"},
     {"t": "Tu almacén está acá adentro del barrio", "ic": "🏡"},
     {"t": "Sin mínimo de compra", "ic": "🛒"},
     {"t": "Abierto todos los días de 8 a 00 h", "ic": "🕗"},
@@ -2796,7 +2796,7 @@
     "hasta": "",
     "kicker": "Tu almacén del barrio",
     "titulo": "¿Te falta algo? No salgas de casa.",
-    "subtitulo": "Envío sin cargo y sin mínimo de compra. Todos los días de 8 a 00 h.",
+    "subtitulo": "Envío sin cargo en Cardales Chico y sin mínimo de compra. Todos los días de 8 a 00 h.",
     "boton": "Comprar ahora",
     "destino": "buscar",
     "tema": "oscuro",
@@ -2856,9 +2856,9 @@
     "orden": 4,
     "desde": "",
     "hasta": "",
-    "kicker": "Envío sin cargo",
+    "kicker": "Sin mínimo de compra",
     "titulo": "Ahorrá comprando en Luna",
-    "subtitulo": "Sin costo de envío y sin mínimo: pagás solo lo que pedís.",
+    "subtitulo": "Envío sin costo en Cardales Chico y sin mínimo: pagás solo lo que pedís.",
     "boton": "Ver combos",
     "destino": "#combosW",
     "tema": "claro",
