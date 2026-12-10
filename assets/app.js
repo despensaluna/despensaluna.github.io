@@ -109,7 +109,13 @@ function total() { return lineas().reduce((a, x) => a + subtotal(x.p, x.n), 0); 
 function unidades() { return lineas().reduce((a, x) => a + (esPeso(x.p) ? 1 : x.n), 0); }
 function control(p, origen) {
   const n = cart[p.id] || 0;
-  if (p.agotado) { const b = el("button", "add"); b.disabled = true; b.textContent = "Sin stock"; return b; }
+  if (p.agotado) {
+    const a = el("a", "add avisame"); a.href = waLink("¡Hola Despensa Luna! Avisame cuando vuelva a entrar: " + p.n + (p.p ? " (" + p.p + ")" : "") + ". ¡Gracias!");
+    a.target = "_blank"; a.rel = "noopener"; a.append(icon("wa"), document.createTextNode("Avisame"));
+    a.setAttribute("aria-label", "Sin stock. Avisame por WhatsApp cuando vuelva " + p.n);
+    a.onclick = () => Analytics.track("avisame_stock", { item_id: p.id });
+    return a;
+  }
   if (!n) {
     const b = el("button", "add"); b.append(icon("plus"), document.createTextNode(esPeso(p) ? "Agregar " + gramos(minPeso(p)) : "Agregar"));
     b.setAttribute("aria-label", "Agregar " + p.n); b.onclick = () => { setQ(p.id, esPeso(p) ? minPeso(p) : 1, origen); toast(p.n + " agregado" + (esPeso(p) ? " (" + gramos(minPeso(p)) + ")" : "")); };

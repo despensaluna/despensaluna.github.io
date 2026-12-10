@@ -535,3 +535,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .urg-i .add{min-height:36px;font-size:13px;border-radius:10px}
 .urg-i .qty{min-height:36px}
 @media (min-width:900px){.urg{padding:18px 0 18px 18px}.urg-i{flex-basis:148px}}
+
+/* ---------- avisame cuando vuelva ---------- */
+.add.avisame{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#128c4a;border:2px solid #25d366;text-decoration:none;opacity:1;filter:none}
+.add.avisame:hover{background:#eafbf1}
+.add.avisame svg{width:16px;height:16px}
+.card.agotado .add.avisame{opacity:1;filter:none}
