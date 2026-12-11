@@ -664,7 +664,7 @@
    "img": "img/cbse-tropicales.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
