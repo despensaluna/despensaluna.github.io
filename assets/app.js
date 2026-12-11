@@ -49,14 +49,33 @@ function horaLocal() {
   catch (e) { return new Date().getHours(); }
 }
 const enPausa = () => !!(cfg.pausa && cfg.pausa.activa);
-function abierto() { if (enPausa()) return false; const h = horaLocal(), a = cfg.horario.abre, c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
+// horario extendido: noches (fecha en que empieza la noche) que cierran más tarde, ej. {"noches": ["2026-12-11"], "cierra": "01:30"}
+function minutosAR(d) { const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Argentina/Buenos_Aires" }).formatToParts(d); const g = t => parseInt(f.find(x => x.type === t).value, 10); return (g("hour") % 24) * 60 + g("minute"); }
+function fechaAR(d) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(d); }
+function extendidoHoy() {
+  const x = cfg.extendido; if (!x || !x.activa || !x.noches || !x.cierra) return null;
+  try {
+    const ahora = new Date(), m = minutosAR(ahora); const [hh, mm] = x.cierra.split(":").map(Number); const fin = hh * 60 + mm;
+    const hoy = fechaAR(ahora), ayer = fechaAR(new Date(ahora.getTime() - 864e5));
+    if (m < fin && x.noches.includes(ayer)) return { abierto: true, quedan: true };   // después de medianoche
+    if (x.noches.includes(hoy)) return { abierto: false, quedan: true };               // hoy cierra tarde
+    if (x.noches.some(n => n > hoy)) return { abierto: false, quedan: true };          // falta alguna noche
+    return null;
+  } catch (e) { return null; }
+}
+function abierto() { if (enPausa()) return false; const ex = extendidoHoy(); if (ex && ex.abierto) return true; const h = horaLocal(), a = cfg.horario.abre, c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
 function franjaActual() {
   const ph = cfg.personalizacionHoraria; if (!ph || !ph.activa) return null;
   const h = horaLocal(); return (ph.franjas || []).find(f => h >= f.desde && h < f.hasta) || null;
 }
 function pausa() {
   const W = $("pausa"); if (!W) return;
-  if (!enPausa()) { W.hidden = true; return; }
+  W.classList.remove("ext");
+  if (!enPausa()) {
+    const x = cfg.extendido;
+    if (extendidoHoy() && x.titulo) { W.classList.add("ext"); $("pausaT").textContent = x.titulo; $("pausaS").textContent = x.texto || ""; W.hidden = false; return; }
+    W.hidden = true; return;
+  }
   const p = cfg.pausa; $("pausaT").textContent = p.titulo || "Ya volvemos"; $("pausaS").textContent = p.texto || "";
   W.hidden = false;
 }
@@ -66,7 +85,9 @@ function pintarEstado() {
   e.className = "estado" + (ab ? "" : " cerrado");
   e.textContent = ab ? "Abierto" : "Cerrado";
   if (enPausa()) { e.append(el("span", "largo", " · ya volvemos")); return; }
-  e.append(el("span", "largo", ab ? " · hasta las " + String(cfg.horario.cierra % 24).padStart(2, "0") + " h" : " · abrimos " + cfg.horario.abre + " h"));
+  const x = cfg.extendido, hoyExt = x && x.activa && x.noches && (x.noches.includes(fechaAR(new Date())) || (extendidoHoy() || {}).abierto);
+  const cierre = hoyExt ? x.cierra + " h" : String(cfg.horario.cierra % 24).padStart(2, "0") + " h";
+  e.append(el("span", "largo", ab ? " · hasta las " + cierre : " · abrimos " + cfg.horario.abre + " h"));
 }
 
 /* ---------- precios ---------- */
