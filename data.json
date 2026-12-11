@@ -2785,6 +2785,9 @@
  ],
  "slider": {
   "_ayuda": "Campañas del carrusel principal. activo: true/false. orden: número (menor = primero). desde/hasta: AAAA-MM-DD (vacío = siempre). destino: 'buscar', 'c:ID-categoría', 'n:ID-situación', 'f:nuevo', 'f:dest', '#ID-de-sección' o 'home'. tema: 'oscuro' (texto blanco) o 'claro' (texto oscuro). precio (opcional): {producto: ID, texto} toma el precio real del catálogo. Imágenes: escritorio 2280×506 (4,5:1) y celular 1170×651 (1,8:1), en WebP.",
+  "_franjas": "Qué banner va primero según la hora de Argentina (desde incluida, hasta excluida). dias: 0=domingo … 6=sábado. La primera franja que coincide manda. segundo: banner fijo en el segundo lugar.",
+  "franjas": [{"dias": [4, 5, 6], "desde": 20, "hasta": 24, "primero": "previa"}, {"desde": 8, "hasta": 12, "primero": "mate"}, {"desde": 12, "hasta": 16, "primero": "congelados"}, {"desde": 16, "hasta": 20, "primero": "bebidas"}, {"desde": 20, "hasta": 22, "primero": "cena"}, {"desde": 22, "hasta": 24, "primero": "dulce"}, {"desde": 0, "hasta": 8, "primero": "institucional"}],
+  "segundo": "nuevos",
   "autoplayMs": 6000,
   "transicionMs": 500,
   "campanas": [
@@ -2906,6 +2909,72 @@
     "img": {
      "escritorio": "img/banners/nuevos_d.webp",
      "celular": "img/banners/nuevos_m.webp"
+    }
+   },
+   {
+    "id": "mate",
+    "activo": true,
+    "orden": 6,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Buen día",
+    "titulo": "Arrancá el día con mate",
+    "subtitulo": "Yerba, leche, galletitas y budines para el desayuno",
+    "boton": "Ver desayuno",
+    "destino": "n:desayuno",
+    "tema": "oscuro",
+    "alt": "Yerba CBSé naranja, Playadito, leche La Serenísima, bizcochos 9 de Oro y Don Satur",
+    "img": {
+     "escritorio": "img/banners/mate_d.webp",
+     "celular": "img/banners/mate_m.webp"
+    },
+    "precio": {
+     "producto": "playadito-500",
+     "texto": "Playadito 500 g"
+    }
+   },
+   {
+    "id": "dulce",
+    "activo": true,
+    "orden": 7,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Antojo de noche",
+    "titulo": "¿Algo dulce para la noche?",
+    "subtitulo": "Helados Grido, bombones, alfajores y galletitas",
+    "boton": "Ver helados",
+    "destino": "c:helados",
+    "tema": "oscuro",
+    "alt": "Bombón escocés y palitos bombón Grido, alfajores Marley y Oreo",
+    "img": {
+     "escritorio": "img/banners/dulce_d.webp",
+     "celular": "img/banners/dulce_m.webp"
+    },
+    "precio": {
+     "producto": "palito-bombon-grido",
+     "texto": "Palito bombón Grido"
+    }
+   },
+   {
+    "id": "previa",
+    "activo": true,
+    "orden": 8,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Llegó la noche",
+    "titulo": "Armá la previa",
+    "subtitulo": "Cervezas, energizantes y snacks",
+    "boton": "Ver cervezas",
+    "destino": "c:cervezas",
+    "tema": "oscuro",
+    "alt": "Papas Good Show, cerveza Corona, Brahma, Heineken y Speed",
+    "img": {
+     "escritorio": "img/banners/previa_d.webp",
+     "celular": "img/banners/previa_m.webp"
+    },
+    "precio": {
+     "producto": "corona-330",
+     "texto": "Corona 330"
     }
    }
   ]

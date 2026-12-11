@@ -10,15 +10,30 @@ function hoyAR() {
   try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date()); }
   catch (e) { return new Date().toISOString().slice(0, 10); }
 }
-function vigentes(campanas) {
+// hora y día de la semana en Argentina (0 = domingo)
+function ahoraAR() {
+  try {
+    const f = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", hour: "numeric", hourCycle: "h23", weekday: "short" }).formatToParts(new Date());
+    const h = +f.find(x => x.type === "hour").value % 24, d = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(f.find(x => x.type === "weekday").value);
+    return { h, d };
+  } catch (e) { const n = new Date(); return { h: n.getHours(), d: n.getDay() }; }
+}
+// franjas: [{dias?:[0-6], desde:h, hasta:h, primero:"id"}] · la primera que coincide manda
+function vigentes(campanas, conf) {
   const hoy = hoyAR();
-  return (campanas || [])
+  const lista = (campanas || [])
     .filter(c => c.activo !== false && (!c.desde || c.desde <= hoy) && (!c.hasta || c.hasta >= hoy) && c.img && c.img.escritorio)
     .sort((a, b) => (a.orden || 0) - (b.orden || 0));
+  const fr = conf && conf.franjas; if (!fr || !fr.length) return lista;
+  const { h, d } = ahoraAR();
+  const f = fr.find(x => (!x.dias || x.dias.includes(d)) && h >= x.desde && h < x.hasta);
+  const delante = [f && f.primero, conf.segundo].filter(Boolean);
+  const arriba = delante.map(id => lista.find(c => c.id === id)).filter(Boolean);
+  return arriba.concat(lista.filter(c => !arriba.includes(c)));
 }
 
 function init(host, conf, api) {
-  const lista = vigentes(conf && conf.campanas);
+  const lista = vigentes(conf && conf.campanas, conf);
   if (!lista.length) { host.hidden = true; return; }
   const reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DUR = reducir ? 0 : (conf.transicionMs || 500), AUTO = conf.autoplayMs || 6000;
