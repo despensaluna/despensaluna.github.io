@@ -410,6 +410,7 @@ function mensaje(datos) {
   m += "\nNombre: " + datos.nom + (datos.barrio ? "\nBarrio: " + datos.barrio : "") + "\nDirección: " + datos.dir;
   if (datos.pago) m += "\nPago: " + datos.pago;
   if (datos.nota) m += "\nNota: " + datos.nota;
+  if (datos.codigo) m += "\nPedido: #" + datos.codigo;
   m += "\n\nQuedo a la espera de la confirmación. ¡Gracias!";
   return m;
 }
@@ -501,12 +502,25 @@ function enviar() {
   }
   if (!ok || !lineas().length) return;
   store.set("datos", { nom, dir, pago, barrio: barrioId, barrioOtro }); borrador = { nota: "" };
-  const url = waLink(mensaje({ nom, dir, pago, nota, barrio, envio: costoEnvio() }));
+  const codigo = "P" + Date.now().toString(36).slice(-5).toUpperCase();
+  const url = waLink(mensaje({ nom, dir, pago, nota, barrio, envio: costoEnvio(), codigo }));
+  guardarPedido({ codigo, nom, dir, pago, barrio });
   store.set("ultimo", { fecha: Date.now(), items: lineas().map(x => ({ id: x.p.id, q: x.n })) });
   Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length, barrio: barrioId === "otro" ? "otro: " + barrioOtro : barrioId });
   const w = window.open(url, "_blank", "noopener");
   if (!w) location.href = url;
   pintarEnviado(url);
+}
+// Anota el pedido en la planilla para descontarlo del stock automáticamente
+function guardarPedido(d) {
+  const url = D.pedidosUrl || D.resenasUrl; if (!url) return;
+  try {
+    const L = lineas();
+    const detalle = L.map(({ p, n }) => ({ id: p.id, n, sub: Math.round(subtotal(p, n)), peso: esPeso(p) }));
+    const productos = L.map(({ p, n }) => (esPeso(p) ? gramos(n) + " " : n + " × ") + p.n).join(" · ");
+    const body = new URLSearchParams({ tipo: "pedido", codigo: d.codigo, nombre: d.nom, barrio: d.barrio, dir: d.dir, pago: d.pago, productos, total: Math.round(total() + costoEnvio()), envio: costoEnvio(), detalle: JSON.stringify(detalle) });
+    fetch(url, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
+  } catch (e) {}
 }
 function pintarEnviado(url) {
   const s = $("sheet"); s.dataset.done = "1"; const B = $("sheetBody"); B.textContent = ""; $("sheetT").textContent = "Falta un paso";
