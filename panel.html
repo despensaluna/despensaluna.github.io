@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Despensa Luna</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@500;600;700;800&display=swap">
+<style>
+:root{--red:#C8382E;--yel:#FFC72C;--cream:#FFF8E7;--cream-2:#FFF1D6;--line:#F0DFC0;--ink:#1F1714;--muted:#6B5B53;--green:#1C9A4E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 15px/1.4 Inter,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 14px}
+header .w{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
+header a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:10px;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media (max-width:620px){.res{grid-template-columns:repeat(2,1fr)}}
+.k{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.k b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}
+.k span{color:var(--muted);font-size:13px;font-weight:700}
+.k.alerta b{color:var(--red)}
+section{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font:800 18px "Bricolage Grotesque",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--cream-2);border-radius:999px;font:800 13px Inter,sans-serif;padding:2px 9px}
+p.s{margin:0 0 10px;color:var(--muted);font-size:13px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fff;flex-shrink:0}
+li .ph{width:40px;height:40px;border-radius:8px;background:var(--cream-2);flex-shrink:0}
+li .t{flex:1;min-width:0}
+li .t small{display:block;color:var(--muted);font-size:12.5px}
+li .p{font-weight:800;white-space:nowrap}
+li s{color:var(--muted);font-weight:600;margin-right:4px}
+li .ab{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+main{overflow-x:hidden}
+td{vertical-align:top}
+.vacio{color:var(--muted);font-style:italic}
+.tag{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag.r{background:#fde4e1;color:var(--red)}.tag.y{background:#fff1c2;color:#7a5800}.tag.g{background:#e3f5ea;color:#11633a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:7px 4px;border-top:1px solid var(--line)}
+tr.ahora td{background:#fff6d6;font-weight:800}
+.err{background:#fde4e1;color:var(--red);padding:12px;border-radius:12px;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Panel de Fran 🐱</h1><a href="./">Ver la tienda ›</a></div></header>
+<main id="m"><p>Cargando…</p></main>
+<script>
+(async () => {
+  const M = document.getElementById("m");
+  const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let D;
+  try { D = await (await fetch("data.json", { cache: "no-cache" })).json(); }
+  catch (e) { M.innerHTML = '<p class="err">No pude cargar los datos de la tienda. Probá recargar.</p>'; return; }
+  const P = D.productos || [], cat = Object.fromEntries((D.categorias || []).map(c => [c.id, c.n]));
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+  const f = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", hour: "numeric", hourCycle: "h23", weekday: "short" }).formatToParts(new Date());
+  const hora = +f.find(x => x.type === "hour").value % 24, dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(f.find(x => x.type === "weekday").value);
+  const fecha = s => { const [y, m, d] = s.split("-"); return d + "/" + m; };
+  const diasHasta = s => Math.round((new Date(s + "T00:00:00") - new Date(hoy + "T00:00:00")) / 864e5);
+
+  const agot = P.filter(p => p.agotado).sort((a, b) => (cat[a.c] || "").localeCompare(cat[b.c] || "") || a.n.localeCompare(b.n));
+  const ofertas = P.filter(p => p.promo && p.promo.precio < p.precio && (!p.promo.hasta || p.promo.hasta >= hoy));
+  const vencidas = P.filter(p => p.promo && p.promo.hasta && p.promo.hasta < hoy);
+  const sinFoto = P.filter(p => !p.img);
+  const activos = P.filter(p => !p.agotado).length;
+
+  const item = (p, der, abajo) => `<li>${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span class="t">${esc(p.n)} ${esc(p.p || "")}<small>${esc(cat[p.c] || p.c)}</small>${abajo ? `<span class="ab">${abajo}</span>` : ""}</span>${der || ""}</li>`;
+  const lista = (arr, fn, vacio) => arr.length ? `<ul>${arr.map(fn).join("")}</ul>` : `<p class="vacio">${vacio}</p>`;
+
+  // banners por horario
+  const S = D.slider || {}, camp = Object.fromEntries((S.campanas || []).map(c => [c.id, c.titulo]));
+  const fr = S.franjas || [];
+  const actual = fr.find(x => (!x.dias || x.dias.includes(dia)) && hora >= x.desde && hora < x.hasta);
+  const nomDias = d => d ? d.map(i => ["dom","lun","mar","mié","jue","vie","sáb"][i]).join(", ") : "todos los días";
+
+  M.innerHTML = `
+  <div class="res">
+    <div class="k alerta"><b>${agot.length}</b><span>sin stock</span></div>
+    <div class="k"><b>${ofertas.length}</b><span>ofertas activas</span></div>
+    <div class="k"><b>${sinFoto.length}</b><span>sin foto</span></div>
+    <div class="k"><b>${activos}</b><span>productos a la venta</span></div>
+  </div>
+
+  <section><h2>Sin stock <span class="n">${agot.length}</span></h2>
+    <p class="s">Se ven en la tienda al final de su categoría, con el botón «Avisame». Cuando vuelvan a entrar, avisale a Claude.</p>
+    ${lista(agot, p => item(p, '<span class="tag r">Sin stock</span>'), "Todo con stock 🎉")}
+  </section>
+
+  <section><h2>Ofertas activas <span class="n">${ofertas.length}</span></h2>
+    <p class="s">Se apagan solas el día después de la fecha de fin.</p>
+    ${lista(ofertas, p => { const dd = p.promo.hasta ? diasHasta(p.promo.hasta) : null;
+      const t = p.promo.hasta ? (dd <= 1 ? `<span class="tag r">vence ${dd === 0 ? "hoy" : "mañana"}</span>` : `<span class="tag ${dd <= 3 ? "y" : "g"}">hasta ${fecha(p.promo.hasta)}</span>`) : "";
+      const pk = p.promo.pack ? ` · ${p.promo.pack.cant} por ${fmt(p.promo.pack.precio)}` : "";
+      return item(p, "", `<span class="p"><s>${fmt(p.precio)}</s>${fmt(p.promo.precio)}${pk}</span> ${t}`); }, "No hay ofertas activas. Pedile a Claude las de esta semana.")}
+    ${vencidas.length ? `<p class="s" style="margin-top:10px">Vencidas (ya no se muestran): ${vencidas.map(p => esc(p.n)).join(", ")}</p>` : ""}
+  </section>
+
+  <section><h2>Banner principal según la hora</h2>
+    <p class="s">Ahora (${hora} h): primero «${esc(actual ? camp[actual.primero] || actual.primero : "el orden normal")}»${S.segundo ? `, segundo «${esc(camp[S.segundo] || S.segundo)}»` : ""}.</p>
+    <table><tr><th>Horario</th><th>Días</th><th>Primer banner</th></tr>
+    ${fr.map(x => `<tr class="${x === actual ? "ahora" : ""}"><td>${x.desde} a ${x.hasta === 24 ? "00" : x.hasta} h</td><td>${nomDias(x.dias)}</td><td>${esc(camp[x.primero] || x.primero)}</td></tr>`).join("")}
+    </table>
+  </section>
+
+  <section><h2>Sin foto <span class="n">${sinFoto.length}</span></h2>
+    <p class="s">Mandale una foto a Claude y la carga.</p>
+    ${lista(sinFoto, p => item(p, p.agotado ? '<span class="tag r">Sin stock</span>' : ""), "Todos tienen foto 🎉")}
+  </section>`;
+})();
+</script>
+</body>
+</html>
