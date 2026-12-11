@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=26">
+<link rel="stylesheet" href="assets/app.css?v=27">
 <link rel="preload" as="image" href="img/banners/institucional_d.webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/banners/institucional_m.webp" media="(max-width: 640px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
@@ -88,12 +88,27 @@
   <h2>Preguntas frecuentes</h2>
   <div class="faq">
     <details><summary>¿Cuánto cuesta el envío?</summary><p>En Barrio Cardales Chico es sin cargo. A San Jorge y otros barrios cercanos cuesta $1.000. En todos los casos no hay mínimo de compra.</p></details>
-    <details><summary>¿Hasta dónde llegan?</summary><p>Entregamos en Barrio Cardales Chico. Si estás cerca y no sabés si llegamos, escribinos por WhatsApp.</p></details>
+    <details><summary>¿Hasta dónde llegan?</summary><p>Entregamos en Barrio Cardales Chico, San Jorge y barrios vecinos. Si no sabés si llegamos a tu casa, escribinos por WhatsApp.</p></details>
     <details><summary>¿Qué horario tienen?</summary><p>Todos los días de 8 a 00 h. Si pedís con el local cerrado, te respondemos cuando abrimos.</p></details>
     <details><summary>¿Mi pedido ya queda confirmado?</summary><p>Todavía no. Cuando lo mandás por WhatsApp, te respondemos para confirmar disponibilidad y total. Recién ahí queda confirmado.</p></details>
     <details><summary>¿Los precios pueden cambiar?</summary><p>Los mantenemos actualizados, pero el total final te lo confirmamos por WhatsApp antes de llevarte el pedido.</p></details>
     <details><summary>¿Cómo pago?</summary><p id="faqPago"></p></details>
   </div>
+</section>
+<section class="wrap sec resenas" id="resenasW" aria-labelledby="resT">
+  <div class="res-top">
+    <div><h2 id="resT">Lo que dicen los vecinos</h2><p id="resProm" class="res-prom" hidden></p></div>
+  </div>
+  <div class="res-l" id="resL"></div>
+  <form class="res-f" id="resF" novalidate>
+    <h3>¿Ya nos compraste? Contanos qué te pareció</h3>
+    <div class="res-stars" role="radiogroup" aria-label="Tu calificación" id="resStars"></div>
+    <label for="resTxt" class="vh">Tu comentario</label>
+    <textarea id="resTxt" rows="3" maxlength="400" placeholder="¿Cómo te fue con el pedido? ¿Qué te gustó?"></textarea>
+    <div class="err" id="resErr" hidden></div>
+    <button class="btn btn-green" type="submit"><svg><use href="#i-wa"/></svg>Enviar reseña por WhatsApp</button>
+    <p class="res-nota">La leemos y, con tu permiso, la publicamos con tu nombre de pila y tu barrio.</p>
+  </form>
 </section>
 </main>
 
@@ -140,6 +155,6 @@
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
 </svg>
 <script src="assets/slider.js?v=18" defer></script>
-<script src="assets/app.js?v=29" defer></script>
+<script src="assets/app.js?v=30" defer></script>
 </body>
 </html>

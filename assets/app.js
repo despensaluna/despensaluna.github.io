@@ -553,6 +553,37 @@ function urgente() {
   W.hidden = false; flechas("urgL");
 }
 
+/* ---------- reseñas (solo reales, cargadas a mano en data.json) ---------- */
+function resenas() {
+  const R = (D.resenas || []).filter(r => r && r.texto && r.nombre), L = $("resL"); L.textContent = "";
+  const estrellas = n => { const w = el("span", "res-e"); w.setAttribute("aria-label", n + " de 5 estrellas"); w.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); return w; };
+  if (R.length) {
+    const prom = R.reduce((a, r) => a + (+r.estrellas || 5), 0) / R.length, P = $("resProm");
+    P.textContent = ""; P.append(estrellas(Math.round(prom)), document.createTextNode(" " + prom.toFixed(1).replace(".", ",") + " · " + R.length + (R.length === 1 ? " reseña" : " reseñas"))); P.hidden = false;
+    R.forEach(r => {
+      const c = el("figure", "res-c");
+      const t = el("blockquote"); t.textContent = "“" + r.texto + "”";
+      const f = el("figcaption"); f.append(estrellas(+r.estrellas || 5), el("b", null, r.nombre), el("span", null, r.barrio ? " · " + r.barrio : ""));
+      c.append(f, t); L.append(c);
+    });
+  }
+  L.hidden = !R.length;
+  // formulario → WhatsApp
+  let nota = 0; const S = $("resStars"); S.textContent = "";
+  const btns = [1, 2, 3, 4, 5].map(i => {
+    const b = el("button", "res-s", "★"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.setAttribute("aria-label", i + (i === 1 ? " estrella" : " estrellas"));
+    b.onclick = () => { nota = i; btns.forEach((x, j) => { x.classList.toggle("on", j < i); x.setAttribute("aria-checked", String(j === i - 1)); }); $("resErr").hidden = true; };
+    S.append(b); return b;
+  });
+  $("resF").onsubmit = e => {
+    e.preventDefault(); const txt = $("resTxt").value.trim();
+    if (!nota) { const er = $("resErr"); er.textContent = "Elegí de 1 a 5 estrellas."; er.hidden = false; return; }
+    const m = "¡Hola Despensa Luna! Les dejo mi reseña:\n\n" + "★".repeat(nota) + "☆".repeat(5 - nota) + " (" + nota + "/5)" + (txt ? "\n" + txt : "") + "\n\nPueden publicarla con mi nombre de pila y mi barrio.";
+    Analytics.track("resena_enviada", { estrellas: nota });
+    window.open(waLink(m), "_blank", "noopener");
+  };
+}
+
 /* ---------- tira en movimiento ---------- */
 function tira() {
   const t = cfg.tira; if (!t || !t.activa || !(t.mensajes || []).length) return;
@@ -692,7 +723,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   window.addEventListener("popstate", e => { const k = (e.state && e.state.k) || hashAClave(location.hash) || "home"; pasos = (e.state && e.state.n) || 0; if (!$("sheet").hidden) cerrarCarrito(); cerrarMenu(true); ir(k, false, true); });
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra();
   { const k0 = hashAClave(location.hash); try { history.replaceState({ k: k0 || "home", n: 0 }, "", location.href); } catch (e) {} if (k0) ir(k0, false, true); }
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);
