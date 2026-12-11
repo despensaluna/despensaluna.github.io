@@ -575,3 +575,11 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .res-f .btn{align-self:flex-start}
 .res-nota{margin:0;font-size:12.5px;color:var(--muted)}
 .res-c figcaption span:last-child{white-space:nowrap}
+
+.res-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.res-fila{grid-template-columns:1fr}}
+.res-f label{font-weight:700;font-size:13.5px;display:block;margin-bottom:4px}
+.res-f input,.res-f select{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.res-trampa{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.res-ok{background:#e8f7ee;color:#11633a;border-radius:12px;padding:12px 14px;font-weight:700}
+.res-f [hidden]{display:none!important}

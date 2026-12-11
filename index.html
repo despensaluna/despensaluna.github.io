@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=27">
+<link rel="stylesheet" href="assets/app.css?v=28">
 <link rel="preload" as="image" href="img/banners/institucional_d.webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/banners/institucional_m.webp" media="(max-width: 640px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
@@ -103,11 +103,17 @@
   <form class="res-f" id="resF" novalidate>
     <h3>¿Ya nos compraste? Contanos qué te pareció</h3>
     <div class="res-stars" role="radiogroup" aria-label="Tu calificación" id="resStars"></div>
-    <label for="resTxt" class="vh">Tu comentario</label>
+    <div class="res-fila">
+      <div><label for="resNom">Tu nombre</label><input id="resNom" type="text" maxlength="40" autocomplete="given-name" placeholder="Ej.: Leonel"></div>
+      <div><label for="resBar">Tu barrio</label><select id="resBar"></select></div>
+    </div>
+    <label for="resTxt">Tu comentario</label>
     <textarea id="resTxt" rows="3" maxlength="400" placeholder="¿Cómo te fue con el pedido? ¿Qué te gustó?"></textarea>
+    <input type="text" name="web" id="resWeb" tabindex="-1" autocomplete="off" class="res-trampa" aria-hidden="true">
     <div class="err" id="resErr" hidden></div>
-    <button class="btn btn-green" type="submit"><svg><use href="#i-wa"/></svg>Enviar reseña por WhatsApp</button>
-    <p class="res-nota">La leemos y, con tu permiso, la publicamos con tu nombre de pila y tu barrio.</p>
+    <button class="btn btn-red" type="submit" id="resBtn">Publicar reseña</button>
+    <p class="res-nota" id="resNota">Revisamos cada reseña antes de publicarla. Se muestra con tu nombre de pila y tu barrio.</p>
+    <div class="res-ok" id="resOk" hidden role="status"></div>
   </form>
 </section>
 </main>
@@ -155,6 +161,6 @@
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
 </svg>
 <script src="assets/slider.js?v=18" defer></script>
-<script src="assets/app.js?v=30" defer></script>
+<script src="assets/app.js?v=31" defer></script>
 </body>
 </html>

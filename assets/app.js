@@ -553,34 +553,55 @@ function urgente() {
   W.hidden = false; flechas("urgL");
 }
 
-/* ---------- reseñas (solo reales, cargadas a mano en data.json) ---------- */
+/* ---------- reseñas: el cliente las deja en la página; se publican cuando Fran pone "sí" en la planilla ---------- */
 function resenas() {
-  const R = (D.resenas || []).filter(r => r && r.texto && r.nombre), L = $("resL"); L.textContent = "";
+  const L = $("resL"), url = D.resenasUrl || "";
   const estrellas = n => { const w = el("span", "res-e"); w.setAttribute("aria-label", n + " de 5 estrellas"); w.textContent = "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); return w; };
-  if (R.length) {
-    const prom = R.reduce((a, r) => a + (+r.estrellas || 5), 0) / R.length, P = $("resProm");
-    P.textContent = ""; P.append(estrellas(Math.round(prom)), document.createTextNode(" " + prom.toFixed(1).replace(".", ",") + " · " + R.length + (R.length === 1 ? " reseña" : " reseñas"))); P.hidden = false;
-    R.forEach(r => {
-      const c = el("figure", "res-c");
-      const t = el("blockquote"); t.textContent = "“" + r.texto + "”";
-      const f = el("figcaption"); f.append(estrellas(+r.estrellas || 5), el("b", null, r.nombre), el("span", null, r.barrio ? " · " + r.barrio : ""));
-      c.append(f, t); L.append(c);
-    });
-  }
-  L.hidden = !R.length;
-  // formulario → WhatsApp
+  const mostrar = R => {
+    R = (R || []).filter(r => r && r.texto && r.nombre); L.textContent = ""; const P = $("resProm");
+    if (R.length) {
+      const prom = R.reduce((a, r) => a + (+r.estrellas || 5), 0) / R.length;
+      P.textContent = ""; P.append(estrellas(Math.round(prom)), document.createTextNode(" " + prom.toFixed(1).replace(".", ",") + " · " + R.length + (R.length === 1 ? " reseña" : " reseñas"))); P.hidden = false;
+      R.slice(0, 12).forEach(r => {
+        const c = el("figure", "res-c"); const t = el("blockquote"); t.textContent = "“" + r.texto + "”";
+        const f = el("figcaption"); f.append(estrellas(Math.max(1, Math.min(5, +r.estrellas || 5))), el("b", null, r.nombre), el("span", null, r.barrio ? " · " + r.barrio : ""));
+        c.append(f, t); L.append(c);
+      });
+    } else P.hidden = true;
+    L.hidden = !R.length;
+  };
+  mostrar(D.resenas);
+  if (url) fetch(url, { cache: "no-cache" }).then(r => r.json()).then(R => { if (Array.isArray(R)) mostrar((D.resenas || []).concat(R)); }).catch(() => {});
+
+  // formulario
+  const B = $("resBar"); B.textContent = ""; const o0 = el("option", null, "Elegí tu barrio"); o0.value = ""; B.append(o0);
+  (cfg.barrios || []).filter(b => !b.otro).forEach(b => { const o = el("option", null, b.n); o.value = b.n; B.append(o); });
+  const oo = el("option", null, "Otro barrio"); oo.value = "Otro barrio"; B.append(oo);
+  const guardado = store.get("datos", {}); if (guardado.nom) $("resNom").value = guardado.nom.split(" ")[0];
+  const bg = (cfg.barrios || []).find(b => b.id === guardado.barrio); if (bg && !bg.otro) B.value = bg.n;
   let nota = 0; const S = $("resStars"); S.textContent = "";
   const btns = [1, 2, 3, 4, 5].map(i => {
     const b = el("button", "res-s", "★"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.setAttribute("aria-label", i + (i === 1 ? " estrella" : " estrellas"));
     b.onclick = () => { nota = i; btns.forEach((x, j) => { x.classList.toggle("on", j < i); x.setAttribute("aria-checked", String(j === i - 1)); }); $("resErr").hidden = true; };
     S.append(b); return b;
   });
+  ["resNom", "resTxt", "resBar"].forEach(id => $(id).addEventListener("input", () => { $("resErr").hidden = true; }));
   $("resF").onsubmit = e => {
-    e.preventDefault(); const txt = $("resTxt").value.trim();
-    if (!nota) { const er = $("resErr"); er.textContent = "Elegí de 1 a 5 estrellas."; er.hidden = false; return; }
-    const m = "¡Hola Despensa Luna! Les dejo mi reseña:\n\n" + "★".repeat(nota) + "☆".repeat(5 - nota) + " (" + nota + "/5)" + (txt ? "\n" + txt : "") + "\n\nPueden publicarla con mi nombre de pila y mi barrio.";
-    Analytics.track("resena_enviada", { estrellas: nota });
-    window.open(waLink(m), "_blank", "noopener");
+    e.preventDefault(); const er = $("resErr");
+    const nom = $("resNom").value.trim(), txt = $("resTxt").value.trim(), bar = B.value;
+    const falta = !nota ? "Elegí de 1 a 5 estrellas." : !nom ? "Escribí tu nombre." : !txt ? "Contanos algo en el comentario." : "";
+    if (falta) { er.textContent = falta; er.hidden = false; return; }
+    er.hidden = true; Analytics.track("resena_enviada", { estrellas: nota });
+    if (!url) { // todavía sin planilla conectada: va por WhatsApp
+      const m = "¡Hola Despensa Luna! Les dejo mi reseña:\n\n" + "★".repeat(nota) + "☆".repeat(5 - nota) + " (" + nota + "/5)\n" + txt + "\n\n" + nom + (bar ? " · " + bar : "");
+      window.open(waLink(m), "_blank", "noopener"); return;
+    }
+    const btn = $("resBtn"); btn.disabled = true; btn.textContent = "Enviando…";
+    const cuerpo = new URLSearchParams({ nombre: nom, barrio: bar, estrellas: String(nota), texto: txt, web: $("resWeb").value });
+    fetch(url, { method: "POST", mode: "no-cors", body: cuerpo }).then(() => {
+      $("resF").querySelectorAll(".res-stars,.res-fila,label[for=resTxt],textarea,#resBtn,#resNota").forEach(x => x.hidden = true);
+      const ok = $("resOk"); ok.textContent = "¡Gracias, " + nom + "! 🐱 Recibimos tu reseña. Va a aparecer acá en cuanto la revisemos."; ok.hidden = false;
+    }).catch(() => { btn.disabled = false; btn.textContent = "Publicar reseña"; er.textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo."; er.hidden = false; });
   };
 }
 
