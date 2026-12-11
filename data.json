@@ -55,7 +55,7 @@
    "ga4": "G-L189MLHNCF"
   },
   "stockSincronizado": "2026-12-09 14:52",
-  "extendido": {"activa": true, "noches": ["2026-12-11", "2026-12-12", "2026-12-13"], "cierra": "01:30", "titulo": "Horario extendido: te bancamos", "texto": "Este finde estamos abiertos hasta la 1:30. Pedí desde la página y te lo llevamos."},
+  "extendido": {"activa": true, "noches": ["2026-12-11", "2026-12-12", "2026-12-13"], "cierra": "01:30", "titulo": "Horario extendido: hasta la 1:30", "texto": "Este finde. Pedí desde la página y te lo llevamos."},
   "pausa": {"activa": false, "titulo": "Ya volvemos", "texto": "Estamos cerrados un rato. Podés hacer tu pedido igual: queda pendiente y te lo confirmamos apenas volvamos."},
   "urgente": {
    "activa": false,
