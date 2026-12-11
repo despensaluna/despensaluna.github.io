@@ -1301,7 +1301,7 @@
    "img": "img/budin-9-de-oro-chocolate.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
