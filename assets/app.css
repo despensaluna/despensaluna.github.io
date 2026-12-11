@@ -583,3 +583,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .res-trampa{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .res-ok{background:#e8f7ee;color:#11633a;border-radius:12px;padding:12px 14px;font-weight:700}
 .res-f [hidden]{display:none!important}
+
+.pausa{background:#FFC72C;color:#4A1712;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pausa-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pausa-in svg{flex-shrink:0}
+.pausa b{display:block;font:800 18px/1.15 "Bricolage Grotesque",system-ui,sans-serif}
+.pausa span{display:block;font-size:14px;font-weight:600;line-height:1.35}

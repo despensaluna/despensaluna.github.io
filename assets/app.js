@@ -48,15 +48,24 @@ function horaLocal() {
   try { const h = new Intl.DateTimeFormat("es-AR", { hour: "numeric", hour12: false, timeZone: z }).format(new Date()); return parseInt(h, 10) % 24; }
   catch (e) { return new Date().getHours(); }
 }
-function abierto() { const h = horaLocal(), a = cfg.horario.abre, c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
+const enPausa = () => !!(cfg.pausa && cfg.pausa.activa);
+function abierto() { if (enPausa()) return false; const h = horaLocal(), a = cfg.horario.abre, c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
 function franjaActual() {
   const ph = cfg.personalizacionHoraria; if (!ph || !ph.activa) return null;
   const h = horaLocal(); return (ph.franjas || []).find(f => h >= f.desde && h < f.hasta) || null;
 }
+function pausa() {
+  const W = $("pausa"); if (!W) return;
+  if (!enPausa()) { W.hidden = true; return; }
+  const p = cfg.pausa; $("pausaT").textContent = p.titulo || "Ya volvemos"; $("pausaS").textContent = p.texto || "";
+  W.hidden = false;
+}
 function pintarEstado() {
+  pausa();
   const e = $("estado"); const ab = abierto();
   e.className = "estado" + (ab ? "" : " cerrado");
   e.textContent = ab ? "Abierto" : "Cerrado";
+  if (enPausa()) { e.append(el("span", "largo", " · ya volvemos")); return; }
   e.append(el("span", "largo", ab ? " · hasta las " + String(cfg.horario.cierra % 24).padStart(2, "0") + " h" : " · abrimos " + cfg.horario.abre + " h"));
 }
 
@@ -411,6 +420,7 @@ function mensaje(datos) {
   if (datos.pago) m += "\nPago: " + datos.pago;
   if (datos.nota) m += "\nNota: " + datos.nota;
   if (datos.codigo) m += "\nPedido: #" + datos.codigo;
+  if (enPausa()) m += "\n(Lo hice con el local cerrado: queda pendiente hasta que vuelvan.)";
   m += "\n\nQuedo a la espera de la confirmación. ¡Gracias!";
   return m;
 }
@@ -475,7 +485,8 @@ function pintarCarrito() {
   f.addEventListener("change", () => Object.assign(borrador, leerBarrio()));
   f.addEventListener("input", () => { borrador = Object.assign({ nom: $("fNom").value, dir: $("fDir").value, nota: $("fNota").value }, leerBarrio()); const pg = document.querySelector('input[name="pago"]:checked'); if (pg) borrador.pago = pg.value; });
   B.append(f); pintarEnvio();
-  if (!abierto()) B.append(el("div", "aviso", "Ahora estamos cerrados. Podés mandar el pedido igual: te respondemos cuando abrimos, a las " + cfg.horario.abre + " h."));
+  if (enPausa()) B.append(el("div", "aviso", "Ahora estamos cerrados, ya volvemos. Podés mandar el pedido igual: queda pendiente y te lo confirmamos apenas volvamos."));
+  else if (!abierto()) B.append(el("div", "aviso", "Ahora estamos cerrados. Podés mandar el pedido igual: te respondemos cuando abrimos, a las " + cfg.horario.abre + " h."));
   const send = el("button", "btn btn-green send"); send.type = "button"; send.append(icon("wa"), document.createTextNode("Enviar pedido por WhatsApp"));
   send.onclick = () => enviar();
   B.append(send, el("div", "fine", "Tu pedido no queda confirmado hasta que te respondamos por WhatsApp con la disponibilidad y el total."));
