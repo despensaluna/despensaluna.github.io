@@ -62,7 +62,9 @@ function pintarEstado() {
 
 /* ---------- precios ---------- */
 function promoActiva(p) {
-  if (!p.promo || typeof p.promo.precio !== "number" || p.promo.precio >= p.precio) return false;
+  if (!p.promo || typeof p.promo.precio !== "number") return false;
+  const soloPack = p.promo.pack && p.promo.pack.cant > 1 && p.promo.pack.precio < p.precio * p.promo.pack.cant;
+  if (p.promo.precio > p.precio || (p.promo.precio === p.precio && !soloPack)) return false;
   if (p.promo.hasta) { const fin = new Date(p.promo.hasta + "T23:59:59-03:00"); if (fin < new Date()) return false; }
   return true;
 }
@@ -77,7 +79,7 @@ function comboPrecio(c) {
 }
 function precioNodo(p) {
   const w = el("div", "price" + (promoActiva(p) ? " oferta" : ""));
-  if (promoActiva(p)) w.append(el("s", null, fmt(p.precio)));
+  if (promoActiva(p) && p.promo.precio < p.precio) w.append(el("s", null, fmt(p.precio)));
   w.append(el("small", null, "$"), document.createTextNode(Math.round(precioDe(p)).toLocaleString("es-AR")));
   if (esPeso(p)) w.append(el("span", "x-peso", " / " + gramos(uPeso(p))));
   const pk = packDe(p); if (pk) w.append(el("span", "x-pack", pk.cant + " por " + fmt(pk.precio)));

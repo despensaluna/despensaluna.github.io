@@ -67,7 +67,7 @@ tr.ahora td{background:#fff6d6;font-weight:800}
   const diasHasta = s => Math.round((new Date(s + "T00:00:00") - new Date(hoy + "T00:00:00")) / 864e5);
 
   const agot = P.filter(p => p.agotado).sort((a, b) => (cat[a.c] || "").localeCompare(cat[b.c] || "") || a.n.localeCompare(b.n));
-  const ofertas = P.filter(p => p.promo && p.promo.precio < p.precio && (!p.promo.hasta || p.promo.hasta >= hoy));
+  const ofertas = P.filter(p => p.promo && (p.promo.precio < p.precio || (p.promo.pack && p.promo.pack.precio < p.precio * p.promo.pack.cant)) && (!p.promo.hasta || p.promo.hasta >= hoy));
   const vencidas = P.filter(p => p.promo && p.promo.hasta && p.promo.hasta < hoy);
   const sinFoto = P.filter(p => !p.img);
   const activos = P.filter(p => !p.agotado).length;
@@ -99,7 +99,7 @@ tr.ahora td{background:#fff6d6;font-weight:800}
     ${lista(ofertas, p => { const dd = p.promo.hasta ? diasHasta(p.promo.hasta) : null;
       const t = p.promo.hasta ? (dd <= 1 ? `<span class="tag r">vence ${dd === 0 ? "hoy" : "mañana"}</span>` : `<span class="tag ${dd <= 3 ? "y" : "g"}">hasta ${fecha(p.promo.hasta)}</span>`) : "";
       const pk = p.promo.pack ? ` · ${p.promo.pack.cant} por ${fmt(p.promo.pack.precio)}` : "";
-      return item(p, "", `<span class="p"><s>${fmt(p.precio)}</s>${fmt(p.promo.precio)}${pk}</span> ${t}`); }, "No hay ofertas activas. Pedile a Claude las de esta semana.")}
+      return item(p, "", `<span class="p">${p.promo.precio < p.precio ? `<s>${fmt(p.precio)}</s>${fmt(p.promo.precio)}` : fmt(p.precio) + " c/u"}${pk}</span> ${t}`); }, "No hay ofertas activas. Pedile a Claude las de esta semana.")}
     ${vencidas.length ? `<p class="s" style="margin-top:10px">Vencidas (ya no se muestran): ${vencidas.map(p => esc(p.n)).join(", ")}</p>` : ""}
   </section>
 

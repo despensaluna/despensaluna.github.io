@@ -2051,7 +2051,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 6000, "hasta": "2026-12-20"},
    "recorte": true
   },
   {
@@ -2727,7 +2727,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 2000, "hasta": "2026-12-20", "pack": {"cant": 3, "precio": 5000}},
    "recorte": false
   },
   {
@@ -2779,7 +2779,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 3500, "hasta": "2026-12-20", "pack": {"cant": 2, "precio": 6000}},
    "recorte": false
   }
  ],
