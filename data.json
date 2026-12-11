@@ -1093,7 +1093,7 @@
    "img": "img/vainillas-valente-flow.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -1634,7 +1634,7 @@
    "img": "img/coca-zero-500.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
