@@ -2536,7 +2536,7 @@
    "img": "img/good-show-cheddar.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
