@@ -1971,7 +1971,8 @@
    "c": "energizantes",
    "img": "img/speed-lata-473.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
+   "destacadoPrimero": true,
    "agotado": false,
    "promo": null,
    "recorte": true
@@ -2023,7 +2024,8 @@
    "c": "cervezas",
    "img": "img/dr-lemon-green-apple.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
+   "destacadoPrimero": true,
    "agotado": false,
    "promo": null,
    "recorte": false
@@ -2036,7 +2038,8 @@
    "c": "cervezas",
    "img": "img/dr-lemon-vodka.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
+   "destacadoPrimero": true,
    "agotado": false,
    "promo": {"precio": 3000, "hasta": "2026-12-20"},
    "recorte": false

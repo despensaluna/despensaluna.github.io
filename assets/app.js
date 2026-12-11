@@ -270,7 +270,7 @@ function necesidades() {
 }
 function rieles() {
   const f = franjaActual();
-  let dest = D.productos.filter(p => p.destacado && !p.agotado).sort((a, b) => !!b.img - !!a.img);
+  let dest = D.productos.filter(p => p.destacado && !p.agotado).sort((a, b) => (!!b.destacadoPrimero - !!a.destacadoPrimero) || (!!b.img - !!a.img));
   if (f) { const nd = D.necesidades.find(n => n.id === f.necesidad); if (nd) { const ids = new Set(productosNecesidad(nd).map(p => p.id)); dest = dest.sort((a, b) => ids.has(b.id) - ids.has(a.id)); } }
   $("destW").hidden = !dest.length; const R1 = $("dest"); R1.textContent = ""; dest.forEach(p => R1.append(tarjeta(p, "destacados")));
   const nue = D.productos.filter(p => p.nuevo && !p.agotado).sort((a, b) => (b.ingreso || "").localeCompare(a.ingreso || "") || (!!b.img - !!a.img));
