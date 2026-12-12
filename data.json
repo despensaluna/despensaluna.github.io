@@ -783,7 +783,7 @@
    "img": "img/aceite-cocinero.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
