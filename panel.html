@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <title>Panel · Despensa Luna</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@500;600;700;800&display=swap">
 <style>
-:root{--red:#C8382E;--yel:#FFC72C;--cream:#FFF8E7;--cream-2:#FFF1D6;--line:#F0DFC0;--ink:#1F1714;--muted:#6B5B53;--green:#1C9A4E}
+:root{--red:#C8382E;--yel:#FFC72C;--cream:#FFF8E7;--cream-2:#FFF1D6;--line:#F0DFC0;--ink:#1F1714;--muted:#6B5B53;--green:#1C9A4E;--card:#fff;--tr:#fde4e1;--trt:#C8382E;--ty:#fff1c2;--tyt:#7a5800;--tg:#e3f5ea;--tgt:#11633a;--hoy:#fff6d6;color-scheme:light}
+:root[data-tema="oscuro"]{--cream:#16110F;--cream-2:#2A211D;--line:#3A2E28;--ink:#F4E9DC;--muted:#BBA99D;--card:#211A17;--tr:#3D1F1B;--trt:#FFB3A8;--ty:#3A2E10;--tyt:#FFD36B;--tg:#173524;--tgt:#7CD9A0;--hoy:#3A2E10;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:500 15px/1.4 Inter,system-ui,sans-serif}
 header{background:var(--red);color:#fff;padding:14px max(16px,env(safe-area-inset-left)) 14px}
 header .w{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
+header .acc{display:flex;gap:8px;align-items:center}
+header button.tema{font:700 14px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:0;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:38px}
 header a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:10px;font-size:14px}
 main{max-width:900px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
 .res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
 @media (max-width:620px){.res{grid-template-columns:repeat(2,1fr)}}
-.k{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.k{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px}
 .k b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}
 .k span{color:var(--muted);font-size:13px;font-weight:700}
 .k.alerta b{color:var(--red)}
-section{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 h2{font:800 18px "Bricolage Grotesque",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:8px}
 h2 .n{background:var(--cream-2);border-radius:999px;font:800 13px Inter,sans-serif;padding:2px 9px}
 p.s{margin:0 0 10px;color:var(--muted);font-size:13px}
@@ -41,11 +45,11 @@ main{overflow-x:hidden}
 td{vertical-align:top}
 .vacio{color:var(--muted);font-style:italic}
 .tag{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
-.tag.r{background:#fde4e1;color:var(--red)}.tag.y{background:#fff1c2;color:#7a5800}.tag.g{background:#e3f5ea;color:#11633a}
+.tag.r{background:var(--tr);color:var(--trt)}.tag.y{background:var(--ty);color:var(--tyt)}.tag.g{background:var(--tg);color:var(--tgt)}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{text-align:left;padding:7px 4px;border-top:1px solid var(--line)}
-tr.ahora td{background:#fff6d6;font-weight:800}
-.err{background:#fde4e1;color:var(--red);padding:12px;border-radius:12px;font-weight:700}
+tr.ahora td{background:var(--hoy);font-weight:800}
+.err{background:var(--tr);color:var(--trt);padding:12px;border-radius:12px;font-weight:700}
 .ped{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}
 .ped:first-of-type{border-top:0}
 .ped .a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -54,18 +58,26 @@ tr.ahora td{background:#fff6d6;font-weight:800}
 .ped .pr{background:var(--cream-2);border-radius:10px;padding:7px 9px;font-size:14px}
 .ped .b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ped .tot{font:800 17px "Bricolage Grotesque",sans-serif;margin-right:auto}
-.btn{font:700 14px Inter,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}
+.btn{font:700 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}
 .btn.rojo{background:var(--red);border-color:var(--red);color:#fff}
 .btn.verde{background:var(--green);border-color:var(--green);color:#fff}
 .fil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
 .fil .btn{border-radius:999px;padding:6px 12px;min-height:36px}
 .fil .btn[aria-pressed="true"]{background:var(--yel);border-color:var(--yel)}
+.estr{color:#E0A100;letter-spacing:1px}
+.res-t{font-size:14.5px}
 .clave{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.clave input{font:600 15px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0;flex:1 1 180px}
+.clave input{background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0;flex:1 1 180px}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Panel de Fran 🐱</h1><a href="./">Ver la tienda ›</a></div></header>
+<header><div class="w"><h1>Panel de Fran 🐱</h1><div class="acc"><button type="button" class="tema" id="tema" aria-pressed="false">🌙 Oscuro</button><a href="./">Ver la tienda ›</a></div></div></header>
+<script>
+(function(){let t=null;try{t=localStorage.getItem("dl_tema_panel")}catch(e){}
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro";
+function poner(v){document.documentElement.dataset.tema=v;const b=document.getElementById("tema");if(b){b.textContent=v==="oscuro"?"☀️ Claro":"🌙 Oscuro";b.setAttribute("aria-pressed",v==="oscuro")}}
+poner(t);document.getElementById("tema").onclick=()=>{t=t==="oscuro"?"claro":"oscuro";try{localStorage.setItem("dl_tema_panel",t)}catch(e){}poner(t)};})();
+</script>
 <main id="m"><p>Cargando…</p></main>
 <script>
 (async () => {
@@ -107,6 +119,8 @@ tr.ahora td{background:#fff6d6;font-weight:800}
 
   <section id="pedW"><h2>Pedidos de la página <span class="n" id="pedN">…</span></h2><div id="pedB"><p class="s">Cargando…</p></div></section>
 
+  <section id="resW"><h2>Reseñas <span class="n" id="resN">…</span></h2><div id="resB"><p class="s">Cargando…</p></div></section>
+
   <section><h2>Sin stock <span class="n">${agot.length}</span></h2>
     <p class="s">Se ven en la tienda al final de su categoría, con el botón «Avisame». Cuando vuelvan a entrar, avisale a Claude.</p>
     ${lista(agot, p => item(p, '<span class="tag r">Sin stock</span>'), "Todo con stock 🎉")}
@@ -133,6 +147,7 @@ tr.ahora td{background:#fff6d6;font-weight:800}
     ${lista(sinFoto, p => item(p, p.agotado ? '<span class="tag r">Sin stock</span>' : ""), "Todos tienen foto 🎉")}
   </section>`;
   pedidos(D.resenasUrl);
+  resenasPanel(D.resenasUrl);
 })();
 
 /* ---------- pedidos de la página (con clave, se guarda solo en este celu) ---------- */
@@ -215,6 +230,52 @@ function pedidos(URL) {
     } catch (e) { B.textContent = ""; B.append(el("p", "err", "No pude cargar los pedidos. Revisá la conexión y tocá Actualizar.")); }
   }
   cargar(); setInterval(() => { if (leerClave() && !conf) cargar(); }, 120000);
+}
+
+/* ---------- reseñas: publicar u ocultar ---------- */
+function resenasPanel(URL) {
+  const B = document.getElementById("resB"), N = document.getElementById("resN");
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const clave = () => { try { return localStorage.getItem("dl_clave_panel") || ""; } catch (e) { return ""; } };
+  let lista = [];
+  const pub = r => { const v = (r.publicar || "").trim().toLowerCase(); return v === "sí" || v === "si"; };
+  const oculta = r => (r.publicar || "").trim().toLowerCase() === "no";
+  if (!URL) { B.textContent = ""; B.append(el("p", "s", "Las reseñas todavía no están conectadas.")); N.textContent = "–"; return; }
+  function pintar() {
+    const pend = lista.filter(r => !pub(r) && !oculta(r));
+    N.textContent = pend.length ? pend.length + " por revisar" : lista.filter(pub).length + " publicadas";
+    B.textContent = "";
+    B.append(el("p", "s", "Las que publiques se ven en la tienda. Las ocultas no se muestran."));
+    if (!lista.length) { B.append(el("p", "vacio", "Todavía no hay reseñas.")); return; }
+    [...pend, ...lista.filter(r => pub(r) || oculta(r))].forEach(r => {
+      const d = el("div", "ped"); const a = el("div", "a");
+      a.append(el("span", "cod", r.nombre), el("span", "estr", "★".repeat(Math.max(0, Math.min(5, r.estrellas))) ),
+        el("span", "tag " + (pub(r) ? "g" : oculta(r) ? "r" : "y"), pub(r) ? "Publicada" : oculta(r) ? "Oculta" : "Por revisar"),
+        el("span", "h", (r.fecha || "").replace("T", " ").slice(5).replace(/^(\d\d)-(\d\d)/, "$2/$1")));
+      const q = el("div", null); if (r.barrio) q.append(el("small", null, r.barrio));
+      const b = el("div", "b"); b.append(el("span", "tot", ""));
+      if (!pub(r)) { const ok = el("button", "btn verde", "✓ Publicar"); ok.type = "button"; ok.onclick = () => moderar(r, "sí", ok); b.append(ok); }
+      if (!oculta(r)) { const no = el("button", "btn", pub(r) ? "Ocultar" : "✕ No publicar"); no.type = "button"; no.onclick = () => moderar(r, "no", no); b.append(no); }
+      d.append(a, q, el("div", "pr res-t", r.texto || "(sin comentario)"), b); B.append(d);
+    });
+  }
+  async function moderar(r, v, btn) {
+    btn.disabled = true; btn.textContent = "Guardando…";
+    try {
+      const j = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "moderar", fila: r.fila, nombre: r.nombre, publicar: v, clave: clave() }) })).json();
+      if (j.ok) { r.publicar = v; pintar(); } else if (j.error === "cambio") { cargar(); } else { btn.disabled = false; btn.textContent = "No se pudo, probá de nuevo"; }
+    } catch (e) { btn.disabled = false; btn.textContent = "Sin conexión, probá de nuevo"; }
+  }
+  async function cargar() {
+    if (!clave()) { N.textContent = "🔒"; B.textContent = ""; B.append(el("p", "s", "Poné tu clave en «Pedidos de la página» y recargá.")); return; }
+    try {
+      const j = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "resenas", clave: clave() }) })).json();
+      if (!j.ok) { N.textContent = "🔒"; B.textContent = ""; B.append(el("p", "s", "Poné tu clave en «Pedidos de la página» y recargá.")); return; }
+      lista = j.resenas || []; pintar();
+    } catch (e) { B.textContent = ""; B.append(el("p", "err", "No pude cargar las reseñas.")); }
+  }
+  cargar();
+  document.addEventListener("submit", () => setTimeout(cargar, 1500));
 }
 </script>
 </body>

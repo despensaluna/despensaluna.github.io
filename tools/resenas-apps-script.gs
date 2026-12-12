@@ -48,6 +48,8 @@ function doPost(e) {
   if (p.tipo === 'cancelar') return cancelarPedido(p);
   if (p.tipo === 'listar') return pedidosPanel(p.clave);
   if (p.tipo === 'responder') return responderPedido(p);
+  if (p.tipo === 'resenas') return resenasPanel(p.clave);
+  if (p.tipo === 'moderar') return moderarResena(p);
   const nombre = limpiar(p.nombre, 40), barrio = limpiar(p.barrio, 40), texto = limpiar(p.texto, 400);
   const estrellas = parseInt(p.estrellas, 10);
   if (!nombre || !(estrellas >= 1 && estrellas <= 5)) return json({ ok: false });
@@ -127,6 +129,26 @@ function responderPedido(p) {
   if (i < 0) return json({ ok: false });
   sh.getRange(i + 2, 13).setValue(r);
   if (r === 'rechazado') sh.getRange(i + 2, 12).setValue('sí'); // se devuelve el stock
+  return json({ ok: true });
+}
+function resenasPanel(clave) {
+  if (!claveOk(clave)) return json({ ok: false, error: 'clave' });
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName(HOJA);
+  if (sh.getLastRow() < 2) return json({ ok: true, resenas: [] });
+  const filas = sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues();
+  const out = filas.map((r, i) => ({
+    fila: i + 2, fecha: r[0] instanceof Date ? Utilities.formatDate(r[0], ZONA, "yyyy-MM-dd'T'HH:mm") : String(r[0]),
+    nombre: String(r[1]), barrio: String(r[2]), estrellas: Number(r[3]) || 0, texto: String(r[4]), publicar: String(r[5])
+  })).filter(x => x.nombre || x.texto).reverse();
+  return json({ ok: true, resenas: out });
+}
+function moderarResena(p) {
+  if (!claveOk(p.clave)) return json({ ok: false, error: 'clave' });
+  const fila = parseInt(p.fila, 10), v = String(p.publicar || '');
+  if (!(fila >= 2) || (v !== 'sí' && v !== 'no')) return json({ ok: false });
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName(HOJA);
+  if (fila > sh.getLastRow() || String(sh.getRange(fila, 2).getValue()) !== String(p.nombre || '')) return json({ ok: false, error: 'cambio' });
+  sh.getRange(fila, 6).setValue(v);
   return json({ ok: true });
 }
 function cancelarPedido(p) {
