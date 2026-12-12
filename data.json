@@ -1623,7 +1623,7 @@
    "img": "img/coca-500.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
