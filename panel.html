@@ -56,6 +56,7 @@ tr.ahora td{background:#fff6d6;font-weight:800}
 .ped .tot{font:800 17px "Bricolage Grotesque",sans-serif;margin-right:auto}
 .btn{font:700 14px Inter,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}
 .btn.rojo{background:var(--red);border-color:var(--red);color:#fff}
+.btn.verde{background:var(--green);border-color:var(--green);color:#fff}
 .fil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
 .fil .btn{border-radius:999px;padding:6px 12px;min-height:36px}
 .fil .btn[aria-pressed="true"]{background:var(--yel);border-color:var(--yel)}
@@ -154,7 +155,8 @@ function pedidos(URL) {
     B.append(f);
   }
   function estado(p) {
-    const e = (p.estado || "").toLowerCase(), c = (p.cancelar || "").toLowerCase();
+    const e = (p.estado || "").toLowerCase(), c = (p.cancelar || "").toLowerCase(), r = (p.respuesta || "").toLowerCase();
+    if (r === "rechazado") return ["r", "Rechazado"];
     if (e === "cancelado") return ["r", "Cancelado"];
     if (c === "sí" || c === "si") return ["r", "Se cancela en la próxima vuelta"];
     if (e === "cargado") return ["g", "Cargado"];
@@ -163,13 +165,13 @@ function pedidos(URL) {
   }
   function pintar() {
     const deHoy = lista.filter(p => p.fecha.startsWith(hoy));
-    const nuevos = lista.filter(p => estado(p)[1] === "Nuevo");
+    const nuevos = lista.filter(p => estado(p)[0] !== "r" && !(p.respuesta || "").trim());
     const ok = deHoy.filter(p => estado(p)[0] !== "r");
     N.textContent = ok.length + " hoy";
     B.textContent = "";
-    B.append(el("p", "s", "Hoy: " + ok.length + " pedidos · " + fmt(ok.reduce((a, p) => a + p.total, 0)) + ". «Nuevo» se descuenta del stock solo, cada hora de 8 a 23 h."));
+    B.append(el("p", "s", "Hoy: " + ok.length + " pedidos · " + fmt(ok.reduce((a, p) => a + p.total, 0)) + ". Aceptá o rechazá cada pedido. El stock se descuenta solo cada hora (8 a 23 h); si rechazás, se devuelve."));
     const fl = el("div", "fil");
-    [["hoy", "Hoy"], ["nuevo", "Sin cargar (" + nuevos.length + ")"], ["todos", "Todos"]].forEach(([k, t]) => { const b = el("button", "btn", t); b.type = "button"; b.setAttribute("aria-pressed", filtro === k); b.onclick = () => { filtro = k; pintar(); }; fl.append(b); });
+    [["hoy", "Hoy"], ["nuevo", "Sin responder (" + nuevos.length + ")"], ["todos", "Todos"]].forEach(([k, t]) => { const b = el("button", "btn", t); b.type = "button"; b.setAttribute("aria-pressed", filtro === k); b.onclick = () => { filtro = k; pintar(); }; fl.append(b); });
     const r = el("button", "btn", "Actualizar"); r.type = "button"; r.onclick = cargar; fl.append(r);
     B.append(fl);
     const ver = filtro === "hoy" ? deHoy : filtro === "nuevo" ? nuevos : lista;
@@ -179,22 +181,28 @@ function pedidos(URL) {
       a.append(el("span", "cod", "#" + p.codigo), el("span", "tag " + tc, tt), el("span", "h", p.fecha.replace("T", " ").slice(5).replace(/^(\d\d)-(\d\d)/, "$2/$1")));
       const q = el("div", null); q.append(el("b", null, p.nombre)); const sub = [p.barrio, p.dir, p.pago].filter(Boolean).join(" · "); if (sub) q.append(el("small", null, " · " + sub));
       const b = el("div", "b"); b.append(el("span", "tot", fmt(p.total)));
+      const resp = (p.respuesta || "").toLowerCase();
+      if (resp === "aceptado" && tc !== "r") a.insertBefore(el("span", "tag g", "Aceptado"), a.children[1]);
       if (tt === "Nuevo" || tt === "Cargado") {
         if (conf === p.codigo) {
-          const si = el("button", "btn rojo", "Sí, cancelar"); si.type = "button"; si.onclick = () => cancelar(p, si);
+          const si = el("button", "btn rojo", resp === "aceptado" ? "Sí, cancelar" : "Sí, rechazar"); si.type = "button"; si.onclick = () => responder(p, "rechazado", si);
           const no = el("button", "btn", "No"); no.type = "button"; no.onclick = () => { conf = null; pintar(); };
-          b.append(el("span", null, "¿Cancelar?"), si, no);
+          b.append(el("span", null, resp === "aceptado" ? "¿Cancelar el pedido?" : "¿Rechazar el pedido?"), si, no);
+        } else if (resp !== "aceptado") {
+          const ac = el("button", "btn verde", "✓ Aceptar"); ac.type = "button"; ac.onclick = () => responder(p, "aceptado", ac);
+          const re = el("button", "btn", "✕ Rechazar"); re.type = "button"; re.onclick = () => { conf = p.codigo; pintar(); };
+          b.append(ac, re);
         } else { const c = el("button", "btn", "Cancelar pedido"); c.type = "button"; c.onclick = () => { conf = p.codigo; pintar(); }; b.append(c); }
       }
       d.append(a, q, el("div", "pr", p.productos), b); B.append(d);
     });
     const salir = el("button", "btn", "Olvidar la clave en este celu"); salir.type = "button"; salir.style.marginTop = "10px"; salir.onclick = () => { guardarClave(""); pedirClave(); }; B.append(salir);
   }
-  async function cancelar(p, btn) {
-    btn.disabled = true; btn.textContent = "Cancelando…";
+  async function responder(p, respuesta, btn) {
+    btn.disabled = true; btn.textContent = "Guardando…";
     try {
-      const r = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "cancelar", codigo: p.codigo, clave: leerClave() }) })).json();
-      if (r.ok) { p.cancelar = "sí"; conf = null; pintar(); } else if (r.error === "clave") pedirClave("La clave no es correcta."); else { btn.disabled = false; btn.textContent = "No se pudo, probá de nuevo"; }
+      const r = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "responder", codigo: p.codigo, respuesta, clave: leerClave() }) })).json();
+      if (r.ok) { p.respuesta = respuesta; if (respuesta === "rechazado") p.cancelar = "sí"; conf = null; pintar(); } else if (r.error === "clave") pedirClave("La clave no es correcta."); else { btn.disabled = false; btn.textContent = "No se pudo, probá de nuevo"; }
     } catch (e) { btn.disabled = false; btn.textContent = "Sin conexión, probá de nuevo"; }
   }
   async function cargar() {

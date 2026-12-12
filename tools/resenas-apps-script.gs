@@ -47,6 +47,7 @@ function doPost(e) {
   if (p.tipo === 'pedido') return pedido(p, limpiar);
   if (p.tipo === 'cancelar') return cancelarPedido(p);
   if (p.tipo === 'listar') return pedidosPanel(p.clave);
+  if (p.tipo === 'responder') return responderPedido(p);
   const nombre = limpiar(p.nombre, 40), barrio = limpiar(p.barrio, 40), texto = limpiar(p.texto, 400);
   const estrellas = parseInt(p.estrellas, 10);
   if (!nombre || !(estrellas >= 1 && estrellas <= 5)) return json({ ok: false });
@@ -107,13 +108,26 @@ function pedidosPanel(clave) {
   const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName('Pedidos');
   if (sh.getLastRow() < 2) return json({ ok: true, pedidos: [] });
   const desde = Math.max(2, sh.getLastRow() - 199);
-  const filas = sh.getRange(desde, 1, sh.getLastRow() - desde + 1, 12).getValues();
+  const filas = sh.getRange(desde, 1, sh.getLastRow() - desde + 1, 13).getValues();
   const out = filas.map(r => ({
     fecha: r[0] instanceof Date ? Utilities.formatDate(r[0], ZONA, "yyyy-MM-dd'T'HH:mm") : String(r[0]),
     codigo: String(r[1]), nombre: String(r[2]), barrio: String(r[3]), dir: String(r[4]), pago: String(r[5]),
-    productos: String(r[6]), total: Number(r[7]) || 0, envio: Number(r[8]) || 0, estado: String(r[10]), cancelar: String(r[11])
+    productos: String(r[6]), total: Number(r[7]) || 0, envio: Number(r[8]) || 0, estado: String(r[10]), cancelar: String(r[11]), respuesta: String(r[12] || '')
   })).filter(x => x.codigo || x.nombre).reverse();
   return json({ ok: true, pedidos: out });
+}
+function responderPedido(p) {
+  if (!claveOk(p.clave)) return json({ ok: false, error: 'clave' });
+  const codigo = String(p.codigo || ''), r = String(p.respuesta || '');
+  if (r !== 'aceptado' && r !== 'rechazado') return json({ ok: false });
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName('Pedidos');
+  if (!codigo || sh.getLastRow() < 2) return json({ ok: false });
+  const cods = sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues();
+  const i = cods.findIndex(x => String(x[0]) === codigo);
+  if (i < 0) return json({ ok: false });
+  sh.getRange(i + 2, 13).setValue(r);
+  if (r === 'rechazado') sh.getRange(i + 2, 12).setValue('sí'); // se devuelve el stock
+  return json({ ok: true });
 }
 function cancelarPedido(p) {
   if (!claveOk(p.clave)) return json({ ok: false, error: 'clave' });
