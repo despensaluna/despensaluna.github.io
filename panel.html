@@ -46,6 +46,21 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{text-align:left;padding:7px 4px;border-top:1px solid var(--line)}
 tr.ahora td{background:#fff6d6;font-weight:800}
 .err{background:#fde4e1;color:var(--red);padding:12px;border-radius:12px;font-weight:700}
+.ped{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}
+.ped:first-of-type{border-top:0}
+.ped .a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ped .cod{font:800 16px "Bricolage Grotesque",sans-serif}
+.ped .h{color:var(--muted);font-size:13px;font-weight:600;margin-left:auto}
+.ped .pr{background:var(--cream-2);border-radius:10px;padding:7px 9px;font-size:14px}
+.ped .b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ped .tot{font:800 17px "Bricolage Grotesque",sans-serif;margin-right:auto}
+.btn{font:700 14px Inter,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}
+.btn.rojo{background:var(--red);border-color:var(--red);color:#fff}
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.fil .btn{border-radius:999px;padding:6px 12px;min-height:36px}
+.fil .btn[aria-pressed="true"]{background:var(--yel);border-color:var(--yel)}
+.clave{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.clave input{font:600 15px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;min-width:0;flex:1 1 180px}
 </style>
 </head>
 <body>
@@ -89,6 +104,8 @@ tr.ahora td{background:#fff6d6;font-weight:800}
     <div class="k"><b>${activos}</b><span>productos a la venta</span></div>
   </div>
 
+  <section id="pedW"><h2>Pedidos de la página <span class="n" id="pedN">…</span></h2><div id="pedB"><p class="s">Cargando…</p></div></section>
+
   <section><h2>Sin stock <span class="n">${agot.length}</span></h2>
     <p class="s">Se ven en la tienda al final de su categoría, con el botón «Avisame». Cuando vuelvan a entrar, avisale a Claude.</p>
     ${lista(agot, p => item(p, '<span class="tag r">Sin stock</span>'), "Todo con stock 🎉")}
@@ -114,7 +131,83 @@ tr.ahora td{background:#fff6d6;font-weight:800}
     <p class="s">Mandale una foto a Claude y la carga.</p>
     ${lista(sinFoto, p => item(p, p.agotado ? '<span class="tag r">Sin stock</span>' : ""), "Todos tienen foto 🎉")}
   </section>`;
+  pedidos(D.resenasUrl);
 })();
+
+/* ---------- pedidos de la página (con clave, se guarda solo en este celu) ---------- */
+function pedidos(URL) {
+  const B = document.getElementById("pedB"), N = document.getElementById("pedN");
+  const fmt = n => "$" + Math.round(n).toLocaleString("es-AR");
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const leerClave = () => { try { return localStorage.getItem("dl_clave_panel") || ""; } catch (e) { return ""; } };
+  const guardarClave = v => { try { v ? localStorage.setItem("dl_clave_panel", v) : localStorage.removeItem("dl_clave_panel"); } catch (e) {} };
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+  let lista = [], filtro = "hoy", conf = null;
+  if (!URL) { B.textContent = ""; B.append(el("p", "s", "Los pedidos todavía no están conectados.")); N.textContent = "–"; return; }
+
+  function pedirClave(msg) {
+    N.textContent = "🔒"; B.textContent = "";
+    B.append(el("p", "s", msg || "Poné tu clave para ver los pedidos. Queda guardada en este celu."));
+    const f = el("form", "clave"); const i = el("input"); i.type = "password"; i.autocomplete = "current-password"; i.placeholder = "Clave"; i.setAttribute("aria-label", "Clave del panel");
+    const b = el("button", "btn rojo", "Entrar"); b.type = "submit"; f.append(i, b);
+    f.onsubmit = ev => { ev.preventDefault(); const v = i.value.trim(); if (!v) return; guardarClave(v); cargar(); };
+    B.append(f);
+  }
+  function estado(p) {
+    const e = (p.estado || "").toLowerCase(), c = (p.cancelar || "").toLowerCase();
+    if (e === "cancelado") return ["r", "Cancelado"];
+    if (c === "sí" || c === "si") return ["r", "Se cancela en la próxima vuelta"];
+    if (e === "cargado") return ["g", "Cargado"];
+    if (e === "revisar") return ["y", "Revisar"];
+    return ["y", "Nuevo"];
+  }
+  function pintar() {
+    const deHoy = lista.filter(p => p.fecha.startsWith(hoy));
+    const nuevos = lista.filter(p => estado(p)[1] === "Nuevo");
+    const ok = deHoy.filter(p => estado(p)[0] !== "r");
+    N.textContent = ok.length + " hoy";
+    B.textContent = "";
+    B.append(el("p", "s", "Hoy: " + ok.length + " pedidos · " + fmt(ok.reduce((a, p) => a + p.total, 0)) + ". «Nuevo» se descuenta del stock solo, cada hora de 8 a 23 h."));
+    const fl = el("div", "fil");
+    [["hoy", "Hoy"], ["nuevo", "Sin cargar (" + nuevos.length + ")"], ["todos", "Todos"]].forEach(([k, t]) => { const b = el("button", "btn", t); b.type = "button"; b.setAttribute("aria-pressed", filtro === k); b.onclick = () => { filtro = k; pintar(); }; fl.append(b); });
+    const r = el("button", "btn", "Actualizar"); r.type = "button"; r.onclick = cargar; fl.append(r);
+    B.append(fl);
+    const ver = filtro === "hoy" ? deHoy : filtro === "nuevo" ? nuevos : lista;
+    if (!ver.length) { B.append(el("p", "vacio", filtro === "hoy" ? "Todavía no hay pedidos hoy." : "No hay pedidos para mostrar.")); return; }
+    ver.forEach(p => {
+      const d = el("div", "ped"); const a = el("div", "a"); const [tc, tt] = estado(p);
+      a.append(el("span", "cod", "#" + p.codigo), el("span", "tag " + tc, tt), el("span", "h", p.fecha.replace("T", " ").slice(5).replace(/^(\d\d)-(\d\d)/, "$2/$1")));
+      const q = el("div", null); q.append(el("b", null, p.nombre)); const sub = [p.barrio, p.dir, p.pago].filter(Boolean).join(" · "); if (sub) q.append(el("small", null, " · " + sub));
+      const b = el("div", "b"); b.append(el("span", "tot", fmt(p.total)));
+      if (tt === "Nuevo" || tt === "Cargado") {
+        if (conf === p.codigo) {
+          const si = el("button", "btn rojo", "Sí, cancelar"); si.type = "button"; si.onclick = () => cancelar(p, si);
+          const no = el("button", "btn", "No"); no.type = "button"; no.onclick = () => { conf = null; pintar(); };
+          b.append(el("span", null, "¿Cancelar?"), si, no);
+        } else { const c = el("button", "btn", "Cancelar pedido"); c.type = "button"; c.onclick = () => { conf = p.codigo; pintar(); }; b.append(c); }
+      }
+      d.append(a, q, el("div", "pr", p.productos), b); B.append(d);
+    });
+    const salir = el("button", "btn", "Olvidar la clave en este celu"); salir.type = "button"; salir.style.marginTop = "10px"; salir.onclick = () => { guardarClave(""); pedirClave(); }; B.append(salir);
+  }
+  async function cancelar(p, btn) {
+    btn.disabled = true; btn.textContent = "Cancelando…";
+    try {
+      const r = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "cancelar", codigo: p.codigo, clave: leerClave() }) })).json();
+      if (r.ok) { p.cancelar = "sí"; conf = null; pintar(); } else if (r.error === "clave") pedirClave("La clave no es correcta."); else { btn.disabled = false; btn.textContent = "No se pudo, probá de nuevo"; }
+    } catch (e) { btn.disabled = false; btn.textContent = "Sin conexión, probá de nuevo"; }
+  }
+  async function cargar() {
+    const clave = leerClave(); if (!clave) { pedirClave(); return; }
+    N.textContent = "…";
+    try {
+      const r = await (await fetch(URL, { method: "POST", body: new URLSearchParams({ tipo: "listar", clave }) })).json();
+      if (!r.ok) { if (r.error === "clave") { guardarClave(""); pedirClave("La clave no es correcta. Probá de nuevo."); } else { B.textContent = ""; B.append(el("p", "err", "No pude leer los pedidos.")); } return; }
+      lista = r.pedidos || []; pintar();
+    } catch (e) { B.textContent = ""; B.append(el("p", "err", "No pude cargar los pedidos. Revisá la conexión y tocá Actualizar.")); }
+  }
+  cargar(); setInterval(() => { if (leerClave() && !conf) cargar(); }, 120000);
+}
 </script>
 </body>
 </html>

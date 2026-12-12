@@ -1,10 +1,7 @@
 /**
  * Despensa Luna · Reseñas y pedidos de la página
- * Pegá TODO este código en la planilla "Reseñas Despensa Luna":
- *   Extensiones → Apps Script → borrá lo que haya → pegá esto → Guardar.
- * Después: Implementar → Nueva implementación → Tipo: App web
- *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona → Implementar.
- * Copiá la URL que termina en /exec y pasásela a Claude.
+ * Proyecto de Apps Script "Despensa Luna - Reseñas y pedidos" (app web, acceso: Cualquiera).
+ * En la copia implementada, CLAVE tiene la clave real del panel; acá no se publica.
  *
  * Cómo funciona:
  *  - Cuando un cliente deja una reseña en la página, se agrega una fila acá
@@ -18,6 +15,7 @@
 const PLANILLA = '1FU9j9W_F8CUqegbikUK7x6n1pTjOsafXDk7GD5R_6DU';
 const HOJA = 'Reseñas';
 const ZONA = 'America/Argentina/Buenos_Aires';
+const CLAVE = 'PONÉ_ACÁ_TU_CLAVE'; // clave del panel de Fran (no la compartas)
 
 // La página pide las reseñas aprobadas
 function doGet() {
@@ -47,6 +45,8 @@ function doPost(e) {
     return t;
   };
   if (p.tipo === 'pedido') return pedido(p, limpiar);
+  if (p.tipo === 'cancelar') return cancelarPedido(p);
+  if (p.tipo === 'listar') return pedidosPanel(p.clave);
   const nombre = limpiar(p.nombre, 40), barrio = limpiar(p.barrio, 40), texto = limpiar(p.texto, 400);
   const estrellas = parseInt(p.estrellas, 10);
   if (!nombre || !(estrellas >= 1 && estrellas <= 5)) return json({ ok: false });
@@ -89,6 +89,41 @@ function pedido(p, limpiar) {
     sh.appendRow([new Date(), codigo, limpiar(p.nombre, 60), limpiar(p.barrio, 60), limpiar(p.dir, 120), limpiar(p.pago, 40),
       limpiar(p.productos, 2000), Math.round(Number(p.total) || 0), Math.round(Number(p.envio) || 0), JSON.stringify(items), 'nuevo', '']);
   } finally { lock.releaseLock(); }
+  return json({ ok: true });
+}
+
+// ---- Panel privado de Fran: ver y cancelar pedidos (con clave) ----
+function claveOk(clave) {
+  const cache = CacheService.getScriptCache();
+  const k = 'f' + Utilities.formatDate(new Date(), 'GMT', 'yyyyMMddHH');
+  const fallos = Number(cache.get(k) || 0);
+  if (fallos >= 20) return false; // freno si prueban claves
+  if (String(clave || '') === CLAVE && CLAVE.indexOf('PONÉ') !== 0) return true;
+  cache.put(k, String(fallos + 1), 3700);
+  return false;
+}
+function pedidosPanel(clave) {
+  if (!claveOk(clave)) return json({ ok: false, error: 'clave' });
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName('Pedidos');
+  if (sh.getLastRow() < 2) return json({ ok: true, pedidos: [] });
+  const desde = Math.max(2, sh.getLastRow() - 199);
+  const filas = sh.getRange(desde, 1, sh.getLastRow() - desde + 1, 12).getValues();
+  const out = filas.map(r => ({
+    fecha: r[0] instanceof Date ? Utilities.formatDate(r[0], ZONA, "yyyy-MM-dd'T'HH:mm") : String(r[0]),
+    codigo: String(r[1]), nombre: String(r[2]), barrio: String(r[3]), dir: String(r[4]), pago: String(r[5]),
+    productos: String(r[6]), total: Number(r[7]) || 0, envio: Number(r[8]) || 0, estado: String(r[10]), cancelar: String(r[11])
+  })).filter(x => x.codigo || x.nombre).reverse();
+  return json({ ok: true, pedidos: out });
+}
+function cancelarPedido(p) {
+  if (!claveOk(p.clave)) return json({ ok: false, error: 'clave' });
+  const codigo = String(p.codigo || '');
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName('Pedidos');
+  if (!codigo || sh.getLastRow() < 2) return json({ ok: false });
+  const cods = sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues();
+  const i = cods.findIndex(r => String(r[0]) === codigo);
+  if (i < 0) return json({ ok: false });
+  sh.getRange(i + 2, 12).setValue('sí');
   return json({ ok: true });
 }
 
