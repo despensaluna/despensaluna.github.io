@@ -724,6 +724,12 @@ function cerrarMenu(sinFoco) {
   if (!sinFoco) $("menuBtn").focus({ preventScroll: true });
 }
 function menuCategorias() {
+  const tb = $("temaBtn");
+  if (tb) {
+    const pintarTema = () => { const o = document.documentElement.dataset.tema === "oscuro"; tb.textContent = o ? "☀️ Modo claro" : "🌙 Modo oscuro"; tb.setAttribute("aria-pressed", o); const m = document.querySelector('meta[name="theme-color"]'); };
+    tb.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; try { localStorage.setItem("dl_tema", o ? "oscuro" : "claro"); } catch (e) {} pintarTema(); };
+    pintarTema();
+  }
   $("menuBtn").onclick = abrirMenu; $("menuX").onclick = () => cerrarMenu();
   $("menu").querySelector("[data-cerrar]").onclick = () => cerrarMenu();
   document.addEventListener("keydown", e => {

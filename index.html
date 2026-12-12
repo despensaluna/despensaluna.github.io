@@ -23,10 +23,11 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=30">
+<link rel="stylesheet" href="assets/app.css?v=31">
 <link rel="preload" as="image" href="img/banners/institucional_d.webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/banners/institucional_m.webp" media="(max-width: 640px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GroceryStore","name":"Despensa Luna","telephone":"+54 9 11 5745-5582","areaServed":"Barrio Cardales Chico","address":{"@type":"PostalAddress","addressLocality":"Los Cardales","addressRegion":"Buenos Aires","addressCountry":"AR"},"openingHours":"Mo-Su 08:00-24:00","url":"https://despensaluna.github.io/"}</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("dl_tema")}catch(e){}if(t==="oscuro"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.tema="oscuro";})();</script>
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir a los productos</a>
@@ -136,6 +137,7 @@
   <aside class="menu-p">
     <div class="menu-h"><b id="menuT">Categorías</b><button class="menu-x" id="menuX" type="button" aria-label="Cerrar categorías"><svg><use href="#i-x"/></svg></button></div>
     <nav class="menu-l" id="menuL" aria-label="Todas las categorías"></nav>
+    <button class="menu-tema" id="temaBtn" type="button" aria-pressed="false">🌙 Modo oscuro</button>
   </aside>
 </div>
 <div class="sheet" id="sheet" hidden>
@@ -162,6 +164,6 @@
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
 </svg>
 <script src="assets/slider.js?v=18" defer></script>
-<script src="assets/app.js?v=36" defer></script>
+<script src="assets/app.js?v=37" defer></script>
 </body>
 </html>
