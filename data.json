@@ -299,7 +299,7 @@
   }
  ],
  "combos": [
-{"id": "relampago-fernet", "n": "Fernet Branca 1 L + Coca-Cola 2,25 L", "sub": "Queda 1 solo", "items": [{"id": "fernet-branca-combo", "q": 1}, {"id": "coca-cola-225", "q": 1}], "descuento": null, "activo": false, "relampago": true},
+{"id": "relampago-fernet", "n": "Fernet Branca 1 L + Coca-Cola 2,25 L", "sub": "Queda 1 solo", "items": [{"id": "fernet-branca-combo", "q": 1}, {"id": "coca-cola-225", "q": 1}], "descuento": null, "activo": true, "relampago": true},
 {"id": "previa-finde", "n": "Previa del finde", "sub": "Brahma + papas Good Show", "items": [{"id": "brahma-lata", "q": 1}, {"id": "good-show-clasica", "q": 1}], "descuento": {"tipo": "monto", "valor": 500}, "activo": true, "hasta": "2026-12-13"},
   {
    "id": "mate",
@@ -2816,7 +2816,7 @@
   "autoplayMs": 6000,
   "transicionMs": 500,
   "campanas": [
-{"id": "fernet", "activo": false, "orden": -2, "desde": "", "hasta": "", "kicker": "Oferta relámpago · queda 1", "titulo": "Fernet + Coca $38.000", "subtitulo": "Fernet Branca 1 L + Coca-Cola 2,25 L", "boton": "Lo quiero", "destino": "#relW", "tema": "oscuro", "alt": "Fernet Branca 1 litro y Coca-Cola 2,25 litros", "img": {"escritorio": "img/banners/fernet_d.webp", "celular": "img/banners/fernet_m.webp"}, "combo": "relampago-fernet"},
+{"id": "fernet", "activo": true, "orden": -2, "desde": "", "hasta": "", "kicker": "Oferta relámpago · queda 1", "titulo": "Fernet + Coca $38.000", "subtitulo": "Fernet Branca 1 L + Coca-Cola 2,25 L", "boton": "Lo quiero", "destino": "#relW", "tema": "oscuro", "alt": "Fernet Branca 1 litro y Coca-Cola 2,25 litros", "img": {"escritorio": "img/banners/fernet_d.webp", "celular": "img/banners/fernet_m.webp"}, "combo": "relampago-fernet"},
 {"id": "aquarius", "activo": true, "orden": -1, "desde": "", "hasta": "2026-12-20", "kicker": "Oferta", "titulo": "2 Aquarius por $7.500", "subtitulo": "Manzana o naranja · 2,25 L", "boton": "Ver ofertas", "destino": "f:ofertas", "tema": "oscuro", "alt": "Aquarius manzana y naranja de 2,25 litros", "img": {"escritorio": "img/banners/aquarius_d.webp", "celular": "img/banners/aquarius_m.webp"}},
    {
     "id": "institucional",
