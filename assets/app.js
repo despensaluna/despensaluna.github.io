@@ -130,6 +130,7 @@ const cantCombo = (p, q) => esPeso(p) ? q * uPeso(p) : q;   // en combos, q = ca
 /* ---------- carrito ---------- */
 function setQ(id, n, origen) {
   const antes = cart[id] || 0;
+  if (P[id] && P[id].soloCombo && n > 1) { n = 1; toast("Queda 1 solo"); }
   if (n <= 0) delete cart[id]; else cart[id] = n;
   store.set("cart", cart);
   if (n > antes) { const p = P[id]; Analytics.track("agregar_carrito", { item_id: id, categoria: p.c, cantidad: n - antes, origen: origen || "tarjeta" }); }
@@ -240,6 +241,21 @@ function campanas() {
     C.append(b);
   });
 }
+function relampagoActivo() { return (D.combos || []).find(c => c.relampago && c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && c.items.every(it => P[it.id] && !P[it.id].agotado)); }
+function relampago() {
+  const W = $("relW"); if (!W) return; const c = relampagoActivo(); W.hidden = !c; if (!c) return;
+  const B = $("rel"); B.textContent = "";
+  const fotos = el("div", "rel-f"); c.items.forEach(it => { const im = el("img"); im.src = P[it.id].img; im.alt = P[it.id].n; im.loading = "eager"; fotos.append(im); });
+  const tx = el("div", "rel-t");
+  tx.append(el("span", "rel-k", "Oferta relámpago"), el("h2", null, c.n), el("p", "rel-s", c.sub || ""));
+  const pr = el("div", "rel-p"); pr.append(el("b", null, fmt(comboPrecio(c).fin)));
+  const btn = el("button", "btn rel-b"); btn.type = "button";
+  const enCarro = () => c.items.every(it => (cart[it.id] || 0) >= it.q);
+  const pintarB = () => { btn.textContent = enCarro() ? "✓ En tu pedido" : "Lo quiero"; };
+  btn.onclick = () => { if (enCarro()) { abrirCarrito(); return; } c.items.forEach(it => setQ(it.id, Math.max(cart[it.id] || 0, it.q), "relampago")); Analytics.track("clic_promocion", { promo_id: c.id, tipo: "relampago" }); toast("Agregado a tu pedido"); pintarB(); };
+  pintarB(); pr.append(btn); tx.append(pr);
+  B.append(fotos, tx);
+}
 function promos() {
   const ps = D.productos.filter(p => promoActiva(p) && !p.agotado).sort((a, b) => !!b.promo.finde - !!a.promo.finde);
   const finde = ps.some(p => p.promo.finde); $("promosT").textContent = finde ? "Ofertas del finde" : "Ofertas";
@@ -248,7 +264,7 @@ function promos() {
   ps.forEach(p => R.append(tarjeta(p, "promo")));
 }
 function combos() {
-  const cs = (D.combos || []).filter(c => c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && c.items.every(it => P[it.id])).sort((a, b) => !!b.hasta - !!a.hasta);
+  const cs = (D.combos || []).filter(c => c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && !c.relampago && c.items.every(it => P[it.id])).sort((a, b) => !!b.hasta - !!a.hasta);
   $("combosW").hidden = !cs.length; const R = $("combos"); R.textContent = "";
   const temas = ["rojo", "amarillo", "vino", "crema"];
   const crear = (c, n) => () => {
@@ -593,7 +609,7 @@ function popupOfertas() {
   if (c.hasta && new Date(c.hasta + "T23:59:59-03:00") < new Date()) return;
   try { if (sessionStorage.getItem("dl_popup_" + (c.hasta || "")) ) return; } catch (e) {}
   const ps = D.productos.filter(p => promoActiva(p) && !p.agotado && p.promo.finde);
-  const cs = combosActivos.filter(x => x.hasta);
+  const rl = relampagoActivo(); const cs = (rl ? [rl] : []).concat(combosActivos.filter(x => x.hasta));
   if (!ps.length && !cs.length) return;
   const fondo = el("div", "pop"); fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-modal", "true"); fondo.setAttribute("aria-labelledby", "popT");
   const box = el("div", "pop-in");
@@ -603,9 +619,9 @@ function popupOfertas() {
   document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { cerrar(); document.removeEventListener("keydown", k); } });
   const h = el("h2", "pop-t", c.titulo || "Ofertas"); h.id = "popT";
   const ul = el("ul", "pop-l");
+  cs.forEach(cb => { const li = el("li"); const f0 = (cb.items.map(it => P[it.id]).find(q => q && q.img) || {}).img; let ph; if (f0) { ph = el("img"); ph.src = f0; ph.alt = ""; } else ph = el("span", "pop-ph"); li.append(ph, el("span", "pop-n", cb.n + (cb.relampago ? " · ¡Relámpago!" : " (" + cb.sub + ")")), el("b", null, fmt(comboPrecio(cb).fin))); ul.append(li); });
   ps.forEach(p => { const pk = packDe(p); const li = el("li"); if (p.img) { const im = el("img"); im.src = p.img; im.alt = ""; im.loading = "lazy"; li.append(im); } else li.append(el("span", "pop-ph"));
     const t = el("span", "pop-n", p.n); const v = el("b", null, pk ? pk.cant + " por " + fmt(pk.precio) : fmt(precioDe(p))); li.append(t, v); ul.append(li); });
-  cs.forEach(cb => { const li = el("li"); const f0 = (cb.items.map(it => P[it.id]).find(q => q && q.img) || {}).img; let ph; if (f0) { ph = el("img"); ph.src = f0; ph.alt = ""; } else ph = el("span", "pop-ph"); li.append(ph, el("span", "pop-n", cb.n + " (" + cb.sub + ")"), el("b", null, fmt(comboPrecio(cb).fin))); ul.append(li); });
   const b = el("button", "btn btn-red pop-b", "Ver las ofertas"); b.type = "button"; b.onclick = () => { cerrar(); ir("f:ofertas"); Analytics.track("clic_promocion", { promo_id: "popup_finde", tipo: "popup" }); };
   box.append(x, el("p", "pop-k", "Solo este finde"), h, el("p", "pop-s", c.texto || ""), ul, b);
   fondo.append(box); document.body.append(fondo); document.body.style.overflow = "hidden"; setTimeout(() => b.focus(), 50);
@@ -820,12 +836,12 @@ function fallo() {
   e.append(r, document.createTextNode(" "), w); L.append(e);
 }
 fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-  D = j; cfg = j.config; D.productos.forEach(p => P[p.id] = p);
+  D = j; cfg = j.config; D.productos.forEach(p => P[p.id] = p); D.productos = D.productos.filter(p => !p.soloCombo);
   Object.keys(cart).forEach(id => { if (!P[id] || P[id].agotado) delete cart[id]; else if (esPeso(P[id]) && cart[id] < minPeso(P[id])) cart[id] = cart[id] * uPeso(P[id]); }); store.set("cart", cart);
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   window.addEventListener("popstate", e => { const k = (e.state && e.state.k) || hashAClave(location.hash) || "home"; pasos = (e.state && e.state.n) || 0; if (!$("sheet").hidden) cerrarCarrito(); cerrarMenu(true); ir(k, false, true); });
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra(); setTimeout(popupOfertas, 1200);
+  slider(); campanas(); relampago(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra(); setTimeout(popupOfertas, 1200);
   { const k0 = hashAClave(location.hash); try { history.replaceState({ k: k0 || "home", n: 0 }, "", location.href); } catch (e) {} if (k0) ir(k0, false, true); }
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);

@@ -624,3 +624,17 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 #promosS{margin:2px 0 0;color:var(--red);font-weight:700;font-size:13px}
 @keyframes popf{from{opacity:0}to{opacity:1}}@keyframes popi{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.pop,.pop-in{animation:none}}
+/* oferta relámpago */
+.rel{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#1A0B05,#3A1508 60%,#7A2A0C);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 8px 24px rgba(60,20,5,.25);border:2px solid #FFC72C}
+.rel-f{display:flex;align-items:flex-end;flex-shrink:0;background:#F3EEE8;border-radius:14px;padding:6px 8px;gap:2px}
+.rel-f img{height:110px;width:auto;max-width:60px;object-fit:contain;mix-blend-mode:multiply}
+.rel-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.rel-k{align-self:flex-start;background:#FFC72C;color:#3A120D;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;animation:relk 1.6s ease-in-out infinite}
+.rel h2{margin:2px 0 0;font:800 19px/1.15 "Bricolage Grotesque",system-ui,sans-serif;color:#fff}
+.rel-s{margin:0;font-size:13px;font-weight:600;color:#FFD9B8}
+.rel-p{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.rel-p b{font:800 26px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#FFC72C}
+.rel-b{background:#FFC72C;color:#3A120D;border:0;min-height:42px;padding:0 16px;border-radius:12px;font-weight:800}
+@keyframes relk{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.rel-k{animation:none}}
+@media (min-width:760px){.rel-f img{height:150px;max-width:80px}.rel h2{font-size:24px}}
