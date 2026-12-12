@@ -727,8 +727,11 @@ function menuCategorias() {
   const tb = $("temaBtn");
   if (tb) {
     const pintarTema = () => { const o = document.documentElement.dataset.tema === "oscuro"; tb.textContent = o ? "☀️ Modo claro" : "🌙 Modo oscuro"; tb.setAttribute("aria-pressed", o); const m = document.querySelector('meta[name="theme-color"]'); };
-    tb.onclick = () => { const o = document.documentElement.dataset.tema !== "oscuro"; if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; try { localStorage.setItem("dl_tema", o ? "oscuro" : "claro"); } catch (e) {} pintarTema(); };
-    pintarTema();
+    const lb = $("lunaBtn");
+    const pintar2 = () => { pintarTema(); if (lb) { const o = document.documentElement.dataset.tema === "oscuro"; lb.firstChild.textContent = o ? "☀️" : "🌙"; lb.setAttribute("aria-label", o ? "Activar modo claro" : "Activar modo oscuro"); lb.setAttribute("aria-pressed", o); } };
+    const cambiar = () => { const o = document.documentElement.dataset.tema !== "oscuro"; if (o) document.documentElement.dataset.tema = "oscuro"; else delete document.documentElement.dataset.tema; try { localStorage.setItem("dl_tema", o ? "oscuro" : "claro"); } catch (e) {} pintar2(); };
+    tb.onclick = cambiar; if (lb) lb.onclick = cambiar;
+    pintar2();
   }
   $("menuBtn").onclick = abrirMenu; $("menuX").onclick = () => cerrarMenu();
   $("menu").querySelector("[data-cerrar]").onclick = () => cerrarMenu();

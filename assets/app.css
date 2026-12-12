@@ -603,3 +603,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 :root[data-tema="oscuro"] .envio{color:#FFE7A3}
 :root[data-tema="oscuro"] .cat.ofertas{color:var(--yel)}
 :root[data-tema="oscuro"] .cat.combos{color:#FFB3A8}
+.luna-btn{font-size:19px;margin-left:6px}
+.luna-btn+.cart-btn{margin-left:6px}
+@media (max-width:370px){.luna-btn{width:36px}}
+@media (max-width:430px){.estado{font-size:0;gap:0;padding:6px}.estado::before{margin:0}.luna-btn,.luna-btn+.cart-btn{margin-left:4px}.luna-btn{width:38px;font-size:17px}}
+@media (max-width:375px){.brand b{font-size:15.5px}.brand small{font-size:10.5px}.top-in{gap:6px}.luna-btn{width:34px}}
