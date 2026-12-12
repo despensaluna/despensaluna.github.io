@@ -15,12 +15,13 @@
  *    y cambia el Estado a "cargado". Si un pedido no se hace, poné "sí" en
  *    "¿Cancelar?" y la tarea devuelve el stock.
  */
+const PLANILLA = '1FU9j9W_F8CUqegbikUK7x6n1pTjOsafXDk7GD5R_6DU';
 const HOJA = 'Reseñas';
 const ZONA = 'America/Argentina/Buenos_Aires';
 
 // La página pide las reseñas aprobadas
 function doGet() {
-  const sh = SpreadsheetApp.getActive().getSheetByName(HOJA);
+  const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName(HOJA);
   const filas = sh.getDataRange().getValues().slice(1);
   const aprobada = v => String(v).trim().toLowerCase().replace('í', 'i') === 'si';
   const out = filas
@@ -60,7 +61,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(5000);
   try {
-    SpreadsheetApp.getActive().getSheetByName(HOJA).appendRow([new Date(), nombre, barrio, estrellas, texto, '']);
+    SpreadsheetApp.openById(PLANILLA).getSheetByName(HOJA).appendRow([new Date(), nombre, barrio, estrellas, texto, '']);
   } finally { lock.releaseLock(); }
   return json({ ok: true });
 }
@@ -83,7 +84,7 @@ function pedido(p, limpiar) {
   const lock = LockService.getScriptLock();
   lock.waitLock(5000);
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName('Pedidos');
+    const sh = SpreadsheetApp.openById(PLANILLA).getSheetByName('Pedidos');
     if (codigo && sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().some(r => r[0] === codigo)) return json({ ok: true }); // ya estaba
     sh.appendRow([new Date(), codigo, limpiar(p.nombre, 60), limpiar(p.barrio, 60), limpiar(p.dir, 120), limpiar(p.pago, 40),
       limpiar(p.productos, 2000), Math.round(Number(p.total) || 0), Math.round(Number(p.envio) || 0), JSON.stringify(items), 'nuevo', '']);

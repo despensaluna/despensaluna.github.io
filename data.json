@@ -2789,7 +2789,7 @@
   }
  ],
  "_resenas": "Solo reseñas REALES de clientes y con su permiso. Formato: {\"nombre\": \"Leonel\", \"barrio\": \"Cardales Chico\", \"estrellas\": 5, \"texto\": \"...\", \"fecha\": \"AAAA-MM-DD\"}. Las más nuevas primero.",
- "resenasUrl": "",
+ "resenasUrl": "https://script.google.com/macros/s/AKfycbxWZWIWDQfQFJ_4ifopC3PkRTz7TfYgTXDtMmYZVeMKcPk7L15QIaj37oV_jn_7tdm5-A/exec",
  "resenas": [],
  "slider": {
   "_ayuda": "Campañas del carrusel principal. activo: true/false. orden: número (menor = primero). desde/hasta: AAAA-MM-DD (vacío = siempre). destino: 'buscar', 'c:ID-categoría', 'n:ID-situación', 'f:nuevo', 'f:dest', '#ID-de-sección' o 'home'. tema: 'oscuro' (texto blanco) o 'claro' (texto oscuro). precio (opcional): {producto: ID, texto} toma el precio real del catálogo. Imágenes: escritorio 2280×506 (4,5:1) y celular 1170×651 (1,8:1), en WebP.",
