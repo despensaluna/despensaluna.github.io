@@ -241,12 +241,14 @@ function campanas() {
   });
 }
 function promos() {
-  const ps = D.productos.filter(promoActiva);
+  const ps = D.productos.filter(p => promoActiva(p) && !p.agotado).sort((a, b) => !!b.promo.finde - !!a.promo.finde);
+  const finde = ps.some(p => p.promo.finde); $("promosT").textContent = finde ? "Ofertas del finde" : "Ofertas";
+  const sub = $("promosS"); if (sub) sub.hidden = !finde;
   $("promosW").hidden = !ps.length; const R = $("promos"); R.textContent = ""; R.className = "rail prods";
   ps.forEach(p => R.append(tarjeta(p, "promo")));
 }
 function combos() {
-  const cs = (D.combos || []).filter(c => c.activo !== false && c.items.every(it => P[it.id]));
+  const cs = (D.combos || []).filter(c => c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && c.items.every(it => P[it.id])).sort((a, b) => !!b.hasta - !!a.hasta);
   $("combosW").hidden = !cs.length; const R = $("combos"); R.textContent = "";
   const temas = ["rojo", "amarillo", "vino", "crema"];
   const crear = (c, n) => () => {
@@ -586,6 +588,28 @@ function flechas(id) {
 
 /* ---------- barra de categorías deslizable ---------- */
 /* ---------- ¿te quedaste sin algo? ---------- */
+function popupOfertas() {
+  const c = cfg.popup; if (!c || !c.activa) return;
+  if (c.hasta && new Date(c.hasta + "T23:59:59-03:00") < new Date()) return;
+  try { if (sessionStorage.getItem("dl_popup_" + (c.hasta || "")) ) return; } catch (e) {}
+  const ps = D.productos.filter(p => promoActiva(p) && !p.agotado && p.promo.finde);
+  const cs = combosActivos.filter(x => x.hasta);
+  if (!ps.length && !cs.length) return;
+  const fondo = el("div", "pop"); fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-modal", "true"); fondo.setAttribute("aria-labelledby", "popT");
+  const box = el("div", "pop-in");
+  const x = el("button", "pop-x"); x.type = "button"; x.setAttribute("aria-label", "Cerrar"); x.textContent = "×";
+  const cerrar = () => { fondo.remove(); document.body.style.overflow = ""; try { sessionStorage.setItem("dl_popup_" + (c.hasta || ""), "1"); } catch (e) {} };
+  x.onclick = cerrar; fondo.onclick = e => { if (e.target === fondo) cerrar(); };
+  document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { cerrar(); document.removeEventListener("keydown", k); } });
+  const h = el("h2", "pop-t", c.titulo || "Ofertas"); h.id = "popT";
+  const ul = el("ul", "pop-l");
+  ps.forEach(p => { const pk = packDe(p); const li = el("li"); if (p.img) { const im = el("img"); im.src = p.img; im.alt = ""; im.loading = "lazy"; li.append(im); } else li.append(el("span", "pop-ph"));
+    const t = el("span", "pop-n", p.n); const v = el("b", null, pk ? pk.cant + " por " + fmt(pk.precio) : fmt(precioDe(p))); li.append(t, v); ul.append(li); });
+  cs.forEach(cb => { const li = el("li"); const f0 = (cb.items.map(it => P[it.id]).find(q => q && q.img) || {}).img; let ph; if (f0) { ph = el("img"); ph.src = f0; ph.alt = ""; } else ph = el("span", "pop-ph"); li.append(ph, el("span", "pop-n", cb.n + " (" + cb.sub + ")"), el("b", null, fmt(comboPrecio(cb).fin))); ul.append(li); });
+  const b = el("button", "btn btn-red pop-b", "Ver las ofertas"); b.type = "button"; b.onclick = () => { cerrar(); ir("f:ofertas"); Analytics.track("clic_promocion", { promo_id: "popup_finde", tipo: "popup" }); };
+  box.append(x, el("p", "pop-k", "Solo este finde"), h, el("p", "pop-s", c.texto || ""), ul, b);
+  fondo.append(box); document.body.append(fondo); document.body.style.overflow = "hidden"; setTimeout(() => b.focus(), 50);
+}
 function urgente() {
   const u = cfg.urgente, W = $("urgW"); if (!u || !u.activa) { W.hidden = true; return; }
   const ps = (u.ids || []).map(id => P[id]).filter(p => p && !p.agotado); if (ps.length < 3) { W.hidden = true; return; }
@@ -801,7 +825,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   window.addEventListener("popstate", e => { const k = (e.state && e.state.k) || hashAClave(location.hash) || "home"; pasos = (e.state && e.state.n) || 0; if (!$("sheet").hidden) cerrarCarrito(); cerrarMenu(true); ir(k, false, true); });
-  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra();
+  slider(); campanas(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra(); setTimeout(popupOfertas, 1200);
   { const k0 = hashAClave(location.hash); try { history.replaceState({ k: k0 || "home", n: 0 }, "", location.href); } catch (e) {} if (k0) ir(k0, false, true); }
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);

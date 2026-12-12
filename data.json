@@ -57,6 +57,7 @@
   "stockSincronizado": "2026-12-09 14:52",
   "extendido": {"activa": true, "noches": ["2026-12-11", "2026-12-12", "2026-12-13"], "cierra": "01:30", "titulo": "Horario extendido: hasta la 1:30", "texto": "Este finde. Pedí desde la página y te lo llevamos."},
   "pausa": {"activa": false, "titulo": "Ya volvemos", "texto": "Estamos cerrados un rato. Podés hacer tu pedido igual: queda pendiente y te lo confirmamos apenas volvamos."},
+  "popup": {"activa": true, "hasta": "2026-12-13", "titulo": "Ofertas de fin de semana", "texto": "Solo hasta el domingo. Pedí desde la página y te lo llevamos."},
   "urgente": {
    "activa": false,
    "minutos": null,
@@ -298,6 +299,7 @@
   }
  ],
  "combos": [
+{"id": "previa-finde", "n": "Previa del finde", "sub": "Brahma + papas Good Show", "items": [{"id": "brahma-lata", "q": 1}, {"id": "good-show-clasica", "q": 1}], "descuento": {"tipo": "monto", "valor": 500}, "activo": true, "hasta": "2026-12-13"},
   {
    "id": "mate",
    "n": "Mate completo",
@@ -1767,7 +1769,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 2500, "hasta": "2026-12-13", "finde": true, "pack": {"cant": 2, "precio": 4500}},
    "recorte": false
   },
   {
@@ -1779,7 +1781,7 @@
    "img": "img/agua-placer-pera.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -1832,7 +1834,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 700, "hasta": "2026-12-13", "finde": true, "pack": {"cant": 3, "precio": 1800}},
    "recorte": false
   },
   {
@@ -1976,7 +1978,7 @@
    "destacado": true,
    "destacadoPrimero": true,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 3500, "hasta": "2026-12-13", "finde": true, "pack": {"cant": 2, "precio": 6500}},
    "recorte": true
   },
   {
@@ -2745,7 +2747,7 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 1700, "hasta": "2026-12-13", "finde": true, "pack": {"cant": 3, "precio": 4000}},
    "recorte": false
   },
   {
@@ -2758,7 +2760,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 1700, "hasta": "2026-12-13", "finde": true, "pack": {"cant": 3, "precio": 4000}},
    "recorte": true
   },
   {
