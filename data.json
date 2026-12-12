@@ -1728,7 +1728,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 4200, "hasta": "2026-12-20", "pack": {"cant": 2, "precio": 7500}},
    "recorte": true
   },
   {
@@ -1741,7 +1741,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {"precio": 4200, "hasta": "2026-12-20", "pack": {"cant": 2, "precio": 7500}},
    "recorte": true
   },
   {
@@ -2793,12 +2793,14 @@
  "resenas": [],
  "slider": {
   "_ayuda": "Campañas del carrusel principal. activo: true/false. orden: número (menor = primero). desde/hasta: AAAA-MM-DD (vacío = siempre). destino: 'buscar', 'c:ID-categoría', 'n:ID-situación', 'f:nuevo', 'f:dest', '#ID-de-sección' o 'home'. tema: 'oscuro' (texto blanco) o 'claro' (texto oscuro). precio (opcional): {producto: ID, texto} toma el precio real del catálogo. Imágenes: escritorio 2280×506 (4,5:1) y celular 1170×651 (1,8:1), en WebP.",
-  "_franjas": "Qué banner va primero según la hora de Argentina (desde incluida, hasta excluida). dias: 0=domingo … 6=sábado. La primera franja que coincide manda. segundo: banner fijo en el segundo lugar.",
+  "_franjas": "Qué banner va primero según la hora de Argentina (desde incluida, hasta excluida). dias: 0=domingo … 6=sábado. La primera franja que coincide manda. segundo: banner fijo en el segundo lugar. fijo: banner que va primero siempre (mientras esté vigente).",
   "franjas": [{"dias": [4, 5, 6], "desde": 20, "hasta": 22, "primero": "previa"}, {"desde": 8, "hasta": 12, "primero": "mate"}, {"desde": 12, "hasta": 16, "primero": "congelados"}, {"desde": 16, "hasta": 20, "primero": "bebidas"}, {"desde": 20, "hasta": 22, "primero": "cena"}, {"desde": 22, "hasta": 24, "primero": "dulce"}, {"desde": 0, "hasta": 2, "primero": "dulce"}, {"desde": 2, "hasta": 8, "primero": "institucional"}],
+  "fijo": "aquarius",
   "segundo": "nuevos",
   "autoplayMs": 6000,
   "transicionMs": 500,
   "campanas": [
+{"id": "aquarius", "activo": true, "orden": -1, "desde": "", "hasta": "2026-12-20", "kicker": "Oferta", "titulo": "2 Aquarius por $7.500", "subtitulo": "Manzana o naranja · 2,25 L", "boton": "Ver ofertas", "destino": "f:ofertas", "tema": "oscuro", "alt": "Aquarius manzana y naranja de 2,25 litros", "img": {"escritorio": "img/banners/aquarius_d.webp", "celular": "img/banners/aquarius_m.webp"}},
    {
     "id": "institucional",
     "activo": true,

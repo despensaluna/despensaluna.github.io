@@ -24,10 +24,11 @@ function vigentes(campanas, conf) {
   const lista = (campanas || [])
     .filter(c => c.activo !== false && (!c.desde || c.desde <= hoy) && (!c.hasta || c.hasta >= hoy) && c.img && c.img.escritorio)
     .sort((a, b) => (a.orden || 0) - (b.orden || 0));
-  const fr = conf && conf.franjas; if (!fr || !fr.length) return lista;
+  const fijo = conf && conf.fijo && lista.find(c => c.id === conf.fijo);
+  const fr = conf && conf.franjas; if (!fr || !fr.length) return fijo ? [fijo].concat(lista.filter(c => c !== fijo)) : lista;
   const { h, d } = ahoraAR();
   const f = fr.find(x => (!x.dias || x.dias.includes(d)) && h >= x.desde && h < x.hasta);
-  const delante = [f && f.primero, conf.segundo].filter(Boolean);
+  const delante = [conf.fijo, f && f.primero, conf.segundo].filter(Boolean);
   const arriba = delante.map(id => lista.find(c => c.id === id)).filter(Boolean);
   return arriba.concat(lista.filter(c => !arriba.includes(c)));
 }
