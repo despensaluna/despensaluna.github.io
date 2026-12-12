@@ -2450,7 +2450,9 @@
    "ingreso": "2026-12-10",
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 4500
+   },
    "recorte": false
   },
   {
