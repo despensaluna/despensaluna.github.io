@@ -654,3 +654,6 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 @media(max-width:420px){.ult-go{display:none}.ult-t b{font-size:16.5px}}
 .tag.oferta.ultimo{background:var(--yel);color:var(--wine)}
 .carro-abierto .cartbar{display:none!important}
+:root[data-tema="oscuro"] .cartbar button{background:#C8382E;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+:root[data-tema="oscuro"] .cartbar .cnt{background:#FFC72C;color:#4A1712}
+:root[data-tema="oscuro"] .li img{mix-blend-mode:normal;background:#F3EEE6;border-radius:10px}
