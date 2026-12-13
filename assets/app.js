@@ -187,9 +187,16 @@ function toast(msg) {
 const visto = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { const id = e.target.dataset.pid; visto.unobserve(e.target); if (!Analytics.seen.has(id)) { Analytics.seen.add(id); Analytics.track("ver_producto", { item_id: id }); } }
 }), { threshold: .6 }) : null;
+const hoyAR = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const terminaHoy = x => !!(x && x.hasta && x.hasta === hoyAR());
+const ultimoDia = () => D.productos.some(p => promoActiva(p) && !p.agotado && p.promo.finde && terminaHoy(p.promo)) || (D.combos || []).some(c => c.activo !== false && terminaHoy(c));
+function ultimoBanner() {
+  const W = $("ultW"); if (!W) return; W.hidden = !ultimoDia();
+  W.onclick = () => { Analytics.track("clic_promocion", { promo_id: "ultimo_dia", tipo: "banner" }); irA("promosW"); };
+}
 function etiqueta(p) {
   if (p.agotado) return ["sin", "SIN STOCK"];
-  if (promoActiva(p)) return ["oferta", "OFERTA"];
+  if (promoActiva(p)) return terminaHoy(p.promo) ? ["oferta ultimo", "ÚLTIMO DÍA"] : ["oferta", "OFERTA"];
   if (p.nuevo) return ["nuevo", "NUEVO"];
   if (p.destacado) return ["dest", "DESTACADO"];
   return null;
@@ -257,9 +264,9 @@ function relampago() {
   B.append(fotos, tx);
 }
 function promos() {
-  const ps = D.productos.filter(p => promoActiva(p) && !p.agotado).sort((a, b) => !!b.promo.finde - !!a.promo.finde);
-  const finde = ps.some(p => p.promo.finde); $("promosT").textContent = finde ? "Ofertas del finde" : "Ofertas";
-  const sub = $("promosS"); if (sub) sub.hidden = !finde;
+  const ps = D.productos.filter(p => promoActiva(p) && !p.agotado).sort((a, b) => (terminaHoy(b.promo) - terminaHoy(a.promo)) || (!!b.promo.finde - !!a.promo.finde));
+  const finde = ps.some(p => p.promo.finde), ult = ultimoDia(); $("promosT").textContent = ult ? "Último día: ofertas del finde" : finde ? "Ofertas del finde" : "Ofertas";
+  const sub = $("promosS"); if (sub) { sub.hidden = !finde; sub.textContent = ult ? "Terminan hoy a la medianoche" : "Solo hasta el domingo"; }
   $("promosW").hidden = !ps.length; const R = $("promos"); R.textContent = ""; R.className = "rail prods";
   ps.forEach(p => R.append(tarjeta(p, "promo")));
 }
@@ -272,7 +279,7 @@ function combos() {
     const a = el("article", "cmb t-" + (c.tema || temas[n % temas.length]));
     // cabecera
     const top = el("div", "cmb-top");
-    const hd = el("div", "cmb-hd"); hd.append(el("span", "cmb-k", "Combo Luna"), el("h3", null, c.n));
+    const hd = el("div", "cmb-hd"); hd.append(el("span", "cmb-k", terminaHoy(c) ? "Último día · Combo Luna" : "Combo Luna"), el("h3", null, c.n));
     const sh = el("button", "cmb-share"); sh.type = "button"; sh.setAttribute("aria-label", "Compartir combo " + c.n); sh.append(icon("share"));
     sh.onclick = () => { const url = (D.config.url || location.href.split("#")[0]); const t = "Combo " + c.n + " a " + fmt(pr.fin) + " en Despensa Luna, con envío sin cargo en Cardales Chico.";
       Analytics.track("compartir", { tipo: "combo", promo_id: c.id });
@@ -463,8 +470,8 @@ function mensaje(datos) {
   m += "\n\nQuedo a la espera de la confirmación. ¡Gracias!";
   return m;
 }
-function abrirCarrito() { const s = $("sheet"); delete s.dataset.done; pintarCarrito(); s.hidden = false; document.body.style.overflow = "hidden"; setTimeout(() => $("closeSheet").focus(), 30); }
-function cerrarCarrito() { $("sheet").hidden = true; document.body.style.overflow = ""; if ($("sheet").dataset.done) { delete $("sheet").dataset.done; repetir(); } }
+function abrirCarrito() { const s = $("sheet"); delete s.dataset.done; pintarCarrito(); s.hidden = false; document.body.classList.add("carro-abierto"); document.body.style.overflow = "hidden"; setTimeout(() => $("closeSheet").focus(), 30); }
+function cerrarCarrito() { $("sheet").hidden = true; document.body.classList.remove("carro-abierto"); document.body.style.overflow = ""; if ($("sheet").dataset.done) { delete $("sheet").dataset.done; repetir(); } }
 function campo(label, id, tipo, val, attrs) {
   const w = el("div"); const l = el("label", null, label); l.htmlFor = id;
   const i = el(tipo === "textarea" ? "textarea" : "input"); i.id = id; if (tipo !== "textarea") i.type = tipo; i.value = val || "";
@@ -607,23 +614,24 @@ function flechas(id) {
 function popupOfertas() {
   const c = cfg.popup; if (!c || !c.activa) return;
   if (c.hasta && new Date(c.hasta + "T23:59:59-03:00") < new Date()) return;
-  try { if (sessionStorage.getItem("dl_popup_" + (c.hasta || "")) ) return; } catch (e) {}
+  const ult = terminaHoy(c), clave = "dl_popup_" + (ult ? "ultimo_" : "") + (c.hasta || "");
+  try { if (sessionStorage.getItem(clave)) return; } catch (e) {}
   const ps = D.productos.filter(p => promoActiva(p) && !p.agotado && p.promo.finde);
   const rl = relampagoActivo(); const cs = (rl ? [rl] : []).concat(combosActivos.filter(x => x.hasta));
   if (!ps.length && !cs.length) return;
   const fondo = el("div", "pop"); fondo.setAttribute("role", "dialog"); fondo.setAttribute("aria-modal", "true"); fondo.setAttribute("aria-labelledby", "popT");
   const box = el("div", "pop-in");
   const x = el("button", "pop-x"); x.type = "button"; x.setAttribute("aria-label", "Cerrar"); x.textContent = "×";
-  const cerrar = () => { fondo.remove(); document.body.style.overflow = ""; try { sessionStorage.setItem("dl_popup_" + (c.hasta || ""), "1"); } catch (e) {} };
+  const cerrar = () => { fondo.remove(); document.body.style.overflow = ""; try { sessionStorage.setItem(clave, "1"); } catch (e) {} };
   x.onclick = cerrar; fondo.onclick = e => { if (e.target === fondo) cerrar(); };
   document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { cerrar(); document.removeEventListener("keydown", k); } });
-  const h = el("h2", "pop-t", c.titulo || "Ofertas"); h.id = "popT";
+  const h = el("h2", "pop-t", ult ? "Último día de las ofertas del finde" : (c.titulo || "Ofertas")); h.id = "popT";
   const ul = el("ul", "pop-l");
   cs.forEach(cb => { const li = el("li"); const f0 = (cb.items.map(it => P[it.id]).find(q => q && q.img) || {}).img; let ph; if (f0) { ph = el("img"); ph.src = f0; ph.alt = ""; } else ph = el("span", "pop-ph"); li.append(ph, el("span", "pop-n", cb.n + (cb.relampago ? " · ¡Relámpago!" : " (" + cb.sub + ")")), el("b", null, fmt(comboPrecio(cb).fin))); ul.append(li); });
   ps.forEach(p => { const pk = packDe(p); const li = el("li"); if (p.img) { const im = el("img"); im.src = p.img; im.alt = ""; im.loading = "lazy"; li.append(im); } else li.append(el("span", "pop-ph"));
     const t = el("span", "pop-n", p.n); const v = el("b", null, pk ? pk.cant + " por " + fmt(pk.precio) : fmt(precioDe(p))); li.append(t, v); ul.append(li); });
   const b = el("button", "btn btn-red pop-b", "Ver las ofertas"); b.type = "button"; b.onclick = () => { cerrar(); ir("f:ofertas"); Analytics.track("clic_promocion", { promo_id: "popup_finde", tipo: "popup" }); };
-  box.append(x, el("p", "pop-k", "Solo este finde"), h, el("p", "pop-s", c.texto || ""), ul, b);
+  box.append(x, el("p", "pop-k", ult ? "🔥 Terminan hoy" : "Solo este finde"), h, el("p", "pop-s", ult ? "Terminan hoy a la medianoche. Pedí desde la página y te lo llevamos." : (c.texto || "")), ul, b);
   fondo.append(box); document.body.append(fondo); document.body.style.overflow = "hidden"; setTimeout(() => b.focus(), 50);
 }
 function urgente() {
@@ -695,7 +703,8 @@ function resenas() {
 
 /* ---------- tira en movimiento ---------- */
 function tira() {
-  const t = cfg.tira; if (!t || !t.activa || !(t.mensajes || []).length) return;
+  let t = cfg.tira; if (!t || !t.activa || !(t.mensajes || []).length) return;
+  if (ultimoDia()) t = Object.assign({}, t, { mensajes: [{ t: "Último día: ofertas del finde hasta las 00", ic: "🔥" }].concat(t.mensajes) });
   const T = $("tira"), I = $("tiraIn"); I.textContent = "";
   const grupo = (oculto) => {
     const g = el("div", "tira-g"); if (oculto) g.setAttribute("aria-hidden", "true");
@@ -841,7 +850,7 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   Analytics.init(cfg); Analytics.track("visita", { franja: (franjaActual() || {}).necesidad || "ninguna" });
   enlacesFijos(); pintarEstado(); setInterval(pintarEstado, 60000);
   window.addEventListener("popstate", e => { const k = (e.state && e.state.k) || hashAClave(location.hash) || "home"; pasos = (e.state && e.state.n) || 0; if (!$("sheet").hidden) cerrarCarrito(); cerrarMenu(true); ir(k, false, true); });
-  slider(); campanas(); relampago(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra(); setTimeout(popupOfertas, 1200);
+  slider(); campanas(); relampago(); ultimoBanner(); promos(); combos(); necesidades(); rieles(); repetir(); chips(); barraCategorias(); menuCategorias(); tira(); urgente(); resenas(); pintar(); actualizarBarra(); setTimeout(popupOfertas, 1200);
   { const k0 = hashAClave(location.hash); try { history.replaceState({ k: k0 || "home", n: 0 }, "", location.href); } catch (e) {} if (k0) ir(k0, false, true); }
   ["dest", "promos"].forEach(flechas);
 }).catch(fallo);

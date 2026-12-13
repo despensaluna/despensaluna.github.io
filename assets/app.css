@@ -643,3 +643,14 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .card .price s{height:16px;line-height:16px;margin-bottom:2px}
 .card .price:not(:has(s))::before{content:"";display:block;height:18px}
 .card .price .x-pack{display:block;width:max-content;margin:6px 0 0}
+/* último día de ofertas */
+.ult{display:block;width:100%;border:0;cursor:pointer;background:var(--red);color:#fff;text-align:left;font:inherit;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ult-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.ult-f{font-size:26px;line-height:1;flex-shrink:0}
+.ult-t{flex:1;min-width:0}
+.ult-t b{display:block;font:800 18px/1.15 "Bricolage Grotesque",system-ui,sans-serif}
+.ult-t span{display:block;font-size:13.5px;font-weight:600;opacity:.92;line-height:1.35}
+.ult-go{flex-shrink:0;background:var(--yel);color:var(--wine);font-weight:800;font-size:13.5px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+@media(max-width:420px){.ult-go{display:none}.ult-t b{font-size:16.5px}}
+.tag.oferta.ultimo{background:var(--yel);color:var(--wine)}
+.carro-abierto .cartbar{display:none!important}
