@@ -638,3 +638,8 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 @keyframes relk{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion: reduce){.rel-k{animation:none}}
 @media (min-width:760px){.rel-f img{height:150px;max-width:80px}.rel h2{font-size:24px}}
+/* alineación pareja de tarjetas: nombre siempre 2 renglones, precio tachado con lugar reservado */
+.card .nm{min-height:2.8em}
+.card .price s{height:16px;line-height:16px;margin-bottom:2px}
+.card .price:not(:has(s))::before{content:"";display:block;height:18px}
+.card .price .x-pack{display:block;width:max-content;margin:6px 0 0}
