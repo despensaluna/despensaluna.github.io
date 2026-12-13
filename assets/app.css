@@ -221,7 +221,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .cartbar button{pointer-events:auto;width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;cursor:pointer;background:var(--ink);color:#fff;font-weight:800;font-size:16px;min-height:54px;padding:0 18px;border-radius:16px;box-shadow:0 6px 18px rgba(31,23,20,.22)}
 .cb-l{display:flex;align-items:center;gap:10px}
 .cnt{background:var(--yel);color:var(--wine);border-radius:999px;min-width:26px;height:26px;padding:0 7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-.cartbar.pop button{animation:pop .35s ease}
+.cartbar.salta button{animation:pop .35s ease}
 @keyframes pop{40%{transform:scale(1.03)}}
 .toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .toast svg{font-size:18px}

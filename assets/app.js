@@ -175,7 +175,7 @@ function refrescarControles(id) {
 function actualizarBarra(pop) {
   const u = unidades(); $("cartbar").hidden = !u; $("cnt").textContent = u; $("ctot").textContent = fmt(total());
   const b = $("badge"); b.hidden = !u; b.textContent = u;
-  if (pop) { const cb = $("cartbar"); cb.classList.remove("pop"); void cb.offsetWidth; cb.classList.add("pop"); }
+  if (pop) { const cb = $("cartbar"); cb.classList.remove("salta"); void cb.offsetWidth; cb.classList.add("salta"); }
 }
 let tT;
 function toast(msg) {
