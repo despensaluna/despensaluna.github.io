@@ -2796,13 +2796,13 @@
    "id": "bombon-suizo-grido",
    "n": "Bombón suizo Grido",
    "p": "Bombón helado",
-   "precio": 3500,
+   "precio": 2500,
    "c": "helados",
    "img": "img/bombon-suizo-grido.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 3500, "hasta": "2026-12-20", "pack": {"cant": 2, "precio": 6000}},
+   "promo": null,
    "recorte": false
   }
  ],
