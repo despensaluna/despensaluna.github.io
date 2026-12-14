@@ -2789,7 +2789,7 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": {"precio": 2000, "hasta": "2026-12-20"},
+   "promo": null,
    "recorte": false
   },
   {
