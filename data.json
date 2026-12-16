@@ -1821,7 +1821,7 @@
    "img": "img/agua-nestle-225.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
