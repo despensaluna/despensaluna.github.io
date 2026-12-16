@@ -299,7 +299,7 @@
   }
  ],
  "combos": [
-{"id": "relampago-fernet", "n": "Fernet Branca 1 L + Coca-Cola 2,25 L", "sub": "Queda 1 solo", "items": [{"id": "fernet-branca-combo", "q": 1}, {"id": "coca-cola-225", "q": 1}], "descuento": null, "activo": true, "relampago": true},
+{"id": "relampago-fernet", "n": "Fernet Branca 1 L + Coca-Cola 2,25 L", "sub": "Queda 1 solo", "items": [{"id": "fernet-branca-combo", "q": 1}, {"id": "coca-cola-225", "q": 1}], "descuento": null, "activo": false, "relampago": true},
 {"id": "previa-finde", "n": "Previa del finde", "sub": "Brahma + papas Good Show", "items": [{"id": "brahma-lata", "q": 1}, {"id": "good-show-clasica", "q": 1}], "descuento": {"tipo": "monto", "valor": 500}, "activo": true, "hasta": "2026-12-13"},
   {
    "id": "mate",
@@ -1665,7 +1665,7 @@
    "img": "img/coca-cola-225.webp",
    "nuevo": false,
    "destacado": true,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2885,7 +2885,7 @@
   "transicionMs": 500,
   "campanas": [
 {"id": "helados", "activo": true, "orden": -1.5, "desde": "", "hasta": "", "kicker": "Nuevo ingreso", "titulo": "Llegaron helados nuevos", "subtitulo": "Palitos cremosos Grido y bicolor 2 por $2.500", "boton": "Ver helados", "destino": "c:helados", "tema": "oscuro", "alt": "Palitos cremosos Grido crema americana y frutilla a la crema, y palitos de agua bicolor", "img": {"escritorio": "img/banners/helados_d.webp", "celular": "img/banners/helados_m.webp"}},
-{"id": "fernet", "activo": true, "orden": -2, "desde": "", "hasta": "", "kicker": "Oferta relámpago · queda 1", "titulo": "Fernet + Coca $38.000", "subtitulo": "Fernet Branca 1 L + Coca-Cola 2,25 L", "boton": "Lo quiero", "destino": "#relW", "tema": "oscuro", "alt": "Fernet Branca 1 litro y Coca-Cola 2,25 litros", "img": {"escritorio": "img/banners/fernet_d.webp", "celular": "img/banners/fernet_m.webp"}, "combo": "relampago-fernet"},
+{"id": "fernet", "activo": false, "orden": -2, "desde": "", "hasta": "", "kicker": "Oferta relámpago · queda 1", "titulo": "Fernet + Coca $38.000", "subtitulo": "Fernet Branca 1 L + Coca-Cola 2,25 L", "boton": "Lo quiero", "destino": "#relW", "tema": "oscuro", "alt": "Fernet Branca 1 litro y Coca-Cola 2,25 litros", "img": {"escritorio": "img/banners/fernet_d.webp", "celular": "img/banners/fernet_m.webp"}, "combo": "relampago-fernet"},
 {"id": "aquarius", "activo": true, "orden": -1, "desde": "", "hasta": "2026-12-20", "kicker": "Oferta", "titulo": "2 Aquarius por $7.500", "subtitulo": "Manzana o naranja · 2,25 L", "boton": "Ver ofertas", "destino": "f:ofertas", "tema": "oscuro", "alt": "Aquarius manzana y naranja de 2,25 litros", "img": {"escritorio": "img/banners/aquarius_d.webp", "celular": "img/banners/aquarius_m.webp"}},
    {
     "id": "institucional",
