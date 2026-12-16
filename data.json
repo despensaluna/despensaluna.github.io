@@ -2370,7 +2370,8 @@
    "img": "img/pan-lactal-mesa.webp",
    "nuevo": true,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
+   "ingresa": "2026-12-17",
    "promo": null,
    "recorte": false
   },

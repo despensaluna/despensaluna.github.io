@@ -195,7 +195,10 @@ function ultimoBanner() {
   W.onclick = () => { Analytics.track("clic_promocion", { promo_id: "ultimo_dia", tipo: "banner" }); irA("promosW"); };
 }
 function etiqueta(p) {
-  if (p.agotado) return ["sin", "SIN STOCK"];
+  if (p.agotado) { // "ingresa": "AAAA-MM-DD" avisa cuándo vuelve; pasada la fecha queda SIN STOCK
+    const man = new Date(Date.now() + 21 * 3600e3).toISOString().slice(0, 10);
+    return p.ingresa === man ? ["dest", "INGRESA MAÑANA"] : p.ingresa === hoyAR() ? ["dest", "INGRESA HOY"] : ["sin", "SIN STOCK"];
+  }
   if (promoActiva(p)) return terminaHoy(p.promo) ? ["oferta ultimo", "ÚLTIMO DÍA"] : ["oferta", "OFERTA"];
   if (p.nuevo) return ["nuevo", "NUEVO"];
   if (p.destacado) return ["dest", "DESTACADO"];
