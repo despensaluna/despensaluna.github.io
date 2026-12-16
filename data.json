@@ -2780,6 +2780,58 @@
    "recorte": true
   },
   {
+   "id": "palito-crema-americana-grido",
+   "n": "Palito cremoso Grido crema americana",
+   "p": "",
+   "precio": 1800,
+   "c": "helados",
+   "img": "img/palito-crema-americana-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-frutilla-crema-grido",
+   "n": "Palito cremoso Grido frutilla a la crema",
+   "p": "",
+   "precio": 1800,
+   "c": "helados",
+   "img": "img/palito-frutilla-crema-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-limon-grido",
+   "n": "Palito de agua Grido limón",
+   "p": "",
+   "precio": 1700,
+   "c": "helados",
+   "img": "img/palito-limon-grido.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "palito-agua-bicolor",
+   "n": "Palito de agua bicolor",
+   "p": "Naranja-frutilla o frutilla-frambuesa",
+   "precio": 1500,
+   "c": "helados",
+   "img": "img/palito-agua-bicolor.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": {"precio": 1500, "pack": {"cant": 2, "precio": 2500}},
+   "recorte": false
+  },
+  {
    "id": "bombon-escoces-grido",
    "n": "Bombón escocés Grido",
    "p": "Bombón helado",
