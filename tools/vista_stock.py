@@ -19,7 +19,7 @@ prods = {r['id']: r['data'] for r in json.load(open(sys.argv[1]))}
 ventas = [r['data'] for r in json.load(open(sys.argv[2]))]
 d = json.load(open('data.json'))
 cfg = d['config'].setdefault('vista', {})
-fijos = cfg.get('fijos', []); sin_oferta = set(cfg.get('sinOferta', [])); maximo = cfg.get('max', 6)
+fijos = cfg.get('fijos', []); sin_oferta = set(cfg.get('sinOferta', [])) | set(cfg.get('noSugerir', [])); maximo = cfg.get('max', 6)
 AR = datetime.timezone(datetime.timedelta(hours=-3))
 hoy = datetime.datetime.now(AR)
 web10 = {}

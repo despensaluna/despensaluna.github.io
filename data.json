@@ -161,7 +161,12 @@
     "rc-varitas-150",
     "budweiser-lata-473"
    ],
-   "max": 6
+   "max": 6,
+   "noSugerir": [
+    "mayonesa",
+    "medallon-pollo-artico-300",
+    "sprite-225"
+   ]
   }
  },
  "categorias": [
@@ -2165,8 +2170,6 @@
    "agotado": false,
    "promo": {
     "precio": 3500,
-    "hasta": "2026-12-13",
-    "finde": true,
     "pack": {
      "cant": 2,
      "precio": 6500
