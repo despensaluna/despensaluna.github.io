@@ -1093,7 +1093,7 @@
    "img": "img/don-satur-dulce.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1234,7 +1234,7 @@
    "img": "img/vainillas-valente-flow.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -1330,7 +1330,7 @@
    "img": "img/pepas-terepin.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -2564,8 +2564,7 @@
    "img": "img/pan-lactal-mesa.webp",
    "nuevo": true,
    "destacado": false,
-   "agotado": true,
-   "ingresa": "2026-12-17",
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
