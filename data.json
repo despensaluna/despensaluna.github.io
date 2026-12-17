@@ -1105,10 +1105,17 @@
    "c": "galletitas",
    "img": "img/don-satur-salado.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
-   "promo": null,
-   "recorte": false
+   "promo": {
+    "precio": 2100,
+    "pack": {
+     "cant": 2,
+     "precio": 3500
+    }
+   },
+   "recorte": false,
+   "destacadoPrimero": true
   },
   {
    "id": "9-de-oro-clasicos",
