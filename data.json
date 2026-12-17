@@ -1106,7 +1106,7 @@
    "img": "img/don-satur-salado.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
