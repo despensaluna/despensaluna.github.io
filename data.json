@@ -2728,7 +2728,7 @@
    "img": "img/pizza-sibarita-muzza.webp",
    "nuevo": true,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
