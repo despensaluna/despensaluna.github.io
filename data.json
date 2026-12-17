@@ -400,7 +400,7 @@
     }
    ],
    "descuento": null,
-   "activo": false,
+   "activo": true,
    "relampago": true
   },
   {
@@ -1806,7 +1806,7 @@
    "img": "img/coca-cola-225.webp",
    "nuevo": false,
    "destacado": true,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -3184,7 +3184,7 @@
    },
    {
     "id": "fernet",
-    "activo": false,
+    "activo": true,
     "orden": -2,
     "desde": "",
     "hasta": "",
