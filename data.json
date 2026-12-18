@@ -1000,12 +1000,10 @@
    "c": "condimentos",
    "img": "img/mayonesa.webp",
    "nuevo": false,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": false
   },
   {
    "id": "ketchup-natura",
@@ -1578,10 +1576,12 @@
    "c": "lacteos",
    "img": "img/leche-clasica.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "destacadoPrimero": true,
+   "autoVista": true
   },
   {
    "id": "leche-liviana",
@@ -2597,12 +2597,10 @@
    "c": "panaderia",
    "img": "img/grasa-vacuna-esani-500.webp",
    "nuevo": false,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": false
   },
   {
    "id": "medallon-paty-express",
@@ -2638,12 +2636,10 @@
    "c": "congelados",
    "img": "img/medallon-pollo-artico-300.webp",
    "nuevo": true,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": true,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": true
   },
   {
    "id": "papas-mccain-400",
@@ -2654,14 +2650,12 @@
    "img": "img/papas-mccain-400.webp",
    "nuevo": true,
    "ingreso": "2026-12-10",
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": {
     "precio": 4500
    },
-   "recorte": false,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": false
   },
   {
    "id": "salchichas-paty-viena-6",
