@@ -1442,7 +1442,7 @@
    "img": "img/budin-nevares-choco-choco.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
