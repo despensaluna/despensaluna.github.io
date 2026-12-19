@@ -2735,7 +2735,7 @@
    "img": "img/good-show-pimienta.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2813,7 +2813,7 @@
    "img": "img/good-show-cebolla-crema.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2840,7 +2840,7 @@
    "nuevo": true,
    "ingreso": "2026-12-10",
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
