@@ -567,9 +567,13 @@ function enviar() {
   guardarPedido({ codigo, nom, dir, pago, barrio });
   store.set("ultimo", { fecha: Date.now(), items: lineas().map(x => ({ id: x.p.id, q: x.n })) });
   Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length, barrio: barrioId === "otro" ? "otro: " + barrioOtro : barrioId });
-  const w = window.open(url, "_blank", "noopener");
-  if (!w) location.href = url;
+  // el pedido ya quedó anotado: vaciamos el carrito para que no reaparezca al volver a la página
+  Object.keys(cart).forEach(id => delete cart[id]); store.set("cart", cart);
+  D.productos.forEach(p => refrescarControles(p.id)); actualizarBarra();
   pintarEnviado(url);
+  // con "noopener" window.open siempre devuelve null y la página se iba a WhatsApp en la misma pestaña
+  const w = window.open(url, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} } else location.href = url;
 }
 // Anota el pedido en la planilla para descontarlo del stock automáticamente
 function guardarPedido(d) {
@@ -588,10 +592,9 @@ function pintarEnviado(url) {
   d.append(ok, el("h3", null, "Tocá «Enviar» en WhatsApp"),
     el("p", null, "Se abrió WhatsApp con tu pedido escrito. Cuando lo envíes, te respondemos para confirmar disponibilidad y total. Todavía no está confirmado."));
   const a = el("a", "btn btn-green"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.append(icon("wa"), document.createTextNode("Abrir WhatsApp de nuevo"));
-  const nuevo = el("button", "btn btn-ghost", "Empezar un pedido nuevo"); nuevo.style.background = "#fff"; nuevo.style.color = "var(--ink)";
-  nuevo.onclick = () => { Object.keys(cart).forEach(id => delete cart[id]); store.set("cart", cart); D.productos.forEach(p => refrescarControles(p.id)); actualizarBarra(); cerrarCarrito(); irA("top"); };
-  const seguir = el("button", "vaciar", "Volver a la tienda (mantener el pedido)"); seguir.onclick = cerrarCarrito;
-  d.append(a, nuevo, seguir); B.append(d);
+  const nuevo = el("button", "btn btn-ghost", "Volver a la tienda"); nuevo.style.background = "#fff"; nuevo.style.color = "var(--ink)";
+  nuevo.onclick = () => { cerrarCarrito(); irA("top"); };
+  d.append(a, nuevo, el("p", "fine", "Si te olvidaste algo, armá otro pedido y mandalo aparte.")); B.append(d);
 }
 
 /* ---------- flechas para deslizar los rieles ---------- */
