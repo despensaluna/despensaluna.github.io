@@ -3113,7 +3113,7 @@
    "p": "Palito helado",
    "precio": 2000,
    "c": "helados",
-   "img": "img/sombrero-loco-frutilla.webp",
+   "img": "img/sombrero-loco-frutilla.webp?v=2",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
