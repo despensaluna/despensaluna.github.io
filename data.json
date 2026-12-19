@@ -3106,6 +3106,58 @@
    "agotado": false,
    "promo": null,
    "recorte": false
+  },
+  {
+   "id": "sombrero-loco-frutilla",
+   "n": "Sombrero Loco frutilla y crema",
+   "p": "Palito helado",
+   "precio": 2000,
+   "c": "helados",
+   "img": "img/sombrero-loco-frutilla.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "copa-cream-frutilla",
+   "n": "Copa Cream frutilla y crema",
+   "p": "Vasito 118 g",
+   "precio": 3500,
+   "c": "helados",
+   "img": "img/copa-cream-frutilla.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "copa-cream-chocolate",
+   "n": "Copa Cream chocolate y crema",
+   "p": "Vasito 118 g",
+   "precio": 3500,
+   "c": "helados",
+   "img": "img/copa-cream-chocolate.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
+  },
+  {
+   "id": "ecco-chocolate-negro",
+   "n": "Ecco chocolate negro",
+   "p": "Cucurucho",
+   "precio": 3500,
+   "c": "helados",
+   "img": "img/ecco-chocolate-negro.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false
   }
  ],
  "_resenas": "Solo reseñas REALES de clientes y con su permiso. Formato: {\"nombre\": \"Leonel\", \"barrio\": \"Cardales Chico\", \"estrellas\": 5, \"texto\": \"...\", \"fecha\": \"AAAA-MM-DD\"}. Las más nuevas primero.",
