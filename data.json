@@ -2854,7 +2854,7 @@
    "nuevo": true,
    "ingreso": "2026-12-10",
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
