@@ -1839,7 +1839,7 @@
    "img": "img/manaos-lima-225.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2105,7 +2105,7 @@
    "img": "img/heineken-lata-710.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2894,7 +2894,7 @@
    "img": null,
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
