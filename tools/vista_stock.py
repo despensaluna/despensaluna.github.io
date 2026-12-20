@@ -60,6 +60,13 @@ for i in elegidos:
     if not p.get('autoVista'): nuevos.append(p['n'])
     p['destacado'] = True; p['destacadoPrimero'] = True; p['autoVista'] = True
 
+# "Nuevo" dura config.vista.diasNuevo días desde la fecha de ingreso (campo ingreso AAAA-MM-DD)
+dias = cfg.get('diasNuevo', 14); vencidos = []
+for p in d['productos']:
+    if p.get('nuevo') and p.get('ingreso'):
+        try: edad = (hoy.date() - datetime.date.fromisoformat(p['ingreso'])).days
+        except Exception: continue
+        if edad > dias: p['nuevo'] = False; vencidos.append(p['n'])
 json.dump(d, open('data.json', 'w'), ensure_ascii=False, indent=1)
 fmt = lambda n: '$' + f"{int(n):,}".replace(',', '.')
 print('Con más vista ahora:')
@@ -68,6 +75,7 @@ for i in elegidos:
     print(f"  {p['n']}: stock {a.get('stock')}, vendidos {a.get('vendidos', 0)}" + (' (oferta activa)' if promo_activa(p) else ''))
 print('Nuevos en destacados:', ', '.join(nuevos) or 'ninguno')
 print('Salieron de destacados:', ', '.join(sacados) or 'ninguno')
+print('Dejaron de ser "nuevo":', ', '.join(vencidos) or 'ninguno')
 print('Sugerencias de promo (NO aplicadas, las decide Fran):')
 hay = False
 for i in elegidos:

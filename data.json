@@ -167,7 +167,8 @@
     "medallon-pollo-artico-300",
     "pepas-terepin",
     "sprite-225"
-   ]
+   ],
+   "diasNuevo": 14
   }
  },
  "categorias": [
@@ -817,7 +818,7 @@
    "precio": 1500,
    "c": "almacen",
    "img": "img/te-la-virginia-negro-20.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -1464,7 +1465,7 @@
    "precio": 2300,
    "c": "dulces",
    "img": "img/budin-9-de-oro-marmolado.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -1864,7 +1865,7 @@
    "precio": 7000,
    "c": "bebidas",
    "img": "img/sprite-225.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": true,
    "agotado": false,
    "promo": null,
@@ -1892,7 +1893,7 @@
    "precio": 4200,
    "c": "bebidas",
    "img": "img/aquarius-manzana-225.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": {
@@ -1912,7 +1913,7 @@
    "precio": 4200,
    "c": "bebidas",
    "img": "img/aquarius-naranja-225.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": {
@@ -1932,7 +1933,7 @@
    "precio": 4000,
    "c": "bebidas",
    "img": "img/cepita-naranja-995.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -2133,7 +2134,7 @@
    "precio": 3500,
    "c": "cervezas",
    "img": "img/budweiser-lata-473.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -2146,7 +2147,7 @@
    "precio": 4800,
    "c": "cervezas",
    "img": "img/schneider-lata-710.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -2172,7 +2173,7 @@
    "precio": 3500,
    "c": "energizantes",
    "img": "img/speed-lata-473.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": true,
    "destacadoPrimero": true,
    "agotado": false,
@@ -2231,7 +2232,7 @@
    "precio": 3800,
    "c": "cervezas",
    "img": "img/dr-lemon-green-apple.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": true,
    "destacadoPrimero": true,
    "agotado": false,
@@ -2245,7 +2246,7 @@
    "precio": 3500,
    "c": "cervezas",
    "img": "img/dr-lemon-vodka.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": true,
    "destacadoPrimero": true,
    "agotado": false,
@@ -2570,7 +2571,7 @@
    "precio": 5500,
    "c": "panaderia",
    "img": "img/pan-lactal-mesa.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -2635,7 +2636,7 @@
    "precio": 6000,
    "c": "congelados",
    "img": "img/medallon-pollo-artico-300.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -2720,11 +2721,25 @@
    "precio": 16000,
    "c": "congelados",
    "img": "img/pizza-sibarita-muzza.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": true,
    "promo": null,
    "recorte": false
+  },
+  {
+   "id": "pizza-roxy-muzza",
+   "n": "Pizza The Roxy mozzarella",
+   "p": "550 g",
+   "precio": 8000,
+   "c": "congelados",
+   "img": "img/pizza-roxy-muzza.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-19"
   },
   {
    "id": "good-show-pimienta",
@@ -2949,7 +2964,7 @@
    "precio": 2000,
    "c": "helados",
    "img": "img/palito-bombon-grido-ddl.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": {
@@ -2990,7 +3005,7 @@
    "precio": 1700,
    "c": "helados",
    "img": "img/palito-naranja-grido.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": {
@@ -3015,7 +3030,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-16"
   },
   {
    "id": "palito-frutilla-crema-grido",
@@ -3028,7 +3044,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-16"
   },
   {
    "id": "palito-limon-grido",
@@ -3041,7 +3058,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-16"
   },
   {
    "id": "palito-bicolor-naranja-frutilla",
@@ -3060,7 +3078,8 @@
      "precio": 2500
     }
    },
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-16"
   },
   {
    "id": "palito-bicolor-frutilla-frambuesa",
@@ -3079,7 +3098,8 @@
      "precio": 2500
     }
    },
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-16"
   },
   {
    "id": "bombon-escoces-grido",
@@ -3088,7 +3108,7 @@
    "precio": 3500,
    "c": "helados",
    "img": "img/bombon-escoces-grido.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -3101,7 +3121,7 @@
    "precio": 3500,
    "c": "helados",
    "img": "img/bombon-suizo-grido.webp",
-   "nuevo": true,
+   "nuevo": false,
    "destacado": false,
    "agotado": false,
    "promo": null,
@@ -3117,8 +3137,15 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
-   "recorte": false
+   "promo": {
+    "precio": 2000,
+    "pack": {
+     "cant": 2,
+     "precio": 3500
+    }
+   },
+   "recorte": false,
+   "ingreso": "2026-12-19"
   },
   {
    "id": "copa-cream-frutilla",
@@ -3131,7 +3158,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-19"
   },
   {
    "id": "copa-cream-chocolate",
@@ -3144,7 +3172,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-19"
   },
   {
    "id": "ecco-chocolate-negro",
@@ -3157,7 +3186,8 @@
    "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false
+   "recorte": false,
+   "ingreso": "2026-12-19"
   }
  ],
  "_resenas": "Solo reseñas REALES de clientes y con su permiso. Formato: {\"nombre\": \"Leonel\", \"barrio\": \"Cardales Chico\", \"estrellas\": 5, \"texto\": \"...\", \"fecha\": \"AAAA-MM-DD\"}. Las más nuevas primero.",
