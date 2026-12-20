@@ -400,7 +400,7 @@
     }
    ],
    "descuento": null,
-   "activo": true,
+   "activo": false,
    "relampago": true
   },
   {
@@ -1800,7 +1800,7 @@
    "img": "img/fernet-branca.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "soloCombo": true
   },
@@ -3241,7 +3241,7 @@
     "primero": "institucional"
    }
   ],
-  "fijo": "fernet",
+  "fijo": null,
   "segundo": "helados",
   "autoplayMs": 6000,
   "transicionMs": 500,
@@ -3266,7 +3266,7 @@
    },
    {
     "id": "fernet",
-    "activo": true,
+    "activo": false,
     "orden": -2,
     "desde": "",
     "hasta": "",
