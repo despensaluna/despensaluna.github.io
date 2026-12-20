@@ -58,13 +58,11 @@
   "extendido": {
    "activa": true,
    "noches": [
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-13"
+    "2026-12-19"
    ],
    "cierra": "01:30",
    "titulo": "Horario extendido: hasta la 1:30",
-   "texto": "Este finde. Pedí desde la página y te lo llevamos."
+   "texto": "Esta noche. Pedí desde la página y te lo llevamos."
   },
   "pausa": {
    "activa": false,
