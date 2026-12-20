@@ -1768,13 +1768,13 @@
   {
    "id": "coca-500",
    "n": "Coca-Cola",
-   "p": "500 ml",
+   "p": "600 ml",
    "precio": 2600,
    "c": "bebidas",
    "img": "img/coca-500.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2079,7 +2079,7 @@
    "img": "img/quilmes-lata.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
