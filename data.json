@@ -1426,7 +1426,7 @@
    "img": "img/budin-buon-natale-marmolado.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -1465,7 +1465,7 @@
    "img": "img/budin-9-de-oro-marmolado.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
