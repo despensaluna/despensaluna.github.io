@@ -65,7 +65,7 @@
    "texto": "Esta noche. Pedí desde la página y te lo llevamos."
   },
   "pausa": {
-   "activa": true,
+   "activa": false,
    "titulo": "Cerrado: estamos reabasteciendo",
    "texto": "Volvemos en un rato con todo. Podés hacer tu pedido igual: queda pendiente y te lo confirmamos apenas abramos."
   },
