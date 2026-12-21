@@ -745,12 +745,12 @@
  ],
  "productos": [
   {
-   "id": "powerade-mountain-blast-15",
-   "n": "Powerade Mountain Blast",
-   "p": "1,5 L",
-   "precio": 4000,
-   "c": "bebidas",
-   "img": null,
+   "id": "carbon-lena-4kg",
+   "n": "Carbón de leña",
+   "p": "Quebracho blanco · 4 kg",
+   "precio": 7500,
+   "c": "almacen",
+   "img": "img/carbon-lena-4kg.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
