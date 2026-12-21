@@ -1450,7 +1450,7 @@
    "img": "img/budin-9-de-oro-chocolate.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -1463,7 +1463,7 @@
    "img": "img/budin-9-de-oro-marmolado.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2042,7 +2042,7 @@
    "img": "img/agua-manaos-6l.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -2141,7 +2141,7 @@
    "img": "img/heineken-lata-710.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
