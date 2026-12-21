@@ -326,7 +326,17 @@ function necesidades() {
     N.append(b);
   });
 }
+function navidadActiva() { const n = cfg.navidad; return !!(n && n.activa && (!n.hasta || hoyAR() <= n.hasta)); }
+function navidad() {
+  const W = $("navW"), on = navidadActiva();
+  document.documentElement.classList.toggle("navidad", on);
+  if (!on) { W.hidden = true; return; }
+  const n = cfg.navidad, ps = (n.ids || []).map(id => P[id]).filter(p => p && !p.agotado && !p.soloCombo);
+  if (n.titulo) $("navT").textContent = n.titulo; if (n.k) $("navK").textContent = n.k;
+  W.hidden = !ps.length; const R = $("navR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "navidad")));
+}
 function rieles() {
+  navidad();
   const f = franjaActual();
   let dest = D.productos.filter(p => p.destacado && !p.agotado).sort((a, b) => (!!b.destacadoPrimero - !!a.destacadoPrimero) || (!!b.img - !!a.img));
   if (f) { const nd = D.necesidades.find(n => n.id === f.necesidad); if (nd) { const ids = new Set(productosNecesidad(nd).map(p => p.id)); dest = dest.sort((a, b) => ids.has(b.id) - ids.has(a.id)); } }

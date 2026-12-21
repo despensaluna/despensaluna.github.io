@@ -167,6 +167,19 @@
     "sprite-225"
    ],
    "diasNuevo": 14
+  },
+  "navidad": {
+   "activa": true,
+   "hasta": "2026-12-25",
+   "titulo": "Navidad",
+   "k": "Para la mesa del 24",
+   "ids": [
+    "pan-dulce-nevares-frutas",
+    "espumante-alvear-rosado",
+    "sidra-del-valle-720",
+    "budin-buon-natale-frutas",
+    "budin-buon-natale-vainilla"
+   ]
   }
  },
  "categorias": [
