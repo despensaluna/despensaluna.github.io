@@ -3391,11 +3391,33 @@
     "primero": "institucional"
    }
   ],
-  "fijo": null,
+  "fijo": "navidad",
   "segundo": "helados",
   "autoplayMs": 6000,
   "transicionMs": 500,
   "campanas": [
+   {
+    "id": "navidad",
+    "activo": true,
+    "orden": -3,
+    "desde": "",
+    "hasta": "2026-12-25",
+    "kicker": "Navidad en Despensa Luna",
+    "titulo": "Todo para la mesa del 24",
+    "subtitulo": "Pan dulce, sidra, espumante y budines navideños",
+    "boton": "Ver Navidad",
+    "destino": "#navW",
+    "tema": "oscuro",
+    "alt": "Pan dulce Nevares con frutas, espumante Federico de Alvear rosado, sidra Del Valle y budín Buon Natale",
+    "img": {
+     "escritorio": "img/banners/navidad_d.webp",
+     "celular": "img/banners/navidad_m.webp"
+    },
+    "precio": {
+     "producto": "pan-dulce-nevares-frutas",
+     "texto": "Pan dulce Nevares"
+    }
+   },
    {
     "id": "helados",
     "activo": true,

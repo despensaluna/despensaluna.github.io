@@ -1,0 +1,149 @@
+/* =========================================================
+   Despensa Luna · Navidad de verano (campaña temporal)
+   Todo está bajo .navidad (clase que app.js pone en <html> mientras
+   config.navidad esté activa). Sin la clase, nada de esto se ve.
+   ========================================================= */
+.xm{display:none}
+.navidad .xm{display:block}
+.navidad img.xm,.navidad .xm img{user-select:none;-webkit-user-drag:none;max-width:none}
+.navidad .xm,.navidad .xm *{pointer-events:none}
+
+:root{
+  --xm-pino:#145C31;--xm-pino-d:#0B3D20;--xm-pino-l:#1F7A43;
+  --xm-oro:#E8B84A;--xm-oro-l:#FFE7A3;--xm-oro-d:#B8862B;
+  --xm-rojo:#C8382E;
+  --xm-gh:30px; /* alto de la guirnalda */
+}
+@media(max-width:640px){:root{--xm-gh:26px}}
+
+/* ---------- guirnalda reutilizable (verde + luces en dos capas que titilan) ---------- */
+.navidad .xm-guir{position:absolute;left:0;right:0;height:var(--xm-gh);z-index:4;
+  background:url(../img/navidad/guirnalda.svg) repeat-x 0 0/calc(var(--xm-gh) * 320 / 46) var(--xm-gh);
+  filter:drop-shadow(0 2px 2px rgba(20,10,5,.25))}
+.navidad .xm-guir i{position:absolute;inset:0;background-repeat:repeat-x;background-position:0 0;background-size:calc(var(--xm-gh) * 320 / 46) var(--xm-gh);will-change:opacity}
+.navidad .xm-la{background-image:url(../img/navidad/luces-a.svg);animation:xm-tit 2.8s ease-in-out infinite}
+.navidad .xm-lb{background-image:url(../img/navidad/luces-b.svg);animation:xm-tit 2.8s ease-in-out -1.4s infinite}
+@keyframes xm-tit{0%,100%{opacity:1}50%{opacity:.28}}
+
+/* ---------- 1. Tira superior y encabezado ---------- */
+.navidad .tira{background:linear-gradient(90deg,var(--xm-pino-d),var(--xm-pino) 50%,var(--xm-pino-d))}
+.navidad .tira-m:nth-child(4n+1) b{color:var(--xm-oro-l)}
+.navidad .tira-sep{background:var(--xm-oro)}
+.navidad .top{box-shadow:inset 0 -2px 0 rgba(232,184,74,.55)}
+.navidad .xm-guir-top{top:calc(100% - 7px)}
+/* espacio para que la guirnalda no tape el buscador ni el carrusel */
+.navidad .hero{padding-top:24px}
+.navidad .bar{padding-top:22px}
+/* gorrito en el logo */
+.xm-gorro{display:none}
+.navidad .xm-gorro{display:inline}
+
+/* ---------- 2. Hero: marco dorado, ramitas y destellos ---------- */
+.navidad .hero{position:relative}
+.navidad .xm-marco{position:absolute;inset:0;z-index:2;border-radius:inherit;
+  box-shadow:inset 0 0 0 2px rgba(232,184,74,.85),inset 0 0 0 5px rgba(255,231,163,.18),inset 0 0 28px rgba(255,200,90,.18)}
+.navidad .slider{box-shadow:0 8px 24px rgba(20,60,30,.18)}
+.navidad .xm-ram{position:absolute;z-index:5;width:150px;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.navidad .xm-ram-r{top:6px;right:-18px;transform:scaleX(-1);transform-origin:50% 0;animation:xm-mece-r 7s ease-in-out infinite}
+.navidad .xm-ram-l{left:-18px;top:6px;width:110px;animation:xm-mece 8s ease-in-out -2s infinite}
+@keyframes xm-mece{0%,100%{rotate:0deg}50%{rotate:1.6deg}}
+@keyframes xm-mece-r{0%,100%{rotate:0deg}50%{rotate:-1.6deg}}
+@media(max-width:640px){
+  .navidad .xm-ram-r{width:82px;right:-6px;top:12px}
+  .navidad .xm-ram-l{display:none}
+}
+@media(min-width:1180px){.navidad .xm-ram-l{left:-58px;width:140px}.navidad .xm-ram-r{right:-60px;width:180px}}
+.navidad .xm-hero-d{position:absolute;inset:24px 0 auto;height:0;z-index:5}
+.navidad .xm-d{position:absolute;width:18px;height:18px;opacity:0;animation:xm-dest 4.5s ease-in-out infinite}
+.navidad .xm-hero-d .xm-d1{right:16%;top:10px;animation-delay:.2s}
+.navidad .xm-hero-d .xm-d2{right:38%;top:30px;width:13px;height:13px;animation-delay:1.7s}
+.navidad .xm-hero-d .xm-d3{right:6%;top:118px;width:15px;height:15px;animation-delay:3.1s}
+@keyframes xm-dest{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(25deg)}60%{opacity:.9}}
+/* beneficios con acento festivo */
+.navidad .perks li{border-color:rgba(232,184,74,.55)}
+.navidad .perks svg{color:var(--xm-pino-l)}
+
+/* ---------- 3. Ofertas de Navidad ---------- */
+.navidad #promosW .sec-h{align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px 10px;position:relative;padding-bottom:10px}
+.navidad #promosW .sec-h::after{content:"";position:absolute;left:0;bottom:0;width:min(260px,60%);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--xm-rojo),var(--xm-oro) 55%,transparent)}
+.navidad #promosW .sec-h h2::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.3em;vertical-align:-.12em;background:url(../img/navidad/estrella.svg) center/contain no-repeat}
+.navidad .xm-pill{display:inline-flex;align-items:center;gap:5px;align-self:center;
+  font:800 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+  padding:6px 11px 6px 6px;border-radius:999px;
+  background:linear-gradient(100deg,var(--xm-pino-d) 0%,var(--xm-pino-l) 45%,#3E9A5C 50%,var(--xm-pino-l) 55%,var(--xm-pino-d) 100%) 0 0/250% 100%;
+  box-shadow:inset 0 0 0 1.5px rgba(232,184,74,.8);animation:xm-brillo 6s ease-in-out infinite}
+.navidad .xm-pill img{width:20px;height:auto;margin:-3px 0}
+@keyframes xm-brillo{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+.navidad .card .tag.oferta{box-shadow:0 0 0 1.5px var(--xm-oro),0 2px 6px rgba(150,40,20,.25)}
+.navidad .card .tag.oferta::after{content:"";display:inline-block;width:9px;height:9px;margin-left:4px;vertical-align:-1px;background:url(../img/navidad/estrella.svg) center/contain no-repeat}
+.navidad .card .tag.nuevo{box-shadow:0 0 0 1.5px rgba(184,134,43,.6)}
+
+/* ---------- 4. Sección Navidad ---------- */
+.navidad .nav-in{padding-top:calc(var(--xm-gh) + 4px);
+  background:radial-gradient(60% 110% at 92% 0%,rgba(255,214,110,.32),transparent 60%),radial-gradient(50% 80% at 0% 100%,rgba(255,200,90,.12),transparent 70%),linear-gradient(135deg,var(--xm-pino-l) 0%,var(--xm-pino) 55%,var(--xm-pino-d) 100%);
+  box-shadow:0 12px 28px rgba(11,61,32,.32),inset 0 0 0 2px rgba(232,184,74,.55)}
+.navidad .xm-guir-sec{top:-6px}
+.navidad .nav-ic{display:block;width:46px;height:46px;flex-shrink:0}
+.navidad .nav-ic img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.navidad .nav-k{color:var(--xm-oro-l)}
+.navidad .nav-in h2{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.navidad .xm-sec-d{position:absolute;inset:0;z-index:0}
+.navidad .xm-sec-d .xm-d1{left:38%;top:44px}
+.navidad .xm-sec-d .xm-d2{left:64%;top:58px;width:12px;height:12px;animation-delay:1.2s}
+.navidad .xm-sec-d .xm-d3{left:24%;top:70px;width:11px;height:11px;animation-delay:2.4s}
+.navidad .xm-sec-d .xm-d4{left:82%;top:40px;width:14px;height:14px;animation-delay:3.4s}
+@media(max-width:520px){.navidad .xm-sec-d .xm-d3,.navidad .xm-sec-d .xm-d1{display:none}}
+.navidad .nav-in .sec-h,.navidad .nav-in .rail{position:relative;z-index:1}
+
+/* ---------- 5. Destacados y Nuevos ---------- */
+.navidad .dest-in{padding-top:calc(var(--xm-gh) + 2px);box-shadow:inset 0 0 0 2px rgba(232,184,74,.45)}
+@media(min-width:760px){.navidad .dest-in{padding-top:calc(var(--xm-gh) + 8px)}}
+.navidad .nue-in{box-shadow:inset 0 0 0 2px rgba(184,134,43,.35)}
+.navidad .xm-bolas{position:absolute;top:0;right:132px;height:0;z-index:0}
+.navidad .xm-bolas img{position:absolute;top:-6px;width:22px;height:auto;transform-origin:50% 0;animation:xm-pend 5s ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(90,40,0,.25))}
+.navidad .xm-bolas .xm-b1{right:0;height:62px;width:auto}
+.navidad .xm-bolas .xm-b2{right:34px;height:46px;width:auto;animation-delay:-1.6s}
+.navidad .xm-bolas .xm-b3{right:66px;height:56px;width:auto;animation-delay:-3.1s}
+@keyframes xm-pend{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:700px){.navidad .xm-bolas{display:none}}
+@media(max-width:350px){.navidad .xm-pill{font-size:0;gap:0;padding:4px}}
+.navidad .nue-in .sec-h,.navidad .nue-in #nuevos{position:relative;z-index:1}
+
+/* ---------- 6. Combos y separadores del catálogo ---------- */
+.navidad .xm-est{display:inline-block;width:.8em;height:.8em;margin-left:.3em;vertical-align:-.04em;animation:xm-gira 9s ease-in-out infinite}
+@keyframes xm-gira{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}
+/* entre categorías: una tira de lucecitas en lugar de la línea punteada */
+.navidad .cat-sec.con-h+.cat-sec.con-h{border-top:0;position:relative}
+.navidad .cat-sec.con-h+.cat-sec.con-h::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;
+  background:
+    radial-gradient(circle,#E0402F 0 2.3px,transparent 3px) 0 50%/48px 8px repeat-x,
+    radial-gradient(circle,var(--xm-oro) 0 2.3px,transparent 3px) 16px 50%/48px 8px repeat-x,
+    radial-gradient(circle,#2B9447 0 2.3px,transparent 3px) 32px 50%/48px 8px repeat-x,
+    linear-gradient(rgba(20,92,49,.35),rgba(20,92,49,.35)) 0 50%/100% 1px no-repeat;opacity:.75}
+.navidad .cs-h{border-left-color:var(--xm-pino-l)}
+
+/* ---------- 7. Botón del pedido ---------- */
+.navidad .cartbar button{position:relative;box-shadow:0 6px 18px rgba(31,23,20,.22),inset 0 0 0 1.5px rgba(232,184,74,.55)}
+.navidad .xm-mono{position:absolute;left:-10px;top:-12px;width:38px;height:auto;rotate:-14deg;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+
+/* ---------- 8. Pie ---------- */
+.navidad .foot{position:relative;margin-top:44px;padding-top:calc(var(--xm-gh) - 4px);
+  background:radial-gradient(60% 140% at 50% 0%,rgba(255,200,90,.16),transparent 70%),var(--wine)}
+.navidad .xm-guir-foot{top:-8px}
+.navidad .xm-foot-msg{position:relative;display:flex !important;align-items:center;gap:14px;max-width:1120px;margin:0 auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) 4px;color:#fff}
+.navidad .xm-corona{width:58px;height:58px;flex-shrink:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.navidad .xm-foot-msg b{display:block;font-family:var(--display);font-size:22px;line-height:1.1;color:var(--xm-oro-l)}
+.navidad .xm-foot-msg span{display:block;font-size:13.5px;opacity:.88;margin-top:3px;max-width:52ch}
+.navidad .xm-foot-msg .xm-d{width:14px;height:14px}
+.navidad .xm-foot-msg .xm-d1{right:8%;top:16px}
+.navidad .xm-foot-msg .xm-d2{right:22%;top:40px;width:10px;height:10px;animation-delay:1.5s}
+.navidad .xm-foot-msg .xm-d3{right:3%;top:52px;width:11px;height:11px;animation-delay:2.8s}
+.navidad .foot-in{border-top:1px solid rgba(232,184,74,.28)}
+
+/* ---------- accesibilidad y rendimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .navidad .xm-la,.navidad .xm-lb,.navidad .xm-ram,.navidad .xm-bolas img,.navidad .xm-pill,.navidad .xm-est{animation:none}
+  .navidad .xm-d{animation:none;opacity:.8}
+}
+@media print{.xm{display:none!important}}
