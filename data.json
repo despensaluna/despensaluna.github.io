@@ -1515,7 +1515,7 @@
    "id": "jamon-cabana-100g",
    "n": "Jamón cocido",
    "p": "Cabaña Antonativa · en fetas finitas",
-   "precio": 1500,
+   "precio": 1900,
    "c": "fiambreria",
    "img": "img/jamon-cabana-100g.webp",
    "nuevo": false,
@@ -1528,6 +1528,44 @@
     "paso": 50,
     "minimo": 100
    }
+  },
+  {
+   "id": "salame-milan-100g",
+   "n": "Salame Milán",
+   "p": "Cortado en el momento",
+   "precio": 2700,
+   "c": "fiambreria",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   },
+   "ingreso": "2026-12-21"
+  },
+  {
+   "id": "mortadela-bierzo-100g",
+   "n": "Mortadela",
+   "p": "Bierzo · cortada en el momento",
+   "precio": 1600,
+   "c": "fiambreria",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "peso": {
+    "unidad": 100,
+    "paso": 50,
+    "minimo": 100
+   },
+   "ingreso": "2026-12-21"
   },
   {
    "id": "oregano-cuyaires-100g",
@@ -1551,7 +1589,7 @@
    "id": "queso-tybo-pinasco-100g",
    "n": "Queso tybo",
    "p": "Pinasco · cortado en el momento",
-   "precio": 1900,
+   "precio": 2000,
    "c": "fiambreria",
    "img": "img/queso-tybo-pinasco-100g.webp",
    "nuevo": false,
