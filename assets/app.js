@@ -333,7 +333,7 @@ function navidad() {
   if (!on) { W.hidden = true; return; }
   const n = cfg.navidad, ps = (n.ids || []).map(id => P[id]).filter(p => p && !p.agotado && !p.soloCombo);
   if (n.titulo) $("navT").textContent = n.titulo; if (n.k) $("navK").textContent = n.k;
-  W.hidden = !ps.length; const R = $("navR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "navidad")));
+  W.hidden = !ps.length; const R = $("navR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "navidad"))); flechas("navR");
 }
 function rieles() {
   navidad();

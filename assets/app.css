@@ -690,3 +690,9 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .nav-in h2{font-size:26px;color:#fff;line-height:1}
 .nav-in .rail{margin:0;padding:2px 16px 8px;scroll-padding:0 16px}
 .nav-in .card{border:0;box-shadow:0 6px 16px rgba(0,0,0,.25);color:var(--ink)}
+
+.dest-more,.nav-more{margin-left:auto}
+.nav-in .sec-h{align-items:center;flex-wrap:nowrap}
+.nav-in .rnav-b{background:rgba(255,255,255,.95);border-color:transparent;color:var(--ink)}
+@media(max-width:520px){.nav-in .rnav{display:none}}
+@media(min-width:960px){.nav-in .rail.prods{grid-auto-columns:calc((100% - 32px - 50px)/6)}}
