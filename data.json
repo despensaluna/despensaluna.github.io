@@ -1201,12 +1201,10 @@
    "c": "galletitas",
    "img": "img/terrabusi-chocolate.webp",
    "nuevo": false,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": false
   },
   {
    "id": "terrabusi-variedad",
