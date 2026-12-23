@@ -2448,7 +2448,7 @@
    "img": "img/lavandina-querubin.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
