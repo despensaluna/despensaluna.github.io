@@ -45,15 +45,15 @@
   box-shadow:inset 0 0 0 2px rgba(232,184,74,.85),inset 0 0 0 5px rgba(255,231,163,.18),inset 0 0 28px rgba(255,200,90,.18)}
 .navidad .slider{box-shadow:0 8px 24px rgba(20,60,30,.18)}
 .navidad .xm-ram{position:absolute;z-index:5;width:150px;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
-.navidad .xm-ram-r{top:6px;right:-18px;transform:scaleX(-1);transform-origin:50% 0;animation:xm-mece-r 7s ease-in-out infinite}
-.navidad .xm-ram-l{left:-18px;top:6px;width:110px;animation:xm-mece 8s ease-in-out -2s infinite}
+.navidad .xm-ram-r{top:6px;right:calc(4px - min(64px, max(0px, (100vw - 1120px) / 2 - 6px)));transform:scaleX(-1);transform-origin:50% 0;animation:xm-mece-r 7s ease-in-out infinite}
+.navidad .xm-ram-l{left:calc(4px - min(64px, max(0px, (100vw - 1120px) / 2 - 6px)));top:6px;width:110px;animation:xm-mece 8s ease-in-out -2s infinite}
 @keyframes xm-mece{0%,100%{rotate:0deg}50%{rotate:1.6deg}}
 @keyframes xm-mece-r{0%,100%{rotate:0deg}50%{rotate:-1.6deg}}
 @media(max-width:640px){
-  .navidad .xm-ram-r{width:82px;right:-6px;top:12px}
+  .navidad .xm-ram-r{width:82px;top:12px}
   .navidad .xm-ram-l{display:none}
 }
-@media(min-width:1180px){.navidad .xm-ram-l{left:-58px;width:140px}.navidad .xm-ram-r{right:-60px;width:180px}}
+@media(min-width:1180px){.navidad .xm-ram-l{width:140px}.navidad .xm-ram-r{width:180px}}
 .navidad .xm-hero-d{position:absolute;inset:24px 0 auto;height:0;z-index:5}
 .navidad .xm-d{position:absolute;width:18px;height:18px;opacity:0;animation:xm-dest 4.5s ease-in-out infinite}
 .navidad .xm-hero-d .xm-d1{right:16%;top:10px;animation-delay:.2s}
