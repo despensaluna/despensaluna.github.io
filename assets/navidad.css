@@ -7,6 +7,7 @@
 .navidad .xm{display:block}
 .navidad img.xm,.navidad .xm img{user-select:none;-webkit-user-drag:none;max-width:none}
 .navidad .xm,.navidad .xm *{pointer-events:none}
+.navidad body{overflow-x:clip} /* las ramitas del hero no generan scroll horizontal */
 
 :root{
   --xm-pino:#145C31;--xm-pino-d:#0B3D20;--xm-pino-l:#1F7A43;
