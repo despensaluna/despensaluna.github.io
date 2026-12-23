@@ -2937,7 +2937,7 @@
    "img": "img/chisito-good-show.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2950,7 +2950,7 @@
    "img": "img/batata-good-show.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
@@ -2963,7 +2963,7 @@
    "img": "img/good-show-picante.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
