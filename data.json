@@ -817,6 +817,34 @@
  ],
  "productos": [
   {
+   "id": "good-show-corte-americano",
+   "n": "Papas Good Show corte americano",
+   "p": "63 g",
+   "precio": 2200,
+   "c": "snacks",
+   "img": "img/good-show-corte-americano.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
+  {
+   "id": "good-show-jamon-serrano",
+   "n": "Papas Good Show jamón serrano",
+   "p": "83 g",
+   "precio": 2200,
+   "c": "snacks",
+   "img": "img/good-show-jamon-serrano.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
+  {
    "id": "vodka-skyy",
    "n": "Vodka Skyy",
    "p": "Jungle, Cosmic o Apricot",
@@ -3026,7 +3054,7 @@
    "img": "img/papas-asado-criollo.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -3132,7 +3160,7 @@
    "nuevo": true,
    "ingreso": "2026-12-10",
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
@@ -3146,7 +3174,7 @@
    "nuevo": true,
    "ingreso": "2026-12-10",
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": false
   },
