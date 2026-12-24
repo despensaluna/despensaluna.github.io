@@ -402,8 +402,8 @@
  "combos": [
   {
    "id": "relampago-fernet",
-   "n": "Fernet Branca 1 L + Coca-Cola 2,25 L",
-   "sub": "Queda 1 solo",
+   "n": "Fernet + Coca",
+   "sub": "Fernet Branca 1 L y Coca-Cola 2,25 L",
    "items": [
     {
      "id": "fernet-branca-combo",
@@ -414,9 +414,76 @@
      "q": 1
     }
    ],
-   "descuento": null,
-   "activo": false,
-   "relampago": true
+   "descuento": {
+    "tipo": "monto",
+    "valor": 2000
+   },
+   "activo": true,
+   "relampago": false,
+   "hasta": "2026-12-31"
+  },
+  {
+   "id": "skyy-sprite",
+   "n": "Skyy + Sprite",
+   "sub": "Vodka Skyy y Sprite 2,25 L",
+   "items": [
+    {
+     "id": "vodka-skyy",
+     "q": 1
+    },
+    {
+     "id": "sprite-225",
+     "q": 1
+    }
+   ],
+   "descuento": {
+    "tipo": "monto",
+    "valor": 1000
+   },
+   "activo": true,
+   "hasta": "2026-12-31"
+  },
+  {
+   "id": "skyy-baggio",
+   "n": "Skyy + Baggio",
+   "sub": "Vodka Skyy y Baggio Pronto multifruta 1 L",
+   "items": [
+    {
+     "id": "vodka-skyy",
+     "q": 1
+    },
+    {
+     "id": "baggio-pronto-multifruta-1l",
+     "q": 1
+    }
+   ],
+   "descuento": {
+    "tipo": "monto",
+    "valor": 1300
+   },
+   "activo": true,
+   "hasta": "2026-12-31"
+  },
+  {
+   "id": "skyy-cepita",
+   "n": "Skyy + Cepita",
+   "sub": "Vodka Skyy y Cepita naranja 995 cc",
+   "items": [
+    {
+     "id": "vodka-skyy",
+     "q": 1
+    },
+    {
+     "id": "cepita-naranja-995",
+     "q": 1
+    }
+   ],
+   "descuento": {
+    "tipo": "monto",
+    "valor": 1400
+   },
+   "activo": true,
+   "hasta": "2026-12-31"
   },
   {
    "id": "previa-finde",
@@ -744,6 +811,20 @@
   }
  ],
  "productos": [
+  {
+   "id": "vodka-skyy",
+   "n": "Vodka Skyy saborizado",
+   "p": "Sabores varios",
+   "precio": 14000,
+   "c": "bebidas",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
   {
    "id": "agua-placer-pomelo",
    "n": "Agua saborizada Placer pomelo",
@@ -2018,14 +2099,13 @@
    "id": "fernet-branca-combo",
    "n": "Fernet Branca",
    "p": "1 L",
-   "precio": 34400,
+   "precio": 29000,
    "c": "bebidas",
    "img": "img/fernet-branca.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
-   "promo": null,
-   "soloCombo": true
+   "agotado": false,
+   "promo": null
   },
   {
    "id": "coca-cola-225",
