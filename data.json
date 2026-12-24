@@ -745,6 +745,34 @@
  ],
  "productos": [
   {
+   "id": "agua-placer-pomelo",
+   "n": "Agua saborizada Placer pomelo",
+   "p": "1,5 L",
+   "precio": 2800,
+   "c": "bebidas",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
+  {
+   "id": "monster-mango-loco",
+   "n": "Monster Mango Loco",
+   "p": "Lata 473 ml",
+   "precio": 5000,
+   "c": "energizantes",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
+  {
    "id": "carbon-lena-4kg",
    "n": "Carbón de leña",
    "p": "Quebracho blanco · 4 kg",
@@ -2140,7 +2168,7 @@
    "img": "img/agua-placer-pera.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
