@@ -2034,7 +2034,7 @@
    "img": "img/manaos-lima-225.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
@@ -2324,7 +2324,7 @@
    "img": "img/monster.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
