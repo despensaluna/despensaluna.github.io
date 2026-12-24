@@ -330,6 +330,10 @@ function navidadActiva() { const n = cfg.navidad; return !!(n && n.activa && (!n
 function navidad() {
   const W = $("navW"), on = navidadActiva();
   document.documentElement.classList.toggle("navidad", on);
+  const CW = $("combosW"), CT = $("combosT"), CP = CW && CW.querySelector(".sec-h p");
+  if (CT && !CT.dataset.base) { CT.dataset.base = CT.firstChild.textContent; if (CP) CP.dataset.base = CP.textContent; }
+  if (on && CW) { W.after(CW); CT.firstChild.textContent = "Ofertas navideñas"; if (CP) CP.textContent = "Combos para las fiestas, con ahorro de verdad"; }
+  else if (CT && CT.dataset.base) { CT.firstChild.textContent = CT.dataset.base; if (CP) CP.textContent = CP.dataset.base; }
   if (!on) { W.hidden = true; return; }
   const n = cfg.navidad, ps = (n.ids || []).map(id => P[id]).filter(p => p && !p.agotado && !p.soloCombo);
   if (n.titulo) $("navT").textContent = n.titulo; if (n.k) $("navK").textContent = n.k;
@@ -399,6 +403,7 @@ function ir(k, sinScroll, desdeHistorial) {
 function irA(id) { const e = $(id); if (!e) return; if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else e.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function seccionGrid(titulo, ps, origen, cat) {
   const s = el("div", "cat-sec" + (titulo ? " con-h" : ""));
+  if (cat) s.dataset.cat = cat;
   if (titulo) {
     const h = el("div", "cs-h");
     const f = ps.find(p => p.img);

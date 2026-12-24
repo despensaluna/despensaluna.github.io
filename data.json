@@ -186,6 +186,10 @@
  },
  "categorias": [
   {
+   "id": "premium",
+   "n": "Luna Premium"
+  },
+  {
    "id": "almacen",
    "n": "Almacén"
   },
@@ -223,7 +227,7 @@
   },
   {
    "id": "cervezas",
-   "n": "Cervezas y bebidas alcohólicas"
+   "n": "Cervezas"
   },
   {
    "id": "vinos",
@@ -310,7 +314,8 @@
     "bebidas",
     "cervezas",
     "energizantes",
-    "helados"
+    "helados",
+    "premium"
    ],
    "enMenu": true
   },
@@ -816,7 +821,7 @@
    "n": "Vodka Skyy",
    "p": "Jungle, Cosmic o Apricot",
    "precio": 14000,
-   "c": "bebidas",
+   "c": "premium",
    "img": "img/vodka-skyy.webp",
    "nuevo": true,
    "destacado": false,
@@ -942,7 +947,7 @@
    "n": "Espumante Federico de Alvear rosado dulce",
    "p": "750 ml",
    "precio": 7500,
-   "c": "vinos",
+   "c": "premium",
    "img": "img/espumante-alvear-rosado.webp",
    "nuevo": true,
    "destacado": false,
@@ -956,7 +961,7 @@
    "n": "Sidra Del Valle",
    "p": "720 ml",
    "precio": 3800,
-   "c": "vinos",
+   "c": "premium",
    "img": "img/sidra-del-valle-720.webp",
    "nuevo": true,
    "destacado": false,
@@ -2100,7 +2105,7 @@
    "n": "Fernet Branca",
    "p": "1 L",
    "precio": 29000,
-   "c": "bebidas",
+   "c": "premium",
    "img": "img/fernet-branca.webp",
    "nuevo": false,
    "destacado": false,
@@ -2461,7 +2466,7 @@
    "n": "Smirnoff Green Apple",
    "p": "Lata 473 ml",
    "precio": 4500,
-   "c": "cervezas",
+   "c": "premium",
    "img": "img/smirnoff-green-apple.webp",
    "nuevo": false,
    "destacado": false,
@@ -2474,7 +2479,7 @@
    "n": "Smirnoff Red Berries",
    "p": "Lata 473 ml",
    "precio": 4500,
-   "c": "cervezas",
+   "c": "premium",
    "img": "img/smirnoff-red-berries.webp",
    "nuevo": false,
    "destacado": false,
@@ -2487,7 +2492,7 @@
    "n": "Smirnoff Citric Ruby Orange & Lime",
    "p": "Lata 473 ml",
    "precio": 4500,
-   "c": "cervezas",
+   "c": "premium",
    "img": "img/smirnoff-citric.webp",
    "nuevo": false,
    "destacado": false,
@@ -2500,7 +2505,7 @@
    "n": "Dr. Lemon Green Apple",
    "p": "Lata 473 ml",
    "precio": 4200,
-   "c": "cervezas",
+   "c": "premium",
    "img": "img/dr-lemon-green-apple.webp",
    "nuevo": false,
    "destacado": true,
@@ -2514,7 +2519,7 @@
    "n": "Dr. Lemon Vodka",
    "p": "Lata 473 ml",
    "precio": 3900,
-   "c": "cervezas",
+   "c": "premium",
    "img": "img/dr-lemon-vodka.webp",
    "nuevo": false,
    "destacado": true,
@@ -2528,7 +2533,7 @@
    "n": "Vino Norton Cosecha Tardía",
    "p": "750 cc",
    "precio": 7700,
-   "c": "vinos",
+   "c": "premium",
    "img": "img/vino-cosecha-tardia.webp",
    "nuevo": false,
    "destacado": false,
@@ -2541,7 +2546,7 @@
    "n": "Vino Toro tinto",
    "p": "1 L",
    "precio": 4400,
-   "c": "vinos",
+   "c": "premium",
    "img": "img/vino-toro.webp",
    "nuevo": false,
    "destacado": false,

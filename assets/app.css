@@ -679,3 +679,16 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 /* el sello "Ahorrás" no tapa las fotos: los productos se corren a la izquierda */
 .cmb-g:has(.cmb-sello){justify-content:center;padding-left:14px;padding-right:104px}
 .cmb-g>.cmb-sello{top:10px;right:12px;height:auto;width:auto;max-width:none;margin:0;font-size:16px;padding:7px 10px}
+
+/* ===== Luna Premium (vinos, espumantes y tragos) ===== */
+.cat-sec[data-cat="premium"]{position:relative;margin:22px 0 10px;padding:16px 14px 18px;border-radius:22px;
+  background:radial-gradient(70% 90% at 100% 0%,rgba(212,169,74,.22),transparent 60%),linear-gradient(150deg,#2A1B16 0%,#1A110E 100%);
+  box-shadow:0 10px 26px rgba(26,17,14,.28),inset 0 0 0 1.5px rgba(212,169,74,.55)}
+.cat-sec[data-cat="premium"] .cs-h,.navidad .cat-sec[data-cat="premium"] .cs-h{background:transparent;border:0;padding:0 0 0 2px;margin-bottom:14px;box-shadow:none}
+.cat-sec[data-cat="premium"] .cs-t h3{color:#F3D58A;font-size:1.45em;letter-spacing:-.01em}
+.cat-sec[data-cat="premium"] .cs-t h3::before{content:"Selección especial";display:block;font:800 10.5px/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C9A24A}
+.cat-sec[data-cat="premium"] .cs-n{color:#CDBFAF}
+.cat-sec[data-cat="premium"] .cs-f{background:#F7EEDC;box-shadow:0 0 0 2px #D4A94A}
+.cat-sec[data-cat="premium"] .cs-v{background:#D4A94A;color:#1A110E;border-color:transparent}
+.cat-sec[data-cat="premium"] .card{box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.cat-sec.con-h[data-cat="premium"]+.cat-sec.con-h{border-top:0}
