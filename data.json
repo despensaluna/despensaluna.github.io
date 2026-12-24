@@ -3535,7 +3535,7 @@
    }
   ],
   "fijo": "navidad",
-  "segundo": "helados",
+  "segundo": "goodshow",
   "autoplayMs": 6000,
   "transicionMs": 500,
   "campanas": [
@@ -3559,6 +3559,28 @@
     "precio": {
      "producto": "pan-dulce-nevares-frutas",
      "texto": "Pan dulce Nevares"
+    }
+   },
+   {
+    "id": "goodshow",
+    "activo": true,
+    "orden": -2.5,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Volvieron las Good Show",
+    "titulo": "Papas para la picada",
+    "subtitulo": "Clásicas, corte americano, jamón serrano, picante, asado criollo y conitos de queso",
+    "boton": "Ver papas",
+    "destino": "c:snacks",
+    "tema": "oscuro",
+    "alt": "Papas Good Show corte americano, conitos de queso, clásicas, jamón serrano, picante y asado criollo",
+    "img": {
+     "escritorio": "img/banners/goodshow_d.webp",
+     "celular": "img/banners/goodshow_m.webp"
+    },
+    "precio": {
+     "producto": "good-show-clasica",
+     "texto": "Cada paquete"
     }
    },
    {
