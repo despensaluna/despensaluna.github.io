@@ -2269,10 +2269,12 @@
    "c": "cervezas",
    "img": "img/heineken-lata-710.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
-   "recorte": true
+   "recorte": true,
+   "destacadoPrimero": true,
+   "autoVista": true
   },
   {
    "id": "imperial-ipa",
