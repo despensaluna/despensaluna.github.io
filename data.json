@@ -817,6 +817,20 @@
  ],
  "productos": [
   {
+   "id": "dom-perignon",
+   "n": "Champagne Dom Pérignon",
+   "p": "750 ml",
+   "precio": 1200000,
+   "c": "premium",
+   "img": null,
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-24"
+  },
+  {
    "id": "good-show-corte-americano",
    "n": "Papas Good Show corte americano",
    "p": "63 g",
