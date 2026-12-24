@@ -819,10 +819,10 @@
   {
    "id": "dom-perignon",
    "n": "Champagne Dom Pérignon",
-   "p": "750 ml",
+   "p": "Vintage 2015 · 750 ml con estuche",
    "precio": 1200000,
    "c": "premium",
-   "img": null,
+   "img": "img/dom-perignon.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
