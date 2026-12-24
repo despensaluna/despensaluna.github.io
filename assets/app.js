@@ -295,7 +295,7 @@ function combos() {
     if (pr.fin < pr.suma) { const sl = el("span", "cmb-sello"); sl.append(el("small", null, "Ahorrás"), document.createTextNode(fmt(pr.suma - pr.fin))); g.append(sl); }
     // cuerpo
     const body = el("div", "cmb-body");
-    const ul = el("ul"); c.items.forEach(it => { const p = P[it.id]; const li = el("li"); li.append(el("b", null, esPeso(p) ? gramos(cantCombo(p, it.q)) : it.q + "×"), el("span", null, p.n + (p.p && !esPeso(p) ? " " + p.p : ""))); ul.append(li); });
+    const ul = el("ul"); c.items.forEach(it => { const p = P[it.id]; const li = el("li"); li.append(el("b", null, esPeso(p) ? gramos(cantCombo(p, it.q)) : it.q + "×"), el("span", null, p.n + (p.p && !esPeso(p) && p.p.length <= 16 ? " " + p.p : ""))); ul.append(li); });
     const pw = el("div", "price" + (pr.fin < pr.suma ? " oferta" : ""));
     if (pr.fin < pr.suma) pw.append(el("s", null, fmt(pr.suma)));
     pw.append(el("small", null, "$"), document.createTextNode(pr.fin.toLocaleString("es-AR")));
