@@ -408,7 +408,7 @@
   {
    "id": "relampago-fernet",
    "n": "Fernet + Coca",
-   "sub": "Fernet Branca 1 L y Coca-Cola 2,25 L",
+   "sub": "Fernet Branca 750 ml y Coca-Cola 2,25 L",
    "items": [
     {
      "id": "fernet-branca-combo",
@@ -2103,7 +2103,7 @@
   {
    "id": "fernet-branca-combo",
    "n": "Fernet Branca",
-   "p": "1 L",
+   "p": "750 ml",
    "precio": 29000,
    "c": "premium",
    "img": "img/fernet-branca.webp",
