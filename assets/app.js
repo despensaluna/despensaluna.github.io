@@ -339,8 +339,14 @@ function navidad() {
   if (n.titulo) $("navT").textContent = n.titulo; if (n.k) $("navK").textContent = n.k;
   W.hidden = !ps.length; const R = $("navR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "navidad"))); flechas("navR");
 }
+function premium() {
+  const W = $("premW"); if (!W) return;
+  const ps = D.productos.filter(p => p.c === "premium" && !p.agotado && !p.soloCombo);
+  const CW = $("combosW"); if (CW && CW.parentNode) CW.after(W);
+  W.hidden = !ps.length; const R = $("premR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "premium"))); flechas("premR");
+}
 function rieles() {
-  navidad();
+  navidad(); premium();
   const f = franjaActual();
   let dest = D.productos.filter(p => p.destacado && !p.agotado).sort((a, b) => (!!b.destacadoPrimero - !!a.destacadoPrimero) || (!!b.img - !!a.img));
   if (f) { const nd = D.necesidades.find(n => n.id === f.necesidad); if (nd) { const ids = new Set(productosNecesidad(nd).map(p => p.id)); dest = dest.sort((a, b) => ids.has(b.id) - ids.has(a.id)); } }

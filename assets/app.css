@@ -692,3 +692,25 @@ h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin
 .cat-sec[data-cat="premium"] .cs-v{background:#D4A94A;color:#1A110E;border-color:transparent}
 .cat-sec[data-cat="premium"] .card{box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .cat-sec.con-h[data-cat="premium"]+.cat-sec.con-h{border-top:0}
+
+/* Rail Luna Premium (arriba, debajo de las ofertas) */
+.prem-sec{padding-top:26px}
+.prem-in{position:relative;overflow:hidden;border-radius:24px;padding:18px 0 18px;color:#F7EEDC;
+  background:radial-gradient(60% 120% at 100% 0%,rgba(212,169,74,.26),transparent 60%),linear-gradient(150deg,#2A1B16 0%,#1A110E 100%);
+  box-shadow:0 12px 28px rgba(26,17,14,.3),inset 0 0 0 1.5px rgba(212,169,74,.6)}
+.prem-in .sec-h{padding:0 16px;margin-bottom:12px;align-items:center}
+.prem-k{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9A24A}
+.prem-in h2{color:#F3D58A;font-size:26px;line-height:1.05}
+.prem-p{margin:3px 0 0;font-size:13px;color:#CDBFAF}
+.prem-tit{min-width:0}
+.prem-more{margin-left:auto;background:#D4A94A;color:#1A110E;border-color:transparent}
+.prem-in .rail{margin:0;padding:2px 16px 8px;scroll-padding:0 16px}
+.prem-in .card{border:0;box-shadow:0 6px 16px rgba(0,0,0,.35);color:var(--ink)}
+.prem-in .rnav-b{background:rgba(247,238,220,.95);border-color:transparent;color:#1A110E}
+@media(max-width:520px){.prem-in .rnav{display:none}}
+@media(min-width:960px){.prem-in .rail.prods{grid-auto-columns:calc((100% - 32px - 50px)/6)}}
+.prem-in .sec-h{flex-wrap:nowrap;gap:10px}
+.prem-in .prem-tit{flex:1}
+.prem-in .prem-p{color:#D9CBB8;opacity:1}
+.prem-in .prem-more{flex-shrink:0;padding:9px 15px;border-radius:999px;font-weight:800;font-size:13px;line-height:1;white-space:nowrap;box-shadow:none}
+@media(max-width:520px){.prem-in h2{font-size:23px}.prem-in .prem-p{font-size:12px}}
