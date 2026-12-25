@@ -58,7 +58,9 @@
   "extendido": {
    "activa": true,
    "noches": [
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-24",
+    "2026-12-25"
    ],
    "cierra": "01:30",
    "titulo": "Horario extendido: hasta la 1:30",
