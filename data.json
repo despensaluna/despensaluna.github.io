@@ -2921,7 +2921,7 @@
    "img": "img/medallon-paty-express.webp",
    "nuevo": false,
    "destacado": true,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
