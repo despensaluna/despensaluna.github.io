@@ -60,10 +60,11 @@
    "noches": [
     "2026-12-19",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
    ],
-   "cierra": "01:30",
-   "titulo": "Horario extendido: hasta la 1:30",
+   "cierra": "02:00",
+   "titulo": "Horario extendido: hasta las 2",
    "texto": "Esta noche. Pedí desde la página y te lo llevamos."
   },
   "pausa": {
