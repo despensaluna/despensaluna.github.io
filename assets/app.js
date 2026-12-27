@@ -474,10 +474,12 @@ function sugerencias() {
 function waLink(texto) { return "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent(texto); }
 // envío según el barrio elegido (0 = sin cargo)
 function barrioElegido() { const sel = $("fBar"); const id = sel ? sel.value : (store.get("datos", {}).barrio || ""); return (cfg.barrios || []).find(b => b.id === id) || null; }
-function costoEnvio() { const b = barrioElegido(); return b && b.envio ? b.envio : 0; }
+// primer pedido bonificado en barrios con "primerGratis" (hasta "primerGratisHasta" si existe)
+function primerBonificado(b) { b = b || barrioElegido(); return !!(b && b.envio && b.primerGratis && (!b.primerGratisHasta || hoyAR() <= b.primerGratisHasta) && !store.get("yaPidio_" + b.id, false)); }
+function costoEnvio() { const b = barrioElegido(); return b && b.envio && !primerBonificado(b) ? b.envio : 0; }
 function pintarEnvio() {
   const e = costoEnvio(), b = barrioElegido(), ev = $("envioTxt"), tb = $("totB");
-  if (ev) ev.textContent = e ? "Envío a " + b.n + ": " + fmt(e) + " · sin mínimo de compra" : b ? "Envío sin cargo · sin mínimo de compra" : "Envío sin cargo en Cardales Chico · " + fmt(((cfg.barrios || []).find(x => x.envio) || {}).envio || 0) + " a otros barrios";
+  if (ev) ev.textContent = e ? "Envío a " + b.n + ": " + fmt(e) + " · sin mínimo de compra" : primerBonificado(b) ? "¡Primer pedido en " + b.n + ": envío bonificado! (después " + fmt(b.envio) + ") · sin mínimo" : b ? "Envío sin cargo · sin mínimo de compra" : "Envío sin cargo en Cardales Chico · " + fmt(((cfg.barrios || []).find(x => x.envio) || {}).envio || 0) + " a otros barrios";
   if (tb) tb.textContent = fmt(total() + e);
 }
 function mensaje(datos) {
@@ -485,7 +487,7 @@ function mensaje(datos) {
   let m = "¡Hola Despensa Luna! Quiero hacer este pedido:\n\n" + L.map(({ p, n }) => esPeso(p) ? "• " + gramos(n) + " de " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n)) + " (peso aprox.)" : "• " + n + " × " + p.n + (p.p ? " (" + p.p + ")" : "") + " — " + fmt(subtotal(p, n))).join("\n");
   const env = datos.envio || 0;
   if (env) m += "\n\nSubtotal: " + fmt(total()) + "\nEnvío: " + fmt(env) + "\nTotal estimado: " + fmt(total() + env);
-  else m += "\n\nTotal estimado: " + fmt(total()) + "\nEnvío: sin cargo";
+  else m += "\n\nTotal estimado: " + fmt(total()) + (datos.bonif ? "\nEnvío: bonificado (primer pedido en " + datos.bonif + ")" : "\nEnvío: sin cargo");
   m += "\nNombre: " + datos.nom + (datos.barrio ? "\nBarrio: " + datos.barrio : "") + "\nDirección: " + datos.dir;
   if (datos.pago) m += "\nPago: " + datos.pago;
   if (datos.nota) m += "\nNota: " + datos.nota;
@@ -584,7 +586,9 @@ function enviar() {
   if (!ok || !lineas().length) return;
   store.set("datos", { nom, dir, pago, barrio: barrioId, barrioOtro }); borrador = { nota: "" };
   const codigo = "P" + Date.now().toString(36).slice(-5).toUpperCase();
-  const url = waLink(mensaje({ nom, dir, pago, nota, barrio, envio: costoEnvio(), codigo }));
+  const bB = barrioElegido(), bonif = primerBonificado(bB) ? bB.n : "";
+  const url = waLink(mensaje({ nom, dir, pago, nota, barrio, envio: costoEnvio(), codigo, bonif }));
+  if (bB && bB.primerGratis) store.set("yaPidio_" + bB.id, true);
   guardarPedido({ codigo, nom, dir, pago, barrio });
   store.set("ultimo", { fecha: Date.now(), items: lineas().map(x => ({ id: x.p.id, q: x.n })) });
   Analytics.track("clic_whatsapp_pedido", { valor_estimado: Math.round(total()), unidades: unidades(), productos: lineas().length, barrio: barrioId === "otro" ? "otro: " + barrioOtro : barrioId });

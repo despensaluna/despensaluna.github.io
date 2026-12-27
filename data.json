@@ -102,7 +102,8 @@
     "id": "san-jorge",
     "n": "San Jorge",
     "envio": 1000,
-    "aviso": "Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna."
+    "aviso": "Si en la guardia piden autorización, dejá habilitado el ingreso de Despensa Luna.",
+    "primerGratis": true
    },
    {
     "id": "otro",
