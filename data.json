@@ -821,6 +821,20 @@
  ],
  "productos": [
   {
+   "id": "isenbeck-liviana-473",
+   "n": "Cerveza Isenbeck liviana",
+   "p": "Lata 473 ml",
+   "precio": 3000,
+   "c": "cervezas",
+   "img": "img/isenbeck-liviana-473.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-27"
+  },
+  {
    "id": "dom-perignon",
    "n": "Champagne Dom Pérignon",
    "p": "Vintage 2015 · 750 ml con estuche",
