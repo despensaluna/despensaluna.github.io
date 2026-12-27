@@ -996,7 +996,7 @@
    "img": "img/espumante-alvear-rosado.webp",
    "nuevo": true,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false,
    "ingreso": "2026-12-21"
@@ -2584,7 +2584,7 @@
    "img": "img/vino-cosecha-tardia.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
@@ -2597,7 +2597,7 @@
    "img": "img/vino-toro.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": true
   },
