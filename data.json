@@ -926,11 +926,13 @@
    "c": "almacen",
    "img": "img/carbon-lena-4kg.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false,
-   "ingreso": "2026-12-21"
+   "ingreso": "2026-12-21",
+   "destacadoPrimero": true,
+   "autoVista": true
   },
   {
    "id": "palitos-pehuamar-queso-165",
@@ -1944,12 +1946,10 @@
    "c": "lacteos",
    "img": "img/leche-clasica.webp",
    "nuevo": false,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
-   "recorte": false,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": false
   },
   {
    "id": "leche-liviana",
