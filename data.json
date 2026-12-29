@@ -821,6 +821,20 @@
  ],
  "productos": [
   {
+   "id": "fuyi-360",
+   "n": "Insecticida Fuyi",
+   "p": "Mata moscas y mosquitos · 360 cc",
+   "precio": 8000,
+   "c": "limpieza",
+   "img": "img/fuyi-360.webp",
+   "nuevo": true,
+   "destacado": true,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2026-12-29"
+  },
+  {
    "id": "isenbeck-liviana-473",
    "n": "Cerveza Isenbeck liviana",
    "p": "Lata 473 ml",
@@ -3598,7 +3612,7 @@
     "primero": "institucional"
    }
   ],
-  "fijo": "navidad",
+  "fijo": "fuyi",
   "segundo": "goodshow",
   "autoplayMs": 6000,
   "transicionMs": 500,
@@ -3886,6 +3900,28 @@
     "precio": {
      "producto": "corona-330",
      "texto": "Corona 330"
+    }
+   },
+   {
+    "id": "fuyi",
+    "activo": true,
+    "orden": -2,
+    "desde": "",
+    "hasta": "",
+    "kicker": "Llegó el Fuyi",
+    "titulo": "Que los mosquitos no te arruinen la noche",
+    "subtitulo": "Mata moscas y mosquitos · 360 cc",
+    "boton": "Pedilo ya",
+    "destino": "c:limpieza",
+    "tema": "oscuro",
+    "alt": "Insecticida Fuyi mata moscas y mosquitos 360 cc",
+    "img": {
+     "escritorio": "img/banners/fuyi_d.webp",
+     "celular": "img/banners/fuyi_m.webp"
+    },
+    "precio": {
+     "producto": "fuyi-360",
+     "texto": "360 cc"
     }
    }
   ]
