@@ -928,7 +928,9 @@
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 4500
+   },
    "recorte": false,
    "ingreso": "2026-12-24"
   },
@@ -2544,7 +2546,9 @@
    "nuevo": false,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 4500
+   },
    "recorte": true
   },
   {
