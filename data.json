@@ -3061,7 +3061,7 @@
    "img": "img/pizza-roxy-muzza.webp",
    "nuevo": true,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false,
    "ingreso": "2026-12-19"
