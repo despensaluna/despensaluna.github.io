@@ -928,7 +928,13 @@
    "nuevo": true,
    "destacado": true,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 7500,
+    "pack": {
+     "cant": 2,
+     "precio": 12500
+    }
+   },
    "recorte": false,
    "ingreso": "2026-12-21",
    "destacadoPrimero": true,
@@ -1561,7 +1567,13 @@
    "nuevo": false,
    "destacado": true,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 5000,
+    "pack": {
+     "cant": 2,
+     "precio": 8500
+    }
+   },
    "recorte": false,
    "destacadoPrimero": true,
    "autoVista": true
@@ -1589,7 +1601,13 @@
    "nuevo": false,
    "destacado": true,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 3000,
+    "pack": {
+     "cant": 2,
+     "precio": 5000
+    }
+   },
    "recorte": false,
    "destacadoPrimero": true,
    "autoVista": true
@@ -2288,7 +2306,13 @@
    "nuevo": false,
    "destacado": true,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 4400,
+    "pack": {
+     "cant": 2,
+     "precio": 7000
+    }
+   },
    "recorte": true,
    "destacadoPrimero": true,
    "autoVista": true
@@ -2446,7 +2470,13 @@
    "nuevo": false,
    "destacado": true,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 7300,
+    "pack": {
+     "cant": 2,
+     "precio": 12500
+    }
+   },
    "recorte": true,
    "destacadoPrimero": true,
    "autoVista": true
