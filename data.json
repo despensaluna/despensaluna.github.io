@@ -2673,7 +2673,7 @@
    "img": "img/lavandina-querubin.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": true,
+   "agotado": false,
    "promo": null,
    "recorte": true
   },
