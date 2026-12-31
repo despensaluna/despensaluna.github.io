@@ -61,11 +61,12 @@
     "2026-12-19",
     "2026-12-24",
     "2026-12-25",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-31"
    ],
    "cierra": "02:00",
    "titulo": "Hoy abrimos hasta las 2:00 de la madrugada",
-   "texto": "Horario extendido: pedí desde la página y te lo llevamos a tu casa."
+   "texto": "Frenamos un ratito para el brindis y seguimos tomando pedidos. ¡Feliz Año Nuevo!"
   },
   "pausa": {
    "activa": false,
