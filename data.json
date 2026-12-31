@@ -2059,7 +2059,7 @@
    "img": "img/crema-tres-ninas.webp",
    "nuevo": false,
    "destacado": false,
-   "agotado": false,
+   "agotado": true,
    "promo": null,
    "recorte": false
   },
