@@ -1009,11 +1009,13 @@
    "c": "snacks",
    "img": "img/doritos-queso-77.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false,
-   "ingreso": "2026-12-21"
+   "ingreso": "2026-12-21",
+   "destacadoPrimero": true,
+   "autoVista": true
   },
   {
    "id": "galletitas-lia-surtido-400",
@@ -2337,7 +2339,7 @@
    "c": "bebidas",
    "img": "img/cepita-naranja-995.webp",
    "nuevo": false,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": {
     "precio": 4400,
@@ -2346,9 +2348,7 @@
      "precio": 7000
     }
    },
-   "recorte": true,
-   "destacadoPrimero": true,
-   "autoVista": true
+   "recorte": true
   },
   {
    "id": "agua-placer-manzana",
