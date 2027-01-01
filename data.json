@@ -62,11 +62,22 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
    ],
    "cierra": "02:00",
    "titulo": "Hoy abrimos hasta las 2:00 de la madrugada",
-   "texto": "Frenamos un ratito para el brindis y seguimos tomando pedidos. ¡Feliz Año Nuevo!"
+   "texto": "Frenamos un ratito para el brindis y seguimos tomando pedidos. ¡Feliz Año Nuevo!",
+   "textos": {
+    "2026-12-31": {
+     "titulo": "Hoy abrimos hasta las 2:00 de la madrugada",
+     "texto": "Frenamos un ratito para el brindis y seguimos tomando pedidos. ¡Feliz Año Nuevo!"
+    },
+    "2027-01-01": {
+     "titulo": "Hoy abrimos de 13:00 a 2:00 de la madrugada",
+     "texto": "¡Feliz año nuevo! Pedí desde la página y te lo llevamos a tu casa."
+    }
+   }
   },
   "pausa": {
    "activa": false,
@@ -187,6 +198,11 @@
     "budin-9-de-oro-chocolate",
     "budin-9-de-oro-marmolado"
    ]
+  },
+  "especiales": {
+   "2027-01-01": {
+    "abre": 13
+   }
   }
  },
  "categorias": [

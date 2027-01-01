@@ -63,7 +63,10 @@ function extendidoHoy() {
     return null;
   } catch (e) { return null; }
 }
-function abierto() { if (enPausa()) return false; const ex = extendidoHoy(); if (ex && ex.abierto) return true; const h = horaLocal(), a = cfg.horario.abre, c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
+// días especiales: {"2027-01-01": {"abre": 13}}
+function abreHoy() { const e = (cfg.especiales || {})[fechaAR(new Date())]; return e && typeof e.abre === "number" ? e.abre : cfg.horario.abre; }
+function extTextos() { const x = cfg.extendido, ex = extendidoHoy(); let f = fechaAR(new Date()); if (ex && ex.abierto) f = fechaAR(new Date(Date.now() - 864e5)); const o = (x.textos || {})[f] || {}; return { titulo: o.titulo || x.titulo, texto: o.texto || x.texto || "" }; }
+function abierto() { if (enPausa()) return false; const ex = extendidoHoy(); if (ex && ex.abierto) return true; const h = horaLocal(), a = abreHoy(), c = cfg.horario.cierra; return c > a ? (h >= a && h < c) : (h >= a || h < c); }
 function franjaActual() {
   const ph = cfg.personalizacionHoraria; if (!ph || !ph.activa) return null;
   const h = horaLocal(); return (ph.franjas || []).find(f => h >= f.desde && h < f.hasta) || null;
@@ -73,7 +76,7 @@ function pausa() {
   W.classList.remove("ext");
   if (!enPausa()) {
     const x = cfg.extendido;
-    if (extendidoHoy() && x.titulo) { W.classList.add("ext"); $("pausaT").textContent = x.titulo; $("pausaS").textContent = x.texto || ""; W.hidden = false; return; }
+    if (extendidoHoy() && x.titulo) { const tx = extTextos(); W.classList.add("ext"); $("pausaT").textContent = tx.titulo; $("pausaS").textContent = tx.texto; W.hidden = false; return; }
     W.hidden = true; return;
   }
   const p = cfg.pausa; $("pausaT").textContent = p.titulo || "Ya volvemos"; $("pausaS").textContent = p.texto || "";
@@ -87,7 +90,7 @@ function pintarEstado() {
   if (enPausa()) { e.append(el("span", "largo", " · ya volvemos")); return; }
   const x = cfg.extendido, hoyExt = x && x.activa && x.noches && (x.noches.includes(fechaAR(new Date())) || (extendidoHoy() || {}).abierto);
   const cierre = hoyExt ? x.cierra + " h" : String(cfg.horario.cierra % 24).padStart(2, "0") + " h";
-  e.append(el("span", "largo", ab ? " · hasta las " + cierre : " · abrimos " + cfg.horario.abre + " h"));
+  e.append(el("span", "largo", ab ? " · hasta las " + cierre : " · abrimos " + abreHoy() + " h"));
 }
 
 /* ---------- precios ---------- */
