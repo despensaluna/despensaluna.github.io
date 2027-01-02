@@ -210,13 +210,19 @@ function etiqueta(p) {
 function imgNodo(src, alt, eager) {
   const i = el("img"); i.src = src; i.alt = alt; i.loading = eager ? "eager" : "lazy"; i.decoding = "async"; i.width = 300; i.height = 300; return i;
 }
+// producto sin precio cargado ("consultar": true): se pregunta por WhatsApp, no entra al carrito
+function botonConsulta(p) {
+  const a = el("a", "btn btn-green consulta"); a.target = "_blank"; a.rel = "noopener";
+  a.href = "https://wa.me/" + cfg.whatsapp + "?text=" + encodeURIComponent("Hola! Quería consultar el precio de: " + p.n);
+  a.append(icon("wa"), document.createTextNode("Consultar")); return a;
+}
 function tarjeta(p, origen) {
   const c = el("article", "card" + (p.agotado ? " agotado" : "")); c.dataset.pid = p.id; c.dataset.origen = origen || "catalogo";
   const t = etiqueta(p); if (t) c.append(el("span", "tag " + t[0], t[1]));
   const ph = el("div", "ph");
   if (p.img) ph.append(imgNodo(p.img, p.n + (p.p ? " " + p.p : ""))); else { const s = icon("bag"); s.classList.add("none"); ph.append(s); }
-  const ctl = el("div", "ctl"); ctl.style.marginTop = "auto"; ctl.append(control(p, origen));
-  c.append(ph, el("h3", "nm", p.n), el("div", "pr", p.p || " "), precioNodo(p), ctl);
+  const ctl = el("div", "ctl"); ctl.style.marginTop = "auto"; ctl.append(p.consultar && !p.agotado ? botonConsulta(p) : control(p, origen));
+  c.append(ph, el("h3", "nm", p.n), el("div", "pr", p.p || " "), p.consultar ? el("div", "price consultar", "Consultá el precio") : precioNodo(p), ctl);
   c.querySelector("h3").style.font = "inherit"; c.querySelector("h3").className = "nm";
   if (visto) visto.observe(c);
   return c;
@@ -224,6 +230,7 @@ function tarjeta(p, origen) {
 
 /* ---------- inicio ---------- */
 const fotoDe = id => P[id] && P[id].img;
+const seccionOn = k => (cfg.secciones || {})[k] !== false; // config.secciones prende o apaga secciones
 function slider() {
   if (!window.LunaSlider) return;
   window.LunaSlider.init($("slider"), D.slider, {
@@ -277,7 +284,7 @@ function promos() {
   ps.forEach(p => R.append(tarjeta(p, "promo")));
 }
 function combos() {
-  const cs = (D.combos || []).filter(c => c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && !c.relampago && c.items.every(it => P[it.id])).sort((a, b) => !!b.hasta - !!a.hasta);
+  const cs = (!seccionOn("combos") ? [] : D.combos || []).filter(c => c.activo !== false && (!c.hasta || new Date(c.hasta + "T23:59:59-03:00") >= new Date()) && !c.relampago && c.items.every(it => P[it.id])).sort((a, b) => !!b.hasta - !!a.hasta);
   $("combosW").hidden = !cs.length; const R = $("combos"); R.textContent = "";
   const temas = ["rojo", "amarillo", "vino", "crema"];
   const crear = (c, n) => () => {
@@ -320,7 +327,7 @@ function productosNecesidad(nd) {
   return (nd.ids || []).map(id => P[id]).filter(Boolean);
 }
 function necesidades() {
-  const N = $("needs"); N.textContent = ""; const f = franjaActual();
+  const N = $("needs"); N.textContent = ""; N.closest("section").hidden = !seccionOn("necesidades"); if (!seccionOn("necesidades")) return; const f = franjaActual();
   D.necesidades.filter(n => n.enMenu !== false).forEach(n => {
     const b = el("button", "need" + (f && f.necesidad === n.id ? " ahora" : ""));
     if (fotoDe(n.foto)) { const i = imgNodo(fotoDe(n.foto), ""); i.width = 64; i.height = 64; b.append(i); }
@@ -344,12 +351,19 @@ function navidad() {
 }
 function premium() {
   const W = $("premW"); if (!W) return;
-  const ps = D.productos.filter(p => p.c === "premium" && !p.agotado && !p.soloCombo);
+  const ps = !seccionOn("premium") ? [] : D.productos.filter(p => p.c === "premium" && !p.agotado && !p.soloCombo);
   const CW = $("combosW"); if (CW && CW.parentNode) CW.after(W);
   W.hidden = !ps.length; const R = $("premR"); R.textContent = ""; ps.forEach(p => R.append(tarjeta(p, "premium"))); flechas("premR");
 }
+function parrilla() {
+  const W = $("parrW"); if (!W) return; const nd = D.necesidades.find(n => n.id === "parrilla");
+  const ps = nd && seccionOn("parrilla") ? productosNecesidad(nd).filter(p => !p.agotado) : [];
+  W.hidden = !ps.length; const R = $("parrR"); R.textContent = ""; if (!ps.length) return;
+  if (window.LunaSlider && LunaSlider.tarjetas) LunaSlider.tarjetas(R, ps.map(p => () => tarjeta(p, "parrilla")), { etiqueta: "Para la parrilla", clase: "crs-prods", paso: 5, autoplayMs: (D.slider || {}).autoplayMs, transicionMs: (D.slider || {}).transicionMs });
+  else { R.className = "rail prods"; ps.forEach(p => R.append(tarjeta(p, "parrilla"))); }
+}
 function rieles() {
-  navidad(); premium();
+  navidad(); premium(); parrilla();
   const f = franjaActual();
   let dest = D.productos.filter(p => p.destacado && !p.agotado).sort((a, b) => (!!b.destacadoPrimero - !!a.destacadoPrimero) || (!!b.img - !!a.img));
   if (f) { const nd = D.necesidades.find(n => n.id === f.necesidad); if (nd) { const ids = new Set(productosNecesidad(nd).map(p => p.id)); dest = dest.sort((a, b) => ids.has(b.id) - ids.has(a.id)); } }
@@ -374,7 +388,7 @@ function repetir() {
 /* ---------- categorías y catálogo ---------- */
 function chips() {
   const C = $("cats"); C.textContent = "";
-  const opts = [{ k: "home", n: "Todo" }, { k: "f:combos", n: "Combos", ic: "bag", cls: "esp combos" }, { k: "f:ofertas", n: "Ofertas", ic: "tag", cls: "esp ofertas" }];
+  const opts = [{ k: "home", n: "Todo" }, ...(seccionOn("combos") ? [{ k: "f:combos", n: "Combos", ic: "bag", cls: "esp combos" }] : []), { k: "f:ofertas", n: "Ofertas", ic: "tag", cls: "esp ofertas" }];
   D.categorias.forEach(c => { const first = D.productos.find(p => p.c === c.id && p.img); opts.push({ k: "c:" + c.id, n: c.n.split(",")[0].split(" y ")[0], img: first && first.img }); });
   opts.forEach(o => {
     const b = el("button", "cat" + (o.img ? "" : o.ic ? " " + o.cls : " txt"));
@@ -395,7 +409,7 @@ function hashAClave(h) {
   const t = h.slice(0, i), id = h.slice(i + 1);
   if (t === "c" && D.categorias.some(c => c.id === id)) return "c:" + id;
   if (t === "n" && (D.necesidades || []).some(n => n.id === id)) return "n:" + id;
-  if (t === "f" && ["nuevo", "dest", "combos", "ofertas"].includes(id)) return "f:" + id;
+  if (t === "f" && ["nuevo", "dest", "combos", "ofertas"].includes(id) && (id !== "combos" || seccionOn("combos"))) return "f:" + id;
   return null;
 }
 function claveActual() { return view.tipo === "home" ? "home" : (view.tipo === "cat" ? "c:" : view.tipo === "need" ? "n:" : "f:") + view.id; }
@@ -455,8 +469,8 @@ function pintar() {
   if (view.tipo === "filtro" && view.id === "ofertas") {
     T.textContent = "Ofertas"; const ps = D.productos.filter(p => promoActiva(p) && !p.agotado);
     if (ps.length) { L.append(el("p", "res-count", ps.length + (ps.length === 1 ? " producto en oferta" : " productos en oferta")), seccionGrid(null, ps, "ofertas")); return; }
-    const e = el("div", "empty"); e.append(el("p", null, "Esta semana todavía no hay ofertas cargadas. Mientras tanto, mirá los combos: todo junto, con un solo toque."));
-    const b = el("button", "btn btn-red", "Ver combos"); b.type = "button"; b.onclick = () => ir("f:combos"); e.append(b); L.append(e); return;
+    const e = el("div", "empty"); e.append(el("p", null, seccionOn("combos") ? "Esta semana todavía no hay ofertas cargadas. Mientras tanto, mirá los combos: todo junto, con un solo toque." : "Esta semana todavía no hay ofertas cargadas."));
+    const b = el("button", "btn btn-red", "Ver combos"); b.type = "button"; b.onclick = () => ir("f:combos"); if (seccionOn("combos")) e.append(b); L.append(e); return;
   }
   if (view.tipo === "filtro") { const nuevo = view.id === "nuevo"; T.textContent = nuevo ? "Nuevos ingresos" : "Destacados"; L.append(seccionGrid(null, D.productos.filter(p => nuevo ? p.nuevo : p.destacado), view.id)); return; }
   T.textContent = "Todos los productos";
@@ -776,7 +790,7 @@ function armarMenu() {
   const g = t => L.append(el("div", "menu-g", t));
   g("Para empezar");
   item({ k: "home", n: "Ver todo", ic: "bag", esp: true });
-  item({ k: "f:combos", n: "Combos", ic: "bag", esp: true });
+  if (seccionOn("combos")) item({ k: "f:combos", n: "Combos", ic: "bag", esp: true });
   item({ k: "f:ofertas", n: "Ofertas", ic: "tag", esp: true });
   g("Categorías");
   D.categorias.forEach(c => {

@@ -1,5 +1,5 @@
 {
- "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners). Venta por peso: 'peso': {\"unidad\":100,\"paso\":50,\"minimo\":100} → el precio es por 'unidad' gramos y el cliente elige de a 'paso' gramos.",
+ "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners). Venta por peso: 'peso': {\"unidad\":100,\"paso\":50,\"minimo\":100} → el precio es por 'unidad' gramos y el cliente elige de a 'paso' gramos. 'consultar': true muestra 'Consultá el precio' con botón a WhatsApp (sacarlo al cargar el precio). config.secciones prende o apaga secciones del inicio (premium, necesidades, combos, parrilla).",
  "config": {
   "negocio": "Despensa Luna",
   "ubicacion": "Barrio Cardales Chico",
@@ -155,10 +155,6 @@
      "ic": "💬"
     },
     {
-     "t": "Combos listos para la cena, el mate y la previa",
-     "ic": "🍕"
-    },
-    {
      "t": "Pagás en efectivo o transferencia",
      "ic": "💵"
     }
@@ -203,6 +199,12 @@
    "2027-01-01": {
     "abre": 13
    }
+  },
+  "secciones": {
+   "premium": false,
+   "necesidades": false,
+   "combos": false,
+   "parrilla": true
   }
  },
  "categorias": [
@@ -276,6 +278,25 @@
   }
  ],
  "necesidades": [
+  {
+   "id": "parrilla",
+   "n": "Para la parrilla",
+   "sub": "Chorizos, carbón y más",
+   "foto": "chorizo-curanza-morron-verdeo",
+   "ids": [
+    "chorizo-curanza-morron-verdeo",
+    "chorizo-curanza-caprese",
+    "carbon-lena-4kg",
+    "sal-parrillera",
+    "encendedor-fuegolandia",
+    "medallon-paty-express",
+    "pan-hamburguesa-lactal",
+    "vino-toro",
+    "brahma-lata",
+    "coca-cola-225"
+   ],
+   "enMenu": true
+  },
   {
    "id": "mates",
    "n": "Para el mate",
@@ -953,6 +974,36 @@
   }
  ],
  "productos": [
+  {
+   "id": "chorizo-curanza-morron-verdeo",
+   "n": "Chorizos morrón asado y verdeo",
+   "p": "Curanza · paquete x3",
+   "precio": 0,
+   "consultar": true,
+   "c": "fiambreria",
+   "img": "img/chorizo-curanza-morron-verdeo.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2027-01-02"
+  },
+  {
+   "id": "chorizo-curanza-caprese",
+   "n": "Chorizos caprese",
+   "p": "Curanza · paquete x3",
+   "precio": 0,
+   "consultar": true,
+   "c": "fiambreria",
+   "img": "img/chorizo-curanza-caprese.webp",
+   "nuevo": true,
+   "destacado": false,
+   "agotado": false,
+   "promo": null,
+   "recorte": false,
+   "ingreso": "2027-01-02"
+  },
   {
    "id": "fuyi-360",
    "n": "Insecticida Fuyi",
@@ -3924,8 +3975,8 @@
     "kicker": "Sin mínimo de compra",
     "titulo": "Ahorrá comprando en Luna",
     "subtitulo": "Envío sin costo en Cardales Chico y sin mínimo: pagás solo lo que pedís.",
-    "boton": "Ver combos",
-    "destino": "#combosW",
+    "boton": "Comprar ahora",
+    "destino": "buscar",
     "tema": "claro",
     "alt": "El gatito de Despensa Luna en su carrito",
     "img": {
