@@ -575,9 +575,55 @@
    "activo": true
   },
   {
+   "id": "postre-grido",
+   "n": "Postre Grido",
+   "sub": "4 palitos bombón: crema y dulce de leche",
+   "items": [
+    {
+     "id": "palito-bombon-grido",
+     "q": 2
+    },
+    {
+     "id": "palito-bombon-grido-ddl",
+     "q": 2
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
+   "id": "picada",
+   "n": "Picada para dos",
+   "sub": "Salame, queso, jamón, papas y 2 Brahma",
+   "items": [
+    {
+     "id": "salame-milan-100g",
+     "q": 1
+    },
+    {
+     "id": "queso-tybo-pinasco-100g",
+     "q": 1
+    },
+    {
+     "id": "jamon-cabana-100g",
+     "q": 1
+    },
+    {
+     "id": "good-show-clasica",
+     "q": 1
+    },
+    {
+     "id": "brahma-lata",
+     "q": 2
+    }
+   ],
+   "descuento": null,
+   "activo": true
+  },
+  {
    "id": "burger",
    "n": "Noche de hamburguesas",
-   "sub": "Medallones, pan y aderezos",
+   "sub": "Medallones, pan, aderezos y Coca",
    "items": [
     {
      "id": "medallon-paty-express",
@@ -593,6 +639,10 @@
     },
     {
      "id": "ketchup-natura",
+     "q": 1
+    },
+    {
+     "id": "coca-cola-225",
      "q": 1
     }
    ],
@@ -623,18 +673,18 @@
   {
    "id": "previa",
    "n": "La previa",
-   "sub": "4 latas y 2 snacks",
+   "sub": "4 Brahma y 2 papas Good Show",
    "items": [
     {
-     "id": "quilmes-lata",
+     "id": "brahma-lata",
      "q": 4
     },
     {
-     "id": "good-show-cebolla-crema",
+     "id": "good-show-clasica",
      "q": 1
     },
     {
-     "id": "good-show-clasica",
+     "id": "good-show-corte-americano",
      "q": 1
     }
    ],
@@ -742,9 +792,9 @@
     "medallon-pollo-artico-300"
    ],
    "sugerir": [
-    "pan-hamburguesa",
-    "mayonesa",
-    "ketchup-natura"
+    "pan-hamburguesa-lactal",
+    "coca-cola-225",
+    "mayonesa"
    ]
   },
   {
@@ -774,13 +824,42 @@
   },
   {
    "siCat": [
-    "bebidas",
     "cervezas"
    ],
    "sugerir": [
-    "good-show-cheddar",
-    "papas-asado-criollo",
-    "chisito-good-show"
+    "good-show-clasica",
+    "salame-milan-100g",
+    "queso-tybo-pinasco-100g"
+   ]
+  },
+  {
+   "siCat": [
+    "fiambreria"
+   ],
+   "sugerir": [
+    "good-show-clasica",
+    "brahma-lata",
+    "pan-lactal-mesa"
+   ]
+  },
+  {
+   "siCat": [
+    "snacks"
+   ],
+   "sugerir": [
+    "brahma-lata",
+    "coca-cola-225",
+    "salame-milan-100g"
+   ]
+  },
+  {
+   "siCat": [
+    "bebidas"
+   ],
+   "sugerir": [
+    "good-show-clasica",
+    "good-show-corte-americano",
+    "palito-bombon-grido"
    ]
   },
   {
@@ -831,8 +910,33 @@
    ],
    "sugerir": [
     "coca-cola-225",
-    "agua-villa-del-sur",
+    "agua-placer-manzana",
     "cepita-naranja-995"
+   ]
+  },
+  {
+   "siCat": [
+    "almacen",
+    "bebidas",
+    "cervezas",
+    "condimentos",
+    "congelados",
+    "dulces",
+    "energizantes",
+    "fiambreria",
+    "galletitas",
+    "helados",
+    "higiene",
+    "lacteos",
+    "limpieza",
+    "panaderia",
+    "premium",
+    "snacks"
+   ],
+   "sugerir": [
+    "palito-bombon-grido",
+    "agua-placer-manzana",
+    "coca-cola-225"
    ]
   }
  ],
@@ -1907,7 +2011,7 @@
    "c": "fiambreria",
    "img": "img/jamon-cabana-100g.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false,
@@ -1925,7 +2029,7 @@
    "c": "fiambreria",
    "img": "img/salame-milan-100g.webp",
    "nuevo": true,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false,
@@ -2358,7 +2462,7 @@
    "c": "bebidas",
    "img": "img/agua-placer-manzana.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false
@@ -2371,7 +2475,7 @@
    "c": "bebidas",
    "img": "img/agua-placer-pera.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": true
@@ -3344,7 +3448,7 @@
    "c": "helados",
    "img": "img/palito-bombon-grido.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": null,
    "recorte": false
@@ -3357,7 +3461,7 @@
    "c": "helados",
    "img": "img/palito-bombon-grido-ddl.webp",
    "nuevo": false,
-   "destacado": false,
+   "destacado": true,
    "agotado": false,
    "promo": {
     "precio": 2000,
