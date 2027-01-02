@@ -588,7 +588,10 @@
      "q": 2
     }
    ],
-   "descuento": null,
+   "descuento": {
+    "tipo": "monto",
+    "valor": 500
+   },
    "activo": true
   },
   {
@@ -617,7 +620,10 @@
      "q": 2
     }
    ],
-   "descuento": null,
+   "descuento": {
+    "tipo": "monto",
+    "valor": 700
+   },
    "activo": true
   },
   {
@@ -646,7 +652,10 @@
      "q": 1
     }
    ],
-   "descuento": null,
+   "descuento": {
+    "tipo": "monto",
+    "valor": 1300
+   },
    "activo": true
   },
   {
@@ -688,7 +697,10 @@
      "q": 1
     }
    ],
-   "descuento": null,
+   "descuento": {
+    "tipo": "monto",
+    "valor": 900
+   },
    "activo": true
   },
   {
