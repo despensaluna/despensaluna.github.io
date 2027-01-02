@@ -1125,13 +1125,11 @@
    "c": "snacks",
    "img": "img/doritos-queso-77.webp",
    "nuevo": true,
-   "destacado": true,
+   "destacado": false,
    "agotado": false,
    "promo": null,
    "recorte": false,
-   "ingreso": "2026-12-21",
-   "destacadoPrimero": true,
-   "autoVista": true
+   "ingreso": "2026-12-21"
   },
   {
    "id": "galletitas-lia-surtido-400",
