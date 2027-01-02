@@ -1,5 +1,5 @@
 {
- "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners). Venta por peso: 'peso': {\"unidad\":100,\"paso\":50,\"minimo\":100} → el precio es por 'unidad' gramos y el cliente elige de a 'paso' gramos. 'consultar': true muestra 'Consultá el precio' con botón a WhatsApp (sacarlo al cargar el precio). config.secciones prende o apaga secciones del inicio (premium, necesidades, combos, parrilla).",
+ "_ayuda": "Archivo de la tienda. Precios en pesos. 'promo' de un producto: {\"precio\": nuevoPrecio, \"hasta\": \"AAAA-MM-DD\"} solo si la promo es real; el precio tachado es 'precio'. 'agotado': true lo muestra sin stock. Combos: 'descuento' es opcional ({\"tipo\":\"pct\",\"valor\":10} o {\"tipo\":\"monto\",\"valor\":1000}); sin descuento el precio es la suma. 'recorte': true si la foto no tiene fondo (se usa en banners). Venta por peso: 'peso': {\"unidad\":100,\"paso\":50,\"minimo\":100} → el precio es por 'unidad' gramos y el cliente elige de a 'paso' gramos. 'consultar': true muestra 'Consultá el precio' con botón a WhatsApp (sacarlo al cargar el precio). config.secciones prende o apaga secciones del inicio (premium, necesidades, combos, parrilla). promo {'precio': igual al precio, 'ingreso': true} muestra la etiqueta 'OFERTA INGRESO' sin precio tachado.",
  "config": {
   "negocio": "Despensa Luna",
   "ubicacion": "Barrio Cardales Chico",
@@ -978,14 +978,16 @@
    "id": "chorizo-curanza-morron-verdeo",
    "n": "Chorizos morrón asado y verdeo",
    "p": "Curanza · paquete x3",
-   "precio": 0,
-   "consultar": true,
+   "precio": 12500,
    "c": "fiambreria",
    "img": "img/chorizo-curanza-morron-verdeo.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 12500,
+    "ingreso": true
+   },
    "recorte": false,
    "ingreso": "2027-01-02"
   },
@@ -993,14 +995,16 @@
    "id": "chorizo-curanza-caprese",
    "n": "Chorizos caprese",
    "p": "Curanza · paquete x3",
-   "precio": 0,
-   "consultar": true,
+   "precio": 12500,
    "c": "fiambreria",
    "img": "img/chorizo-curanza-caprese.webp",
    "nuevo": true,
    "destacado": false,
    "agotado": false,
-   "promo": null,
+   "promo": {
+    "precio": 12500,
+    "ingreso": true
+   },
    "recorte": false,
    "ingreso": "2027-01-02"
   },

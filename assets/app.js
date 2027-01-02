@@ -97,7 +97,7 @@ function pintarEstado() {
 function promoActiva(p) {
   if (!p.promo || typeof p.promo.precio !== "number") return false;
   const soloPack = p.promo.pack && p.promo.pack.cant > 1 && p.promo.pack.precio < p.precio * p.promo.pack.cant;
-  if (p.promo.precio > p.precio || (p.promo.precio === p.precio && !soloPack)) return false;
+  if (p.promo.precio > p.precio || (p.promo.precio === p.precio && !soloPack && !p.promo.ingreso)) return false;
   if (p.promo.hasta) { const fin = new Date(p.promo.hasta + "T23:59:59-03:00"); if (fin < new Date()) return false; }
   return true;
 }
@@ -202,6 +202,7 @@ function etiqueta(p) {
     const man = new Date(Date.now() + 21 * 3600e3).toISOString().slice(0, 10);
     return p.ingresa === man ? ["dest", "INGRESA MAÑANA"] : p.ingresa === hoyAR() ? ["dest", "INGRESA HOY"] : ["sin", "SIN STOCK"];
   }
+  if (promoActiva(p) && p.promo.ingreso) return ["oferta", "OFERTA INGRESO"];
   if (promoActiva(p)) return terminaHoy(p.promo) ? ["oferta ultimo", "ÚLTIMO DÍA"] : ["oferta", "OFERTA"];
   if (p.nuevo) return ["nuevo", "NUEVO"];
   if (p.destacado) return ["dest", "DESTACADO"];
